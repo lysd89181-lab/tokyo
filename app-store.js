@@ -74,6 +74,12 @@ function updateCartBadge() {
   badge.textContent = String(totalQty);
 }
 
+function syncHeaderBalance() {
+  const el = document.getElementById("headerBalanceValue");
+  if (!el) return;
+  el.textContent = formatLYD(state.wallet?.balance || 0);
+}
+
 function placeholderSvg() {
   return `<div class="placeholder-thumb" aria-hidden="true">
     <svg viewBox="0 0 24 24">
@@ -113,27 +119,34 @@ function closeModal(id) {
   if (el) el.hidden = true;
 }
 
-function bindShellEvents() {
-  const searchPanel = document.getElementById("searchPanel");
-  const searchInput = document.getElementById("searchInput");
-
-  document.getElementById("openSearchBtn")?.addEventListener("click", () => {
-    if (!searchPanel) return;
-    searchPanel.hidden = !searchPanel.hidden;
-    if (!searchPanel.hidden && searchInput) {
-      searchInput.focus();
-    }
+function setActiveBottomNav(targetId) {
+  document.querySelectorAll(".bottom-nav-item").forEach((item) => {
+    item.classList.toggle("is-active", item.dataset.navTarget === targetId);
   });
+}
+
+function bindShellEvents() {
+  const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
 
   searchInput?.addEventListener("input", (e) => {
     state.searchQuery = e.target.value.trim().toLowerCase();
+    if (clearSearchBtn) clearSearchBtn.hidden = !state.searchQuery;
     renderProducts();
   });
 
-  document.getElementById("clearSearchBtn")?.addEventListener("click", () => {
+  clearSearchBtn?.addEventListener("click", () => {
     state.searchQuery = "";
     if (searchInput) searchInput.value = "";
+    clearSearchBtn.hidden = true;
     renderProducts();
+  });
+
+  document.querySelectorAll(".bottom-nav-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      const target = item.dataset.navTarget;
+      if (target) setActiveBottomNav(target);
+    });
   });
 
   const mobileDrawer = document.getElementById("mobileDrawer");
@@ -198,7 +211,7 @@ function renderCategories() {
   if (!state.categories.length) {
     container.innerHTML = emptyBoxHtml(
       "لا توجد أقسام حالياً",
-      "سيتم عرض الأقسام فور إضافتها من لوحة الإدارة."
+      "تُضاف الأقسام من لوحة الإدارة."
     );
     return;
   }
@@ -245,7 +258,7 @@ function renderProducts() {
   if (!container) return;
 
   if (state.loadingCatalog) {
-    container.innerHTML = skeletonHtml(3);
+    container.innerHTML = skeletonHtml(4);
     return;
   }
 
@@ -283,18 +296,17 @@ function renderProducts() {
           <div class="product-media" data-open-product="${escapeHtml(prod.id)}">
             ${imgHtml}
           </div>
-          <div class="product-meta-row" style="margin-top: 12px;">
+          <div class="product-meta-row" style="margin-top: 10px;">
             <span class="status-pill ${available ? "status-success" : "status-neutral"}">
-              ${available ? "متوفر" : "غير متوفر حالياً"}
+              ${available ? "متوفر" : "غير متوفر"}
             </span>
             ${prod.region ? `<span class="muted-text">${escapeHtml(prod.region)}</span>` : ""}
           </div>
-          <h3 class="product-title" style="margin-top: 8px;" data-open-product="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h3>
+          <h3 class="product-title" style="margin-top: 6px;" data-open-product="${escapeHtml(prod.id)}">${escapeHtml(prod.name)}</h3>
         </div>
 
         <div>
-          <div class="product-meta-row" style="margin-bottom: 12px;">
-            <span class="muted-text">السعر</span>
+          <div class="product-meta-row" style="margin-bottom: 10px;">
             <strong class="product-price ltr-num">${escapeHtml(formatLYD(prod.priceLyd))}</strong>
           </div>
           <div class="product-actions">
@@ -838,10 +850,29 @@ function renderAccountSection() {
 
   if (!state.user) {
     container.innerHTML = `<div class="panel-card">
-      <h3 class="section-title" style="font-size: 1.05rem; margin-bottom: 8px;">حساب العميل</h3>
-      <p class="muted-text" style="margin-bottom: 16px;">سجّل الدخول أو أنشئ حساباً جديداً للوصول إلى المحفظة والطلبات.</p>
-      <button type="button" class="btn btn-primary" id="openAuthFromAccountBtn">تسجيل الدخول / إنشاء حساب</button>
+      <div class="account-profile-box">
+        <div>
+          <strong>زائر في TOKYO</strong>
+          <div class="muted-text">سجّل الدخول لإدارة المحفظة ومتابعة الطلبات</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="openAuthFromAccountBtn">تسجيل الدخول</button>
+      </div>
+      <div class="account-group-list">
+        <div class="account-row-item">
+          <div>
+            <strong>الأمان والخصوصية</strong>
+            <div class="muted-text">تظهر الأكواد لصاحب الطلب بعد تأكيد الدفع والتسليم</div>
+          </div>
+        </div>
+        <div class="account-row-item">
+          <div>
+            <strong>الدعم</strong>
+            <div class="muted-text">تواصل مع الإدارة ووضّح رقم الطلب عند الاستفسار</div>
+          </div>
+        </div>
+      </div>
     </div>`;
+
     document.getElementById("openAuthFromAccountBtn")?.addEventListener("click", () => {
       renderAuthModal();
       openModal("authModal");
@@ -850,22 +881,58 @@ function renderAccountSection() {
   }
 
   container.innerHTML = `<div class="panel-card">
-    <div class="data-row-head" style="margin-bottom: 16px;">
+    <div class="account-profile-box">
       <div>
-        <div class="muted-text">البريد الإلكتروني</div>
-        <strong>${escapeHtml(state.user.email || "—")}</strong>
+        <strong>${escapeHtml(state.user.email || "حساب عميل")}</strong>
+        <div class="muted-text ltr-num">الرصيد: ${escapeHtml(formatLYD(state.wallet.balance))}</div>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">تسجيل الخروج</button>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="#wallet" class="btn btn-primary btn-sm">شحن المحفظة</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">تسجيل الخروج</button>
+      </div>
     </div>
-    <div class="data-row-card" style="margin-bottom: 12px;">
-      <strong>الأمان والخصوصية</strong>
-      <span class="muted-text">يتم التحقق من هويتك وصلاحياتك قبل إتاحة الأكواد الخاصة بطلباتك المؤكدة فقط.</span>
+
+    <div class="account-shortcuts">
+      <a href="#orders" class="account-tile">
+        <span class="account-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg>
+        </span>
+        <span>طلباتي</span>
+      </a>
+      <a href="#wallet" class="account-tile">
+        <span class="account-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h6"/></svg>
+        </span>
+        <span>المحفظة</span>
+      </a>
+      <button type="button" class="account-tile" id="accountOpenCartBtn">
+        <span class="account-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/></svg>
+        </span>
+        <span>السلة</span>
+      </button>
     </div>
-    <div class="data-row-card">
-      <strong>الدعم</strong>
-      <span class="muted-text">للاستفسار عن طلب أو عملية شحن محفظة، يرجى ذكر رقم الطلب أو البريد المسجل.</span>
+
+    <div class="account-group-list">
+      <div class="account-row-item">
+        <div>
+          <strong>الأمان والخصوصية</strong>
+          <div class="muted-text">يتم التحقق من هويتك وصلاحياتك قبل إتاحة الأكواد الخاصة بطلباتك المؤكدة فقط</div>
+        </div>
+      </div>
+      <div class="account-row-item">
+        <div>
+          <strong>الدعم</strong>
+          <div class="muted-text">للاستفسار عن طلب أو شحن محفظة يرجى ذكر رقم الطلب أو البريد المسجل</div>
+        </div>
+      </div>
     </div>
   </div>`;
+
+  document.getElementById("accountOpenCartBtn")?.addEventListener("click", () => {
+    renderCartModal();
+    openModal("cartModal");
+  });
 
   document.getElementById("logoutBtn")?.addEventListener("click", async () => {
     try {
@@ -971,6 +1038,7 @@ async function loadUserPrivateData() {
     state.wallet = { balance: 0 };
     state.walletTx = [];
     state.orders = [];
+    syncHeaderBalance();
     renderWalletSection();
     renderOrdersSection();
     renderAccountSection();
@@ -1001,6 +1069,7 @@ async function loadUserPrivateData() {
     showToast("تعذر تحديث بيانات المحفظة أو الطلبات حالياً.", "error");
   }
 
+  syncHeaderBalance();
   renderWalletSection();
   renderOrdersSection();
   renderAccountSection();
@@ -1009,6 +1078,7 @@ async function loadUserPrivateData() {
 function boot() {
   bindShellEvents();
   updateCartBadge();
+  syncHeaderBalance();
 
   if (!hasFirebaseKeys()) {
     state.firebaseReady = false;
