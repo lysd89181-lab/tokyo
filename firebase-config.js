@@ -1,11 +1,12 @@
-// ضع هنا قيم إعدادات مشروع Firebase (multitenant-a04d8) الخاصة بك من لوحة Firebase Console
+// إعدادات مشروع Firebase لمشروع TOKYO
 export const FIREBASE_CONFIG = {
-  apiKey: "",
+  apiKey: "AIzaSyDn1JGRcu86y4uqevA8XP_SKzoWVrWOf5k",
   authDomain: "multitenant-a04d8.firebaseapp.com",
   projectId: "multitenant-a04d8",
-  storageBucket: "multitenant-a04d8.appspot.com",
-  messagingSenderId: "",
-  appId: ""
+  storageBucket: "multitenant-a04d8.firebasestorage.app",
+  messagingSenderId: "1068100234025",
+  appId: "1:1068100234025:web:73ac045bdd30d20ddfa538",
+  measurementId: "G-TNPB1KBLXZ"
 };
 
 // رابط Cloudflare Worker الخاص بمشروع TOKYO
