@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOKYO | لوحة الإدارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles-tokens.css">
+  <link rel="stylesheet" href="styles-base.css">
+  <link rel="stylesheet" href="styles-components.css">
+  <link rel="stylesheet" href="styles-admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="admin-topbar-right">
+      <button type="button" class="icon-btn admin-menu-btn" id="adminMenuToggle" aria-label="قائمة الإدارة">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <span class="brand-text">TOKYO</span>
+      <span class="admin-badge">لوحة الإدارة</span>
+    </div>
+    <div class="admin-topbar-left">
+      <a href="index.html" class="btn btn-secondary btn-sm">العودة للمتجر</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="adminLogoutBtn" hidden>خروج</button>
+    </div>
+  </header>
+
+  <div class="admin-layout" id="adminLayout" hidden>
+    <div class="admin-drawer-backdrop" id="adminDrawerBackdrop"></div>
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="أقسام لوحة الإدارة">
+      <div class="sidebar-group">
+        <button type="button" class="sidebar-item is-active" data-admin-tab="orders">الطلبات والتسليم</button>
+        <button type="button" class="sidebar-item" data-admin-tab="wallets">شحن المحافظ</button>
+        <button type="button" class="sidebar-item" data-admin-tab="products">المنتجات</button>
+        <button type="button" class="sidebar-item" data-admin-tab="codes">مخزون الأكواد</button>
+        <button type="button" class="sidebar-item" data-admin-tab="categories">الأقسام وطرق الدفع</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div id="adminTabContent"></div>
+    </main>
+  </div>
+
+  <section class="admin-gate" id="adminGate">
+    <div class="container">
+      <div class="gate-card" id="adminGateCard"></div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle" class="modal-title">تأكيد الإجراء</h3>
+        <button type="button" class="icon-btn" id="closeConfirmModalBtn" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="confirmModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script type="module" src="app-admin.js"></script>
+</body>
+</html>
