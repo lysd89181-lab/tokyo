@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOKYO | متجر البطاقات الرقمية وشحن الألعاب والاشتراكات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles-tokens.css">
+  <link rel="stylesheet" href="styles-base.css">
+  <link rel="stylesheet" href="styles-components.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-mark" aria-label="TOKYO الرئيسية">
+        <span class="brand-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M12 6v13M7 11h10"/>
+          </svg>
+        </span>
+        <span class="brand-text">TOKYO</span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#categories" class="nav-link">الأقسام</a>
+        <a href="#featured" class="nav-link">المنتجات</a>
+        <a href="#wallet" class="nav-link">المحفظة</a>
+        <a href="#orders" class="nav-link">طلباتي</a>
+        <a href="#account" class="nav-link">الحساب</a>
+        <a href="admin.html" class="nav-link nav-admin">الإدارة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="البحث عن منتج">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn cart-trigger" id="openCartBtn" aria-label="سلة المشتريات">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <path d="M6 6 5 3H2"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="openMobileNavBtn" aria-label="فتح القائمة">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar-panel" id="searchPanel" hidden>
+      <div class="container search-bar-inner">
+        <label for="searchInput" class="sr-only">ابحث في المنتجات</label>
+        <input type="search" id="searchInput" class="input-field" placeholder="ابحث باسم البطاقة أو اللعبة أو الاشتراك...">
+        <button type="button" class="btn btn-secondary" id="clearSearchBtn">مسح</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" hidden aria-label="قائمة التنقل">
+    <div class="drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <span class="brand-text">TOKYO</span>
+        <button type="button" class="icon-btn" id="closeMobileNavBtn" aria-label="إغلاق القائمة">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="#home" class="drawer-link">الرئيسية</a>
+        <a href="#categories" class="drawer-link">الأقسام</a>
+        <a href="#featured" class="drawer-link">المنتجات</a>
+        <a href="#wallet" class="drawer-link">المحفظة</a>
+        <a href="#orders" class="drawer-link">الطلبات</a>
+        <a href="#account" class="drawer-link">الحساب</a>
+        <a href="admin.html" class="drawer-link">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main id="appMain">
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow-tag">منصة رقمية • عملة LYD</span>
+          <h1 class="hero-title">بطاقات رقمية وشحن ألعاب واشتراكات بهدوء ووضوح</h1>
+          <p class="hero-subtitle">
+            اطلب خدماتك الرقمية بالدينار الليبي عبر الدفع اليدوي أو رصيد المحفظة، وتصلك الأكواد الرقمية في طلبك بعد تأكيد الدفع وإتمام التسليم.
+          </p>
+          <div class="hero-actions">
+            <a href="#featured" class="btn btn-primary">تصفح المنتجات</a>
+            <a href="#wallet" class="btn btn-secondary">إدارة المحفظة</a>
+          </div>
+        </div>
+        <div class="hero-summary-card">
+          <div class="summary-row">
+            <span>العملة المعتمدة</span>
+            <strong dir="ltr">LYD / د.ل</strong>
+          </div>
+          <div class="summary-row">
+            <span>تسليم الأكواد</span>
+            <span>بعد تأكيد الدفع والتسليم</span>
+          </div>
+          <div class="summary-row">
+            <span>طرق السداد</span>
+            <span>محفظة TOKYO ودفع يدوي</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">الأقسام الأساسية</h2>
+            <p class="section-desc">تصفح الفئات المعتمدة في المتجر</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetCategoryBtn" hidden>عرض كل الأقسام</button>
+        </div>
+        <div class="categories-grid" id="categoriesContainer"></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="productsSectionTitle">المنتجات المتاحة</h2>
+            <p class="section-desc" id="productsSectionDesc">المنتجات المضافة مباشرة من الإدارة</p>
+          </div>
+        </div>
+        <div class="products-grid" id="productsContainer"></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="wallet">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">المحفظة الرقمية</h2>
+            <p class="section-desc">رصيدك وسجل عمليات الإضافة والخصم بعملة LYD</p>
+          </div>
+        </div>
+        <div id="walletSectionContainer"></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="orders">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">الطلبات والأكواد الرقمية</h2>
+            <p class="section-desc">متابعة حالة الدفع والتسليم واستلام الأكواد الخاصة بطلباتك المؤكدة</p>
+          </div>
+        </div>
+        <div id="ordersSectionContainer"></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="account">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">الحساب والأمان</h2>
+            <p class="section-desc">إدارة تسجيل الدخول ومعلومات الحساب والدعم</p>
+          </div>
+        </div>
+        <div id="accountSectionContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-text">TOKYO</div>
+        <p class="footer-copy">متجر رقمي لبيع شحن الألعاب والبطاقات الرقمية والاشتراكات بالعملة الليبية LYD.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#categories">الأقسام</a>
+        <a href="#featured">المنتجات</a>
+        <a href="#wallet">المحفظة</a>
+        <a href="#orders">الطلبات</a>
+        <a href="#account">الحساب</a>
+        <a href="admin.html">لوحة الإدارة</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div class="modal-backdrop" id="productModal" hidden role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="productModalTitle" class="modal-title">تفاصيل المنتج</h3>
+        <button type="button" class="icon-btn" data-close-modal="productModal" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة السلة وإتمام الدفع -->
+  <div class="modal-backdrop" id="cartModal" hidden role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="cartModalTitle" class="modal-title">سلة المشتريات والدفع</h3>
+        <button type="button" class="icon-btn" data-close-modal="cartModal" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="cartModalBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل الدخول -->
+  <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="authModalTitle" class="modal-title">تسجيل الدخول إلى TOKYO</h3>
+        <button type="button" class="icon-btn" data-close-modal="authModal" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="authModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script type="module" src="app-store.js"></script>
+</body>
+</html>
