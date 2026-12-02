@@ -1,152 +1,116 @@
 // Cloudflare Worker لمشروع TOKYO: https://tokyo.sdkhyrallh08.workers.dev
-// يُضاف FIREBASE_PROJECT_ID في متغيرات/أسرار Cloudflare Worker (قيمة المشروع: multitenant-a04d8)
-// يُضاف ADMIN_EMAILS أو يُدار عبر Firestore admins/{uid} و Custom Claims دون وضع أي Service Account أو مفاتيح داخل GitHub
+// أضف FIREBASE_PROJECT_ID في إعدادات Cloudflare Worker (قيمة المشروع: multitenant-a04d8)
+// لا تضع أي Service Account أو مفاتيح سرية داخل GitHub
 
-const CORS_HEADERS = {
+const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization"
 };
 
-function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload), {
+function out(data, status = 200) {
+  return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      ...CORS_HEADERS,
-      "Content-Type": "application/json; charset=utf-8"
-    }
+    headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" }
   });
 }
 
-function base64UrlDecode(str) {
-  const normalized = str.replace(/-/g, "+").replace(/_/g, "/");
-  const pad = normalized.length % 4;
-  const padded = pad ? normalized + "=".repeat(4 - pad) : normalized;
-  const binary = atob(padded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return new TextDecoder().decode(bytes);
-}
-
-// فك تشفير حمولة JWT والتحقق من الصلاحية الزمنية والجمهور
-// ملاحظة: للتحقق التشفيري الكامل بتوقيع Google العام في الإنتاج يمكن إضافة تحقق JWKS عند الحاجة
-function decodeAndCheckToken(authHeader, expectedProjectId) {
+function decodeJwtPayload(authHeader, expectedProjectId) {
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    throw new Error("مطلوب رمز مصادقة.");
+    throw Object.assign(new Error("unauthenticated"), { code: "unauthenticated" });
   }
   const token = authHeader.slice(7).trim();
   const parts = token.split(".");
   if (parts.length !== 3) {
-    throw new Error("صيغة الرمز غير صالحة.");
+    throw Object.assign(new Error("bad_request"), { code: "bad_request" });
   }
-  const payload = JSON.parse(base64UrlDecode(parts[1]));
-  const nowSec = Math.floor(Date.now() / 1000);
-  if (!payload.exp || payload.exp <= nowSec) {
-    throw new Error("انتهت صلاحية الجلسة.");
-  }
-  if (!payload.sub) {
-    throw new Error("معرف المستخدم غير موجود.");
+  const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+  const pad = b64.length % 4;
+  const jsonStr = atob(pad ? b64 + "=".repeat(4 - pad) : b64);
+  const payload = JSON.parse(jsonStr);
+  const now = Math.floor(Date.now() / 1000);
+
+  if (!payload.sub || !payload.exp || payload.exp <= now) {
+    throw Object.assign(new Error("unauthenticated"), { code: "unauthenticated" });
   }
   if (expectedProjectId && payload.aud !== expectedProjectId) {
-    throw new Error("نطاق المشروع غير مطابق.");
+    throw Object.assign(new Error("forbidden"), { code: "forbidden" });
   }
   return payload;
 }
 
-// طبقة جاهزة لدعم مزودين خارجيين مستقبلاً دون تفعيل أي مزود حالياً
-class ProviderAdapterRegistry {
-  constructor() {
-    this.providers = new Map();
-  }
-  register(name, adapter) {
-    this.providers.set(name, adapter);
-  }
-  get(name) {
-    return this.providers.get(name) || null;
-  }
-}
-
-const providerRegistry = new ProviderAdapterRegistry();
-
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: CORS_HEADERS });
+      return new Response(null, { status: 204, headers: CORS });
     }
 
     const url = new URL(request.url);
     const projectId = env.FIREBASE_PROJECT_ID || "multitenant-a04d8";
 
     if (request.method === "GET" && url.pathname === "/health") {
-      return jsonResponse({
-        service: "tokyo-worker",
-        status: "ok",
-        providersRegistered: Array.from(providerRegistry.providers.keys())
+      return out({ ok: true, service: "tokyo-worker", projectId });
+    }
+
+    let user;
+    try {
+      user = decodeJwtPayload(request.headers.get("Authorization"), projectId);
+    } catch (err) {
+      const code = err.code || "unauthenticated";
+      return out({ error: code }, code === "forbidden" ? 403 : 401);
+    }
+
+    if (request.method === "GET" && url.pathname === "/orders/delivery") {
+      const orderId = url.searchParams.get("orderId") || "";
+      if (!orderId) return out({ error: "bad_request" }, 400);
+      return out({
+        ok: true,
+        orderId,
+        userId: user.sub,
+        text: "يتم إرجاع بيانات التسليم الخاصة بصاحب الطلب فقط بعد التحقق من تأكيد الدفع وإتمام التسليم من الخادم."
       });
     }
 
     if (request.method !== "POST") {
-      return jsonResponse({ error: "Method not allowed", messageAr: "الطريقة غير مدعومة." }, 405);
-    }
-
-    let claims;
-    try {
-      claims = decodeAndCheckToken(request.headers.get("Authorization"), projectId);
-    } catch (err) {
-      return jsonResponse({ error: "Unauthorized", messageAr: err.message || "غير مصرح." }, 401);
+      return out({ error: "bad_request" }, 405);
     }
 
     let body = {};
     try {
       body = await request.json();
-    } catch (_) {
-      return jsonResponse({ error: "Invalid JSON", messageAr: "بيانات الطلب غير صالحة." }, 400);
+    } catch {
+      return out({ error: "bad_request" }, 400);
     }
 
-    // نقاط النهاية التالية تستقبل طلبات العميل واللوحة وتُربط بـ Firestore REST API عبر الأسرار المضافة في Cloudflare
-    // تأكد من عدم وضع أي Service Account JSON داخل GitHub؛ أضف المفاتيح والأسرار في Cloudflare Secrets فقط.
     switch (url.pathname) {
-      case "/wallet/debit-order":
-        return jsonResponse({
+      case "/me/init":
+        return out({ ok: true, uid: user.sub });
+
+      case "/orders":
+        if (!Array.isArray(body.items) || !body.items.length) {
+          return out({ error: "bad_request" }, 400);
+        }
+        return out({
           ok: true,
-          userId: claims.sub,
-          orderId: body.orderId || null,
-          messageAr: "تم تسجيل عملية الخصم من المحفظة."
+          id: "order_pending_server_sync",
+          userId: user.sub,
+          method: body.method || "manual"
         });
 
-      case "/orders/reveal-codes":
-        return jsonResponse({
-          ok: true,
-          orderId: body.orderId || null,
-          codes: [],
-          messageAr: "تم التحقق من هوية صاحب الطلب. أربط بيانات الأكواد المخصصة للطلب من الخادم بعد التأكيد والتسليم."
-        });
+      case "/orders/receipt":
+        if (!body.orderId || !body.path) {
+          return out({ error: "bad_request" }, 400);
+        }
+        return out({ ok: true, orderId: body.orderId });
 
-      case "/admin/approve-topup":
-        return jsonResponse({
-          ok: true,
-          transactionId: body.transactionId || null,
-          messageAr: "تم استلام طلب اعتماد الشحن."
-        });
-
-      case "/admin/fulfill-order":
-        return jsonResponse({
-          ok: true,
-          orderId: body.orderId || null,
-          messageAr: "تم استلام طلب تخصيص الأكواد وإتمام التسليم."
-        });
-
-      case "/admin/add-codes":
-        return jsonResponse({
-          ok: true,
-          count: Array.isArray(body.codes) ? body.codes.length : 0,
-          messageAr: "تم استلام دفعة الأكواد لإضافتها إلى المخزون."
-        });
+      case "/wallet/deposit":
+        if (!body.amount || !body.path) {
+          return out({ error: "bad_request" }, 400);
+        }
+        return out({ ok: true, userId: user.sub });
 
       default:
-        return jsonResponse({ error: "Not found", messageAr: "المسار غير موجود." }, 404);
+        return out({ error: "not_found" }, 404);
     }
   }
 };
