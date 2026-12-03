@@ -24,6 +24,7 @@ import {
   collection,
   doc,
   getDoc,
+  setDoc,
   getDocs,
   query,
   where,
@@ -43,6 +44,21 @@ const need = () => {
   location.hash = "#/login";
   return true;
 };
+
+async function ensureUserDoc(u, overrideName = "") {
+  if (!u || !u.uid) return;
+  const userRef = doc(db, "users", u.uid);
+  const snap = await getDoc(userRef);
+  if (snap.exists()) return;
+
+  await setDoc(userRef, {
+    uid: u.uid,
+    email: u.email || "",
+    name: overrideName || u.displayName || "",
+    role: "user",
+    createdAt: new Date().toISOString()
+  });
+}
 
 async function getSettings() {
   if (settings) return settings;
@@ -443,10 +459,12 @@ function login() {
       try {
         if (signup) {
           const c = await createUserWithEmailAndPassword(auth, em, pw);
-          const n = $("#nm").value.trim();
+          const n = $("#nm")?.value.trim() || "";
           if (n) await updateProfile(c.user, { displayName: n });
+          await ensureUserDoc(c.user, n);
         } else {
-          await signInWithEmailAndPassword(auth, em, pw);
+          const c = await signInWithEmailAndPassword(auth, em, pw);
+          await ensureUserDoc(c.user);
         }
       } catch (er) {
         toast(errMsg(er));
@@ -537,6 +555,11 @@ let first = true;
 onAuthStateChanged(auth, async (u) => {
   const was = user;
   user = u;
+  if (u) {
+    try {
+      await ensureUserDoc(u);
+    } catch {}
+  }
   if (u && !was) {
     try {
       await api("/me/init", { method: "POST", body: { name: u.displayName || "" } });
@@ -551,7 +574,10 @@ onAuthStateChanged(auth, async (u) => {
   if (!first) route();
 });
 
-if (user) api("/me/init", { method: "POST", body: { name: user.displayName || "" } }).catch(() => {});
+if (user) {
+  ensureUserDoc(user).catch(() => {});
+  api("/me/init", { method: "POST", body: { name: user.displayName || "" } }).catch(() => {});
+}
 first = false;
 window.addEventListener("hashchange", route);
 route();
