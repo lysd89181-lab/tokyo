@@ -1,1 +1,1 @@
-{"name":"tokyo","private":true,"type":"module","scripts":{"dev:api":"wrangler dev","deploy:api":"wrangler deploy","set-admin":"node scripts/set-admin.mjs"},"devDependencies":{"wrangler":"^3.90.0","firebase-admin":"^12.7.0"}}
+{"name":"tokyo","private":true,"type":"module","scripts":{"dev:api":"wrangler dev","deploy:api":"wrangler deploy","set-admin":"node set-admin.mjs"},"devDependencies":{"wrangler":"^3.90.0","firebase-admin":"^12.7.0"}}
