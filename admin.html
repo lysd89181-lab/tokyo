@@ -1,73 +1,509 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TOKYO | لوحة الإدارة</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TOKYO — لوحة الإدارة</title>
+  <meta name="theme-color" content="#070d19">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles-tokens.css">
-  <link rel="stylesheet" href="styles-base.css">
-  <link rel="stylesheet" href="styles-components.css">
-  <link rel="stylesheet" href="styles-admin.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .adm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .adm-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px}
+    .adm-tab{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-muted);font-size:14px;cursor:pointer;white-space:nowrap}
+    .adm-tab.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+    .adm-grid2{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:768px){.adm-grid2{grid-template-columns:1fr 1fr}}
+    .adm-list{display:flex;flex-direction:column;gap:10px}
+    .adm-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;border-radius:12px;background:var(--surface-1);border:1px solid var(--border)}
+    .adm-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .chk-row{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted)}
+  </style>
 </head>
-<body class="admin-body">
-  <header class="admin-topbar">
-    <div class="admin-topbar-right">
-      <button type="button" class="icon-btn admin-menu-btn" id="adminMenuToggle" aria-label="قائمة الإدارة">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 6h18M3 12h18M3 18h18"/>
-        </svg>
-      </button>
-      <span class="brand-text">TOKYO</span>
-      <span class="admin-badge">لوحة الإدارة</span>
-    </div>
-    <div class="admin-topbar-left">
-      <a href="index.html" class="btn btn-secondary btn-sm">العودة للمتجر</a>
-      <button type="button" class="btn btn-ghost btn-sm" id="adminLogoutBtn" hidden>خروج</button>
+<body>
+  <header class="hdr">
+    <div class="container">
+      <div class="hdr-in">
+        <a class="logo" href="#/">TOKYO</a>
+        <span class="tag t-wait">لوحة الإدارة</span>
+        <span class="sp"></span>
+        <a class="btn btn-sm btn-ghost" href="index.html">العودة للمتجر</a>
+        <button class="btn btn-sm btn-ghost" id="admLogout" type="button">خروج</button>
+      </div>
     </div>
   </header>
 
-  <div class="admin-layout" id="adminLayout" hidden>
-    <div class="admin-drawer-backdrop" id="adminDrawerBackdrop"></div>
-    <aside class="admin-sidebar" id="adminSidebar" aria-label="أقسام لوحة الإدارة">
-      <div class="sidebar-group">
-        <button type="button" class="sidebar-item is-active" data-admin-tab="orders">الطلبات والتسليم</button>
-        <button type="button" class="sidebar-item" data-admin-tab="wallets">شحن المحافظ</button>
-        <button type="button" class="sidebar-item" data-admin-tab="products">المنتجات</button>
-        <button type="button" class="sidebar-item" data-admin-tab="codes">مخزون الأكواد</button>
-        <button type="button" class="sidebar-item" data-admin-tab="categories">الأقسام وطرق الدفع</button>
-      </div>
-    </aside>
+  <main class="container" id="admRoot">
+    <div class="skel" style="min-height:220px"></div>
+  </main>
 
-    <main class="admin-main">
-      <div id="adminTabContent"></div>
-    </main>
-  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  <section class="admin-gate" id="adminGate">
-    <div class="container">
-      <div class="gate-card" id="adminGateCard"></div>
-    </div>
-  </section>
+  <script type="module">
+    import {
+      auth,
+      db,
+      esc,
+      fmt,
+      parseLyd,
+      $,
+      toast,
+      errMsg,
+      authReady,
+      PAY,
+      FUL,
+      badge,
+      fdate,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      getDocs,
+      query,
+      limit
+    } from "./lib.js";
+    import {
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp,
+      increment
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="confirmModalTitle" class="modal-title">تأكيد الإجراء</h3>
-        <button type="button" class="icon-btn" id="closeConfirmModalBtn" aria-label="إغلاق">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18"/>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body" id="confirmModalBody"></div>
-    </div>
-  </div>
+    const root = $("#admRoot");
+    let currentUser = null;
+    let activeTab = "products";
 
-  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    async function checkAdminRole(u) {
+      if (!u) return false;
+      const snap = await getDoc(doc(db, "users", u.uid));
+      return snap.exists() && snap.data().role === "admin";
+    }
 
-  <script type="module" src="app-admin.js"></script>
+    function renderLoginForm(msg = "") {
+      root.innerHTML = `
+        <div class="narrow card stack">
+          <h2>دخول الإدارة</h2>
+          ${msg ? `<p class="tag t-bad">${esc(msg)}</p>` : `<p class="muted">سجّل الدخول بحساب يملك رتبة <strong>admin</strong> في مجموعة users.</p>`}
+          <form class="stack" id="admLoginForm">
+            <div class="field">
+              <label for="aEmail">الإيميل</label>
+              <input class="input" id="aEmail" type="email" dir="ltr" required>
+            </div>
+            <div class="field">
+              <label for="aPass">كلمة السر</label>
+              <input class="input" id="aPass" type="password" dir="ltr" required>
+            </div>
+            <button class="btn" type="submit">دخول لوحة الإدارة</button>
+          </form>
+        </div>
+      `;
+      $("#admLoginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const em = $("#aEmail").value.trim();
+        const pw = $("#aPass").value;
+        try {
+          await signInWithEmailAndPassword(auth, em, pw);
+        } catch (err) {
+          toast(errMsg(err));
+        }
+      };
+    }
+
+    function renderForbidden(u) {
+      root.innerHTML = `
+        <div class="narrow card stack">
+          <h2>صلاحية الإدارة مطلوبة</h2>
+          <p class="muted">الحساب (${esc(u?.email || "")}) لا يملك رتبة <strong>admin</strong> في Firestore.</p>
+          <div class="adm-actions">
+            <a class="btn btn-ghost" href="index.html">العودة للمتجر</a>
+            <button class="btn" id="switchAccBtn" type="button">تسجيل الخروج</button>
+          </div>
+        </div>
+      `;
+      $("#switchAccBtn").onclick = () => signOut(auth);
+    }
+
+    async function loadAllData() {
+      const [catsSnap, prodsSnap, ordersSnap, depsSnap, setSnap] = await Promise.all([
+        getDocs(query(collection(db, "categories"), limit(100))),
+        getDocs(query(collection(db, "products"), limit(200))),
+        getDocs(query(collection(db, "orders"), limit(100))),
+        getDocs(query(collection(db, "deposits"), limit(100))),
+        getDoc(doc(db, "settings", "public"))
+      ]);
+      return {
+        cats: catsSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order || 0) - (b.order || 0)),
+        prods: prodsSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+        orders: ordersSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+        deposits: depsSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+        settings: setSnap.exists() ? setSnap.data() : { paymentInstructions: "", supportText: "" }
+      };
+    }
+
+    async function renderDashboard() {
+      root.innerHTML = `<div class="skel" style="min-height:220px"></div>`;
+      try {
+        const data = await loadAllData();
+        root.innerHTML = `
+          <div class="adm-top">
+            <div>
+              <h1>إدارة متجر TOKYO</h1>
+              <p class="muted">الحساب المفعل: ${esc(currentUser.email || "")}</p>
+            </div>
+            <button class="btn btn-sm btn-ghost" id="refreshAdm" type="button">تحديث البيانات</button>
+          </div>
+
+          <div class="adm-tabs" role="tablist">
+            <button class="adm-tab ${activeTab === "products" ? "on" : ""}" data-tab="products">المنتجات (${data.prods.length})</button>
+            <button class="adm-tab ${activeTab === "categories" ? "on" : ""}" data-tab="categories">التصنيفات (${data.cats.length})</button>
+            <button class="adm-tab ${activeTab === "orders" ? "on" : ""}" data-tab="orders">الطلبات (${data.orders.length})</button>
+            <button class="adm-tab ${activeTab === "deposits" ? "on" : ""}" data-tab="deposits">الإيداعات (${data.deposits.length})</button>
+            <button class="adm-tab ${activeTab === "settings" ? "on" : ""}" data-tab="settings">الإعدادات</button>
+          </div>
+
+          <div id="tabBody"></div>
+        `;
+
+        $("#refreshAdm").onclick = () => renderDashboard();
+        document.querySelectorAll(".adm-tab").forEach((btn) => {
+          btn.onclick = () => {
+            activeTab = btn.dataset.tab;
+            renderDashboard();
+          };
+        });
+
+        if (activeTab === "products") renderProductsTab(data);
+        else if (activeTab === "categories") renderCategoriesTab(data);
+        else if (activeTab === "orders") renderOrdersTab(data);
+        else if (activeTab === "deposits") renderDepositsTab(data);
+        else renderSettingsTab(data);
+      } catch (err) {
+        root.innerHTML = `<div class="card stack"><p>تعذر تحميل بيانات لوحة الإدارة: ${esc(err.message || "")}</p><button class="btn" id="retryAdm">إعادة المحاولة</button></div>`;
+        $("#retryAdm").onclick = () => renderDashboard();
+      }
+    }
+
+    function renderProductsTab(data) {
+      $("#tabBody").innerHTML = `
+        <div class="adm-grid2">
+          <form class="card stack" id="addProdForm">
+            <h2>إضافة منتج جديد</h2>
+            <div class="field"><label for="pName">اسم المنتج</label><input class="input" id="pName" required placeholder="مثال: شدات ببجي 660 UC"></div>
+            <div class="field"><label for="pPrice">السعر بالدينار الليبي (د.ل)</label><input class="input" id="pPrice" inputmode="decimal" required placeholder="مثال: 45.000"></div>
+            <div class="field">
+              <label for="pCat">التصنيف</label>
+              <select class="input" id="pCat">
+                <option value="">بدون تصنيف</option>
+                ${data.cats.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field"><label for="pImg">رابط الصورة (اختياري)</label><input class="input" id="pImg" type="url" dir="ltr" placeholder="https://..."></div>
+            <div class="field"><label for="pDesc">الوصف</label><textarea class="input" id="pDesc" placeholder="تفاصيل المنتج"></textarea></div>
+            <div class="field"><label for="pReq">المتطلبات</label><input class="input" id="pReq" placeholder="مثال: Player ID"></div>
+            <div class="field"><label for="pDel">آلية التسليم</label><input class="input" id="pDel" placeholder="مثال: تسليم خلال دقائق"></div>
+            <label class="chk-row"><input type="checkbox" id="pPub" checked> منشور في المتجر</label>
+            <label class="chk-row"><input type="checkbox" id="pAvail" checked> متوفر للشراء</label>
+            <button class="btn" type="submit">حفظ المنتج</button>
+          </form>
+
+          <div class="stack">
+            <h2>قائمة المنتجات</h2>
+            <div class="adm-list">
+              ${data.prods.length ? data.prods.map((p) => `
+                <div class="adm-item">
+                  <div>
+                    <div><strong>${esc(p.name)}</strong> — <span class="price">${fmt(p.price)}</span></div>
+                    <div class="muted">${p.published ? "منشور" : "مخفي"} · ${p.available ? "متوفر" : "غير متوفر"}</div>
+                  </div>
+                  <div class="adm-actions">
+                    <button class="btn btn-sm btn-ghost" data-toggle-avail="${p.id}" data-val="${p.available ? "0" : "1"}">${p.available ? "تعطيل" : "تفعيل"}</button>
+                    <button class="btn btn-sm btn-ghost" data-del-prod="${p.id}">حذف</button>
+                  </div>
+                </div>
+              `).join("") : `<div class="card muted">لا توجد منتجات بعد.</div>`}
+            </div>
+          </div>
+        </div>
+      `;
+
+      $("#addProdForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const price = parseLyd($("#pPrice").value);
+        if (!price) {
+          toast("أدخل سعراً صحيحاً بالدينار الليبي");
+          return;
+        }
+        try {
+          await addDoc(collection(db, "products"), {
+            name: $("#pName").value.trim(),
+            price,
+            categoryId: $("#pCat").value || null,
+            imageUrl: $("#pImg").value.trim() || "",
+            description: $("#pDesc").value.trim(),
+            requirements: $("#pReq").value.trim(),
+            delivery: $("#pDel").value.trim(),
+            published: $("#pPub").checked,
+            available: $("#pAvail").checked,
+            createdAt: serverTimestamp()
+          });
+          toast("تمت إضافة المنتج");
+          renderDashboard();
+        } catch (err) {
+          toast(errMsg(err));
+        }
+      };
+
+      document.querySelectorAll("[data-toggle-avail]").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await updateDoc(doc(db, "products", btn.dataset.toggleAvail), {
+              available: btn.dataset.val === "1"
+            });
+            toast("تم تحديث حالة التوفر");
+            renderDashboard();
+          } catch (err) {
+            toast(errMsg(err));
+          }
+        };
+      });
+
+      document.querySelectorAll("[data-del-prod]").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await deleteDoc(doc(db, "products", btn.dataset.delProd));
+            toast("تم حذف المنتج");
+            renderDashboard();
+          } catch (err) {
+            toast(errMsg(err));
+          }
+        };
+      });
+    }
+
+    function renderCategoriesTab(data) {
+      $("#tabBody").innerHTML = `
+        <div class="adm-grid2">
+          <form class="card stack" id="addCatForm">
+            <h2>إضافة تصنيف</h2>
+            <div class="field"><label for="cName">اسم التصنيف</label><input class="input" id="cName" required placeholder="مثال: ألعاب"></div>
+            <div class="field"><label for="cOrder">الترتيب</label><input class="input" id="cOrder" type="number" value="1"></div>
+            <label class="chk-row"><input type="checkbox" id="cPub" checked> منشور</label>
+            <button class="btn" type="submit">إضافة التصنيف</button>
+          </form>
+
+          <div class="stack">
+            <h2>التصنيفات الحالية</h2>
+            <div class="adm-list">
+              ${data.cats.length ? data.cats.map((c) => `
+                <div class="adm-item">
+                  <div><strong>${esc(c.name)}</strong> <span class="muted">(ترتيب: ${c.order || 0})</span></div>
+                  <button class="btn btn-sm btn-ghost" data-del-cat="${c.id}">حذف</button>
+                </div>
+              `).join("") : `<div class="card muted">لا توجد تصنيفات بعد.</div>`}
+            </div>
+          </div>
+        </div>
+      `;
+
+      $("#addCatForm").onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await addDoc(collection(db, "categories"), {
+            name: $("#cName").value.trim(),
+            order: Number($("#cOrder").value) || 0,
+            published: $("#cPub").checked,
+            createdAt: serverTimestamp()
+          });
+          toast("تمت إضافة التصنيف");
+          renderDashboard();
+        } catch (err) {
+          toast(errMsg(err));
+        }
+      };
+
+      document.querySelectorAll("[data-del-cat]").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await deleteDoc(doc(db, "categories", btn.dataset.delCat));
+            toast("تم حذف التصنيف");
+            renderDashboard();
+          } catch (err) {
+            toast(errMsg(err));
+          }
+        };
+      });
+    }
+
+    function renderOrdersTab(data) {
+      $("#tabBody").innerHTML = `
+        <div class="adm-list">
+          ${data.orders.length ? data.orders.map((o) => {
+            const payStatus = o.payment?.status || "unpaid";
+            const fulStatus = o.fulfillment || "pending";
+            return `
+              <div class="adm-item">
+                <div class="stack" style="gap:4px">
+                  <div><strong>طلب ${esc(o.number || o.id)}</strong> — <span class="price">${fmt(o.total)}</span></div>
+                  <div class="muted">المستخدم: <span dir="ltr">${esc(o.userId || "")}</span> · ${fdate(o.createdAt)}</div>
+                  <div class="adm-actions">
+                    ${badge(PAY[payStatus] || PAY.unpaid)}
+                    ${badge(FUL[fulStatus] || FUL.pending)}
+                  </div>
+                </div>
+                <div class="adm-actions">
+                  <button class="btn btn-sm" data-mark-paid="${o.id}">تأكيد الدفع</button>
+                  <button class="btn btn-sm btn-ghost" data-mark-deliv="${o.id}">تم التسليم</button>
+                </div>
+              </div>
+            `;
+          }).join("") : `<div class="card muted">لا توجد طلبات حالياً.</div>`}
+        </div>
+      `;
+
+      document.querySelectorAll("[data-mark-paid]").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await updateDoc(doc(db, "orders", btn.dataset.markPaid), {
+              "payment.status": "paid"
+            });
+            toast("تم تأكيد الدفع");
+            renderDashboard();
+          } catch (err) {
+            toast(errMsg(err));
+          }
+        };
+      });
+
+      document.querySelectorAll("[data-mark-deliv]").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await updateDoc(doc(db, "orders", btn.dataset.markDeliv), {
+              fulfillment: "delivered"
+            });
+            toast("تم تحديث حالة التسليم");
+            renderDashboard();
+          } catch (err) {
+            toast(errMsg(err));
+          }
+        };
+      });
+    }
+
+    function renderDepositsTab(data) {
+      $("#tabBody").innerHTML = `
+        <div class="adm-list">
+          ${data.deposits.length ? data.deposits.map((d) => `
+            <div class="adm-item">
+              <div class="stack" style="gap:4px">
+                <div><strong>إيداع ${fmt(d.amount)}</strong> ${badge(PAY[d.status] || PAY.pending)}</div>
+                <div class="muted">المستخدم: <span dir="ltr">${esc(d.userId || "")}</span> · ${fdate(d.createdAt)}</div>
+              </div>
+              <div class="adm-actions">
+                ${d.status !== "approved" ? `<button class="btn btn-sm" data-app-dep="${d.id}" data-uid="${esc(d.userId || "")}" data-amt="${Number(d.amount) || 0}">اعتماد وإضافة للرصيد</button>` : ""}
+                ${d.status !== "rejected" ? `<button class="btn btn-sm btn-ghost" data-rej-dep="${d.id}">رفض</button>` : ""}
+              </div>
+            </div>
+          `).join("") : `<div class="card muted">لا توجد طلبات إيداع حالياً.</div>`}
+        </div>
+      `;
+
+      document.querySelectorAll("[data-app-dep]").forEach((btn) => {
+        btn.onclick = async () => {
+          const depId = btn.dataset.appDep;
+          const uid = btn.dataset.uid;
+          const amt = Number(btn.dataset.amt) || 0;
+          if (!uid || amt <= 0) {
+            toast("بيانات الإيداع غير مكتملة");
+            return;
+          }
+          try {
+            await updateDoc(doc(db, "deposits", depId), { status: "approved" });
+            await setDoc(doc(db, "wallets", uid), { balance: increment(amt) }, { merge: true });
+            await addDoc(collection(db, "ledger"), {
+              userId: uid,
+              type: "deposit",
+              amount: amt,
+              createdAt: serverTimestamp()
+            });
+            toast("تم اعتماد الإيداع وتحديث المحفظة");
+            renderDashboard();
+          } catch (err) {
+            toast(errMsg(err));
+          }
+        };
+      });
+
+      document.querySelectorAll("[data-rej-dep]").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await updateDoc(doc(db, "deposits", btn.dataset.rejDep), { status: "rejected" });
+            toast("تم رفض طلب الإيداع");
+            renderDashboard();
+          } catch (err) {
+            toast(errMsg(err));
+          }
+        };
+      });
+    }
+
+    function renderSettingsTab(data) {
+      $("#tabBody").innerHTML = `
+        <form class="narrow card stack" id="settingsForm">
+          <h2>إعدادات المتجر العامة</h2>
+          <div class="field">
+            <label for="sPay">تعليمات الدفع والتحويل</label>
+            <textarea class="input" id="sPay">${esc(data.settings.paymentInstructions || "")}</textarea>
+          </div>
+          <div class="field">
+            <label for="sSup">معلومات الدعم الفني</label>
+            <textarea class="input" id="sSup">${esc(data.settings.supportText || "")}</textarea>
+          </div>
+          <button class="btn" type="submit">حفظ الإعدادات</button>
+        </form>
+      `;
+
+      $("#settingsForm").onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await setDoc(doc(db, "settings", "public"), {
+            paymentInstructions: $("#sPay").value.trim(),
+            supportText: $("#sSup").value.trim()
+          }, { merge: true });
+          toast("تم حفظ الإعدادات");
+        } catch (err) {
+          toast(errMsg(err));
+        }
+      };
+    }
+
+    $("#admLogout").onclick = () => signOut(auth).then(() => {
+      location.href = "index.html";
+    });
+
+    await authReady;
+    onAuthStateChanged(auth, async (u) => {
+      currentUser = u;
+      if (!u) {
+        renderLoginForm();
+        return;
+      }
+      try {
+        const ok = await checkAdminRole(u);
+        if (!ok) {
+          renderForbidden(u);
+          return;
+        }
+        renderDashboard();
+      } catch (err) {
+        renderLoginForm("تعذر التحقق من رتبة المستخدم في Firestore.");
+      }
+    });
+  </script>
 </body>
 </html>
