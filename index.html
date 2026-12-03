@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#070B14">
+<title>TOKYO — طوكيو</title>
+<meta name="description" content="طوكيو — شحن ألعاب، بطاقات رقمية، واشتراكات">
+<link rel="icon" type="image/png" href="tokyo-mark.png">
+<link rel="apple-touch-icon" href="tokyo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#070B14;
+  --surface:#0E1526;
+  --surface-2:#141E36;
+  --border:#22304F;
+  --border-hi:#3B66B8;
+  --accent:#2563EB;
+  --accent-2:#60A5FA;
+  --ink:#F1F5FF;
+  --sub:#94A3B8;
+  --muted:#64748B;
+  --ok:#10B981;
+  --warn:#F59E0B;
+  --bad:#EF4444;
+  --nav-h:68px;
+  --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:'Cairo',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.55;
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.hidden,[hidden]{display:none!important}
+
+.shell{max-width:520px;margin:0 auto;min-height:100vh}
+@media(min-width:920px){
+  .shell{max-width:1120px}
+  .page{padding:84px 28px 40px!important}
+  .page.narrow{max-width:740px;margin:0 auto}
+  .dock{top:0;bottom:auto;left:0;right:0;max-width:none;border-top:none;border-bottom:1px solid var(--border);justify-content:center;gap:10px;padding:10px 24px!important}
+  .dock button{flex-direction:row;gap:8px;padding:9px 18px!important;border-radius:10px}
+  .dock button.on{background:var(--surface-2);color:var(--accent-2)}
+}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .35s}
+.mark-circle{
+  width:88px;height:88px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#3B82F6,#1D4ED8 60%,#0B1D4A 100%);
+  border:2px solid rgba(147,197,253,.45);
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:36px;letter-spacing:-1px;
+  overflow:hidden;flex-shrink:0;user-select:none
+}
+.mark-circle img{width:100%;height:100%;object-fit:cover;display:block}
+.mark-circle.sm{width:40px;height:40px;font-size:17px}
+.mark-circle.lg{width:92px;height:92px;font-size:38px}
+
+/* Auth */
+.auth-box{min-height:100vh;padding:36px 20px calc(28px + var(--sb));display:flex;flex-direction:column;justify-content:center}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;max-width:420px;width:100%;margin:0 auto}
+.auth-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
+.auth-head h1{font-size:22px;font-weight:900;margin-top:10px;letter-spacing:1px}
+.auth-head p{font-size:13.5px;color:var(--sub);margin-top:2px}
+.mode-bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--border);margin-bottom:16px}
+.mode-bar button{padding:9px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--sub)}
+.mode-bar button.on{background:var(--accent);color:#fff}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.ctrl{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px 13px;font-size:14.5px;outline:none}
+.ctrl:focus{border-color:var(--accent-2)}
+.ctrl[readonly]{opacity:.65}
+textarea.ctrl{min-height:88px;resize:vertical}
+.pw-wrap{position:relative}.pw-wrap .ctrl{padding-left:42px}
+.pw-wrap button{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:12px;font-weight:800;padding:4px 6px}
+
+.act-btn{width:100%;padding:12px 15px;border-radius:12px;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px}
+.act-btn.primary{background:var(--accent);color:#fff}
+.act-btn.ghost{background:var(--surface-2);border:1px solid var(--border);color:var(--ink)}
+.act-btn.google{background:#fff;color:#111827;margin-top:10px}
+.act-btn[disabled]{opacity:.55;pointer-events:none}
+.err-txt{color:var(--bad);font-size:12.5px;font-weight:700;min-height:18px;margin-bottom:8px}
+.link-txt{color:var(--accent-2);font-size:13px;font-weight:700;margin-top:10px}
+
+/* Page & Header */
+.page{padding:14px 16px calc(var(--nav-h) + var(--sb) + 18px)}
+.top-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand-row strong{font-size:18px;font-weight:900;letter-spacing:1px;display:block;line-height:1.1}
+.brand-row small{font-size:11.5px;color:var(--sub);font-weight:600}
+.wallet-pill{background:var(--surface);border:1px solid var(--border-hi);border-radius:12px;padding:6px 12px;text-align:right}
+.wallet-pill small{display:block;font-size:10.5px;color:var(--sub)}
+.wallet-pill b{font-size:14px;font-weight:900;color:var(--accent-2)}
+
+.sub-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sub-top h1{flex:1;font-size:18px;font-weight:900;text-align:center}
+.back-sq{padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:800;color:var(--sub)}
+
+/* Search & Category Strip */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 12px;margin-bottom:12px}
+.search-box input{flex:1;background:none;border:none;outline:none;padding:10px 0;font-size:14px}
+.cat-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:14px}
+.cat-strip::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:8px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:800;color:var(--sub)}
+.cat-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Promo Banner */
+.hero-box{
+  position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);
+  background:linear-gradient(125deg,#10224A 0%,#0B1326 65%);margin-bottom:16px
+}
+.hero-slides{display:flex;transition:transform .45s ease}
+.hero-slide{min-width:100%;min-height:152px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background-size:cover;background-position:center;position:relative}
+.hero-slide.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(7,11,20,.88) 15%,rgba(7,11,20,.35) 75%)}
+.hero-copy{position:relative;z-index:1;max-width:72%}
+.hero-copy h2{font-size:19px;font-weight:900;line-height:1.3}
+.hero-copy p{font-size:13px;color:#CBD5E1;margin:4px 0 10px}
+.hero-cta{display:inline-block;padding:6px 14px;border-radius:9px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800}
+.hero-dots{display:flex;justify-content:center;gap:5px;padding-bottom:9px}
+.hero-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.35)}
+.hero-dots i.on{width:16px;background:var(--accent-2)}
+
+/* Section Title & Grids */
+.sec-bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.sec-bar h2{font-size:15.5px;font-weight:900}
+.sec-bar button{font-size:12.5px;font-weight:800;color:var(--accent-2)}
+
+.subcat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+@media(min-width:920px){.subcat-grid{grid-template-columns:repeat(6,1fr)}}
+.subcat-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.subcat-item img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.subcat-item span{font-size:12.5px;font-weight:800}
+
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:920px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
+.prod-item{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;text-align:right;display:flex;flex-direction:column}
+.prod-thumb{aspect-ratio:16/10;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
+.prod-ph{aspect-ratio:16/10;width:100%;display:grid;place-items:center;font-weight:900;font-size:14px;padding:8px;text-align:center;color:#fff}
+.prod-body{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px}
+.prod-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-price{font-size:12.5px;font-weight:800;color:var(--accent-2)}
+
+/* Wallet, Orders, Account, Support */
+.panel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+.w-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.w-row:last-child{border-bottom:none}
+.w-row b{display:block;font-size:14px;font-weight:800}
+.w-row small{font-size:12px;color:var(--sub)}
+.w-actions{display:flex;align-items:center;gap:6px}
+.mini-btn{padding:6px 10px;border-radius:9px;font-size:12px;font-weight:800;background:var(--surface-2);border:1px solid var(--border)}
+.mini-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.filter-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-row button{padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:800;color:var(--sub);white-space:nowrap}
+.filter-row button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.order-row{width:100%;text-align:right;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.order-row b{display:block;font-size:14px;font-weight:800}
+.order-row small{display:block;font-size:12px;color:var(--sub)}
+.tag{padding:3px 9px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid;white-space:nowrap}
+.t-pend{color:var(--warn);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
+.t-proc{color:var(--accent-2);background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.35)}
+.t-done{color:var(--ok);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
+.t-bad{color:var(--bad);background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+
+.acct-banner{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px}
+.acct-banner h2{font-size:17px;font-weight:900}
+.acct-banner small{display:block;font-size:12.5px;color:var(--sub)}
+.nav-list{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.nav-list a,.nav-list button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);font-weight:800;font-size:14px;text-align:right}
+.nav-list>*:last-child{border-bottom:none}
+.nav-list .danger{color:var(--bad)}
+
+/* Bottom Dock */
+.dock{
+  position:fixed;bottom:0;left:0;right:0;z-index:25;
+  background:var(--surface);border-top:1px solid var(--border);
+  padding:7px 8px calc(7px + var(--sb));
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 4px;border-radius:10px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.dock button .dot-tag{font-size:10px;line-height:1;padding:2px 6px;border-radius:99px;background:var(--surface-2)}
+.dock button.on{color:#fff;background:var(--accent)}
+.dock button.on .dot-tag{background:rgba(255,255,255,.2)}
+
+/* Modal Sheet */
+.backdrop{position:fixed;inset:0;background:rgba(2,6,15,.72);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.backdrop.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;left:50%;bottom:0;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;z-index:41;
+  transform:translate(-50%,102%);transition:transform .28s ease;
+  background:var(--surface);border:1px solid var(--border-hi);border-bottom:none;border-radius:20px 20px 0 0;
+  padding:16px 16px calc(22px + var(--sb));
+}
+.drawer.on{transform:translate(-50%,0)}
+@media(min-width:920px){
+  .drawer{top:50%;bottom:auto;border-radius:18px;border-bottom:1px solid var(--border-hi);transform:translate(-50%,-48%);opacity:0;pointer-events:none}
+  .drawer.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+}
+.pkg-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.pkg-btn{padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);text-align:center}
+.pkg-btn.on{border-color:var(--accent-2);background:rgba(37,99,235,.18)}
+.pkg-btn b{display:block;font-size:13.5px}
+.pkg-btn small{color:var(--accent-2);font-weight:800;font-size:12px}
+.sum-line{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:12px;font-size:13.5px}
+.empty-box{text-align:center;color:var(--sub);padding:28px 12px;font-size:13.5px}
+</style>
+</head>
+<body>
+<div id="splash"><div class="mark-circle" data-tk-badge>to</div></div>
+
+<section id="authView" class="auth-box hidden">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div class="mark-circle" data-tk-badge>to</div>
+      <h1>TOKYO</h1>
+      <p>منصة شحن الألعاب والبطاقات والخدمات الرقمية</p>
+    </div>
+    <div class="mode-bar">
+      <button type="button" data-mode="login" class="on">دخول</button>
+      <button type="button" data-mode="reg">تسجيل جديد</button>
+    </div>
+    <form id="authForm">
+      <div class="field reg-fld hidden"><label>الاسم</label><input class="ctrl" id="fName" placeholder="اسمك"></div>
+      <div class="field reg-fld hidden"><label>رقم الهاتف</label><input class="ctrl num" id="fPhone" type="tel" placeholder="09XXXXXXXX" style="text-align:right"></div>
+      <div class="field"><label>البريد الإلكتروني</label><input class="ctrl" id="fEmail" type="email" dir="ltr" placeholder="name@example.com" style="text-align:right" required></div>
+      <div class="field"><label>كلمة المرور</label><div class="pw-wrap"><input class="ctrl" id="fPass" type="password" minlength="6" placeholder="••••••" required><button type="button" data-toggle-pw="fPass">إظهار</button></div></div>
+      <div class="err-txt" id="fErr"></div>
+      <button class="act-btn primary" id="fSubmit" type="submit">دخول</button>
+      <div style="text-align:center" class="login-fld"><button type="button" class="link-txt" id="fReset">نسيت كلمة المرور؟</button></div>
+    </form>
+    <button class="act-btn google" id="fGoogle" type="button">الدخول عبر Google</button>
+  </div>
+</section>
+
+<section id="appView" class="hidden">
+  <div class="shell">
+    <main id="pageHost"></main>
+  </div>
+  <nav class="dock" id="dock">
+    <button type="button" data-nav="home"><span class="dot-tag">01</span><span>الرئيسية</span></button>
+    <button type="button" data-nav="wallet"><span class="dot-tag">02</span><span>المحفظة</span></button>
+    <button type="button" data-nav="orders"><span class="dot-tag">03</span><span>طلباتي</span></button>
+    <button type="button" data-nav="account"><span class="dot-tag">04</span><span>حسابي</span></button>
+  </nav>
+</section>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="drawer" id="drawer"></div>
+
+<script type="module">
+import {
+  auth, db, esc, toast, errMsg, authReady, fdate,
+  onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut,
+  collection, doc, getDoc, setDoc, getDocs, query, limit
+} from "./lib.js";
+import {
+  GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+  sendPasswordResetEmail, updateProfile, updatePassword
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $ = s => document.querySelector(s);
+const toMinor = v => Math.round(parseFloat(String(v || "0").replace(",", ".")) * 100);
+const fmtMoney = (minor, cur = "د.ل") => `<span class="num">${((Number(minor) || 0) / 100).toFixed(2)}</span> ${esc(cur)}`;
+const toMs = t => typeof t === "number" ? t : t?.toMillis ? t.toMillis() : (t?.seconds ? t.seconds * 1000 : 0);
+
+function applyBrandMark(){
+  document.querySelectorAll("[data-tk-badge]").forEach(box => {
+    const img = new Image();
+    img.src = "tokyo-mark.png";
+    img.alt = "TOKYO";
+    img.onload = () => { box.innerHTML = ""; box.appendChild(img); };
+  });
+}
+applyBrandMark();
+
+function compressReceipt(file){
+  return new Promise((resolve, reject) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, 900 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * r));
+      c.height = Math.max(1, Math.round(img.height * r));
+      const x = c.getContext("2d");
+      x.fillStyle = "#fff";
+      x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      resolve(c.toDataURL("image/jpeg", 0.72));
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); reject(new Error("تعذر قراءة الصورة")); };
+    img.src = u;
+  });
+}
+
+const DEF_CATS_BAR = [
+  { key: "all", name: "الكل" },
+  { key: "games", name: "ألعاب" },
+  { key: "cards", name: "بطاقات" },
+  { key: "local", name: "رصيد محلي" },
+  { key: "subs", name: "اشتراكات" },
+  { key: "apps", name: "تطبيقات" }
+];
+
+const DEF_WALLETS = [
+  { key: "libyana", name: "ليبيانا", sub: "رصيد ليبيانا", cur: "د.ل", account: "", note: "", fields: ["sender"] },
+  { key: "almadar", name: "المدار", sub: "رصيد المدار", cur: "د.ل", account: "", note: "", fields: ["sender"] },
+  { key: "bank", name: "مصرفي", sub: "تحويل مصرفي", cur: "د.ل", account: "", note: "", fields: ["account", "shot"] },
+  { key: "usdt", name: "USDT", sub: "محفظة رقمية", cur: "$", account: "", note: "", fields: ["txid", "shot"] }
+];
+
+const FIELD_META = {
+  sender: { label: "الرقم المحوّل منه", type: "tel" },
+  account: { label: "رقم الحساب المحوّل منه", type: "text" },
+  txid: { label: "رقم العملية (TxID)", type: "text" },
+  shot: { label: "صورة الإيصال", type: "image" }
+};
+
+const STATE = {
+  user: null,
+  me: null,
+  categories: [],
+  products: [],
+  banners: [],
+  orders: [],
+  deposits: [],
+  tickets: [],
+  settings: { payments: DEF_WALLETS, channels: [], support: {}, faq: [] },
+  filterType: "all",
+  search: "",
+  showMore: false,
+  orderFilter: "all",
+  txFilter: "all",
+  subRoute: null
+};
+
+const activeWallets = () => (Array.isArray(STATE.settings.payments) && STATE.settings.payments.length)
+  ? STATE.settings.payments.filter(w => w.enabled !== false)
+  : DEF_WALLETS;
+const getWallet = k => activeWallets().find(w => w.key === k) || activeWallets()[0] || DEF_WALLETS[0];
+const curWalletKey = () => {
+  const list = activeWallets();
+  const chosen = STATE.me?.defWallet;
+  return (list.find(w => w.key === chosen) || list[0]).key;
+};
+const walletBal = k => Number(STATE.me?.wallets?.[k] || 0);
+const pkgPrice = (opt, wk) => Number(opt?.prices && (wk in opt.prices) ? opt.prices[wk] : (opt?.price || 0)) || 0;
+const minPkgPrice = (p, wk) => {
+  const vals = (p.options || []).filter(o => !o.off).map(o => pkgPrice(o, wk)).filter(v => v > 0);
+  return vals.length ? Math.min(...vals) : 0;
+};
+
+/* Auth */
+let authMode = "login", pendingReg = null;
+document.querySelectorAll(".mode-bar button").forEach(b => b.onclick = () => {
+  authMode = b.dataset.mode;
+  document.querySelectorAll(".mode-bar button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".reg-fld").forEach(x => x.classList.toggle("hidden", authMode !== "reg"));
+  document.querySelectorAll(".login-fld").forEach(x => x.classList.toggle("hidden", authMode === "reg"));
+  $("#fSubmit").textContent = authMode === "reg" ? "تسجيل جديد" : "دخول";
+  $("#fErr").textContent = "";
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-toggle-pw]");
+  if (!t) return;
+  const inp = document.getElementById(t.dataset.togglePw);
+  inp.type = inp.type === "password" ? "text" : "password";
+  t.textContent = inp.type === "password" ? "إظهار" : "إخفاء";
+});
+
+$("#authForm").onsubmit = async e => {
+  e.preventDefault();
+  $("#fErr").textContent = "";
+  const email = $("#fEmail").value.trim(), pass = $("#fPass").value;
+  if (authMode === "reg" && $("#fName").value.trim().length < 2) {
+    $("#fErr").textContent = "يرجى كتابة الاسم";
+    return;
+  }
+  $("#fSubmit").disabled = true;
+  try {
+    if (authMode === "reg") {
+      pendingReg = { name: $("#fName").value.trim(), phone: $("#fPhone").value.trim(), email };
+      const cr = await createUserWithEmailAndPassword(auth, email, pass);
+      await updateProfile(cr.user, { displayName: pendingReg.name });
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch (err) {
+    $("#fErr").textContent = errMsg(err);
+    $("#fSubmit").disabled = false;
+  }
+};
+$("#fReset").onclick = async () => {
+  const email = $("#fEmail").value.trim();
+  if (!email) return $("#fErr").textContent = "اكتب بريدك الإلكتروني أولاً";
+  try { await sendPasswordResetEmail(auth, email); toast("تم إرسال رابط الاستعادة لبريدك", "s"); }
+  catch (err) { $("#fErr").textContent = errMsg(err); }
+};
+$("#fGoogle").onclick = async () => {
+  const prov = new GoogleAuthProvider();
+  prov.setCustomParameters({ prompt: "select_account" });
+  try { await signInWithPopup(auth, prov); }
+  catch (err) {
+    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/cancelled-popup-request"].includes(err.code)) {
+      return signInWithRedirect(auth, prov);
+    }
+    $("#fErr").textContent = errMsg(err);
+  }
+};
+getRedirectResult(auth).catch(err => { $("#fErr").textContent = errMsg(err); });
+
+/* Firestore Data */
+async function loadProfileAndAccount(u){
+  const uRef = doc(db, "users", u.uid);
+  const snap = await getDoc(uRef);
+  const fallbackLabel = (u.displayName || (u.email || "").split("@")[0] || "مستخدم").trim();
+  if (!snap.exists()) {
+    const fresh = {
+      uid: u.uid,
+      short: u.uid.slice(0, 6).toUpperCase(),
+      name: pendingReg?.name || fallbackLabel,
+      phone: pendingReg?.phone || "",
+      email: u.email || "",
+      role: "user",
+      defWallet: "libyana",
+      wallets: { libyana: 0, almadar: 0, bank: 0, usdt: 0 },
+      createdAt: serverTimestamp()
+    };
+    await setDoc(uRef, fresh, { merge: true });
+    pendingReg = null;
+    STATE.me = fresh;
+  } else {
+    const d = snap.data();
+    if (pendingReg) {
+      await setDoc(uRef, { name: pendingReg.name || d.name, phone: pendingReg.phone || d.phone }, { merge: true });
+      pendingReg = null;
+    }
+    STATE.me = {
+      short: d.short || u.uid.slice(0, 6).toUpperCase(),
+      name: d.name || fallbackLabel,
+      phone: d.phone || "",
+      email: d.email || u.email || "",
+      role: d.role || "user",
+      defWallet: d.defWallet || "libyana",
+      wallets: {
+        libyana: Number(d.wallets?.libyana || 0),
+        almadar: Number(d.wallets?.almadar || 0),
+        bank: Number(d.wallets?.bank || 0),
+        usdt: Number(d.wallets?.usdt || 0)
+      }
+    };
+  }
+
+  const grabMine = async colName => {
+    try {
+      const s = await getDocs(query(collection(db, colName), limit(100)));
+      return s.docs.map(x => ({ id: x.id, ...x.data() })).filter(x => x.userId === u.uid).sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+    } catch { return []; }
+  };
+  [STATE.orders, STATE.deposits, STATE.tickets] = await Promise.all([
+    grabMine("orders"),
+    grabMine("deposits"),
+    grabMine("tickets")
+  ]);
+}
+
+async function loadCatalog(){
+  const grabAll = async (colName, max = 100) => {
+    try {
+      const s = await getDocs(query(collection(db, colName), limit(max)));
+      return s.docs.map(x => ({ id: x.id, ...x.data() }));
+    } catch { return []; }
+  };
+  const byOrd = (a, b) => (a.sort ?? a.order ?? 999) - (b.sort ?? b.order ?? 999);
+  const [cats, prods, bans, sSnap] = await Promise.all([
+    grabAll("categories", 100),
+    grabAll("products", 200),
+    grabAll("banners", 50),
+    getDoc(doc(db, "settings", "public"))
+  ]);
+  STATE.categories = cats.filter(c => c.published !== false).sort(byOrd);
+  STATE.banners = bans.filter(b => b.published !== false).map(b => ({ ...b, img: b.image || b.imageUrl || "" })).sort(byOrd);
+  STATE.products = prods.filter(p => p.published !== false && p.available !== false).map(p => ({
+    ...p,
+    img: p.image || p.imageUrl || "",
+    catId: p.catId || p.categoryId || "",
+    category: p.category || "games",
+    needsInput: Boolean(p.needsInput ?? p.requirements),
+    inputLabel: p.inputLabel || p.requirements || "ID الحساب",
+    options: Array.isArray(p.options) && p.options.length
+      ? p.options
+      : [{ label: p.delivery || "باقة أساسية", price: Number(p.price || 0), off: false }]
+  })).sort(byOrd);
+  if (sSnap.exists()) {
+    const sd = sSnap.data();
+    STATE.settings = {
+      ...STATE.settings,
+      ...sd,
+      support: {
+        whatsapp: sd.whatsapp || sd.support?.whatsapp || "",
+        telegram: sd.telegram || sd.support?.telegram || ""
+      },
+      payments: Array.isArray(sd.payments) && sd.payments.length ? sd.payments : DEF_WALLETS
+    };
+  }
+}
+
+/* Router & Render */
+function currentTab(){
+  if (STATE.subRoute) return "account";
+  const h = (location.hash || "#home").slice(1);
+  return ["home", "wallet", "orders", "account"].includes(h) ? h : "home";
+}
+
+function render(){
+  if (!STATE.user) return;
+  const tab = currentTab();
+  document.querySelectorAll("#dock button").forEach(b => b.classList.toggle("on", b.dataset.nav === tab));
+  const host = $("#pageHost");
+  if (tab === "home") {
+    host.innerHTML = `<div class="page">${viewHome()}</div>`;
+    bindHome();
+  } else if (tab === "wallet") {
+    host.innerHTML = `<div class="page">${viewWallet()}</div>`;
+  } else if (tab === "orders") {
+    host.innerHTML = `<div class="page narrow">${viewOrders()}</div>`;
+  } else {
+    host.innerHTML = `<div class="page narrow">${viewAccountSub()}</div>`;
+    bindAccountSub();
+  }
+  applyBrandMark();
+}
+
+window.addEventListener("hashchange", () => { STATE.subRoute = null; render(); window.scrollTo(0, 0); });
+document.querySelectorAll("#dock button").forEach(b => {
+  b.onclick = () => { STATE.subRoute = null; location.hash = "#" + b.dataset.nav; };
+});
+
+function viewHome(){
+  const wk = curWalletKey(), wObj = getWallet(wk);
+  const q = STATE.search.trim().toLowerCase();
+  const list = STATE.products.filter(p =>
+    (STATE.filterType === "all" || p.category === STATE.filterType) &&
+    (!q || String(p.name || "").toLowerCase().includes(q))
+  );
+  const visible = (!q && !STATE.showMore) ? list.slice(0, 12) : list;
+  const slides = STATE.banners.length ? STATE.banners : [
+    { title: "مرحباً بك في TOKYO", subtitle: "شحن فوري للبطاقات والألعاب والخدمات الرقمية", cta: "تصفح المنتجات", link: "games" }
+  ];
+
+  return `
+    <div class="top-strip">
+      <div class="brand-row">
+        <div class="mark-circle sm" data-tk-badge>to</div>
+        <div><strong>TOKYO</strong><small>طوكيو للخدمات الرقمية</small></div>
+      </div>
+      <button type="button" class="wallet-pill" onclick="switchWalletSheet()">
+        <small>${esc(wObj.name)} ▾</small>
+        <b>${fmtMoney(walletBal(wk), wObj.cur)}</b>
+      </button>
+    </div>
+
+    <div class="hero-box">
+      <div class="hero-slides" id="heroTrack">
+        ${slides.map(s => `
+          <div class="hero-slide ${s.img ? "has-img" : ""}" style="${s.img ? `background-image:url('${esc(s.img)}')` : ""}">
+            <div class="hero-copy">
+              <h2>${esc(s.title || "TOKYO")}</h2>
+              ${s.subtitle ? `<p>${esc(s.subtitle)}</p>` : ""}
+              ${s.cta ? `<button type="button" class="hero-cta" data-go-link="${esc(s.link || "")}">${esc(s.cta)}</button>` : ""}
+            </div>
+            <div class="mark-circle sm" data-tk-badge style="position:relative;z-index:1">to</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="hero-dots" id="heroDots">${slides.length > 1 ? slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : ""}</div>
+    </div>
+
+    <label class="search-box">
+      <span>بحث</span>
+      <input id="searchInp" placeholder="ابحث عن منتج أو لعبة..." value="${esc(STATE.search)}" autocomplete="off">
+    </label>
+
+    <div class="cat-strip">
+      ${DEF_CATS_BAR.map(c => `<button type="button" class="cat-pill ${STATE.filterType === c.key ? "on" : ""}" onclick="setTypeFilter('${c.key}')">${esc(c.name)}</button>`).join("")}
+    </div>
+
+    ${STATE.categories.length && !q ? `
+      <div class="sec-bar"><h2>الأقسام</h2></div>
+      <div class="subcat-grid">
+        ${STATE.categories.map(c => {
+          const ci = c.image || c.imageUrl || "";
+          return `<button type="button" class="subcat-item" onclick="openCatDrawer('${c.id}')">
+            ${ci ? `<img src="${esc(ci)}" alt="">` : `<div class="mark-circle sm" data-tk-badge>to</div>`}
+            <span>${esc(c.name)}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    ` : ""}
+
+    <div class="sec-bar">
+      <h2>${q ? "نتائج البحث" : "المنتجات"}</h2>
+      ${(!q && list.length > 12) ? `<button type="button" onclick="toggleShowMore()">${STATE.showMore ? "عرض أقل" : "عرض الكل"}</button>` : ""}
+    </div>
+
+    ${visible.length ? `
+      <div class="prod-grid">
+        ${visible.map(p => {
+          const mp = minPkgPrice(p, wk);
+          const thumb = p.img
+            ? `<img class="prod-thumb" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`
+            : `<div class="prod-ph" style="background:linear-gradient(135deg,#1E3A8A,#0F172A)">${esc(p.name)}</div>`;
+          return `<button type="button" class="prod-item" onclick="openProductDrawer('${p.id}')">
+            ${thumb}
+            <div class="prod-body">
+              <div class="prod-name">${esc(p.name)}</div>
+              <div class="prod-price">${mp > 0 ? `من ${fmtMoney(mp, wObj.cur)}` : "اختر الباقة"}</div>
+            </div>
+          </button>`;
+        }).join("")}
+      </div>
+    ` : `<div class="empty-box">لا توجد منتجات مطابقة حالياً</div>`}
+  `;
+}
+
+function bindHome(){
+  const inp = $("#searchInp");
+  if (inp) {
+    inp.oninput = () => {
+      STATE.search = inp.value;
+      render();
+      const next = document.getElementById("searchInp");
+      if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+    };
+  }
+  document.querySelectorAll("[data-go-link]").forEach(b => b.onclick = () => {
+    const l = b.dataset.goLink;
+    if (!l) return;
+    if (/^https?:\/\//.test(l)) return window.open(l, "_blank");
+    if (DEF_CATS_BAR.some(c => c.key === l)) return setTypeFilter(l);
+    if (STATE.products.some(p => p.id === l)) return openProductDrawer(l);
+  });
+  const track = $("#heroTrack");
+  if (track && track.children.length > 1) {
+    let idx = 0;
+    const total = track.children.length;
+    setInterval(() => {
+      idx = (idx + 1) % total;
+      track.style.transform = `translateX(${idx * 100}%)`;
+      document.querySelectorAll("#heroDots i").forEach((d, k) => d.classList.toggle("on", k === idx));
+    }, 4500);
+  }
+}
+
+function viewWallet(){
+  const list = activeWallets(), curKey = curWalletKey();
+  const txItems = [];
+  STATE.deposits.forEach(d => {
+    const wk = d.wallet || "libyana";
+    const wObj = getWallet(wk);
+    txItems.push({
+      t: toMs(d.createdAt),
+      title: `شحن ${wObj.name}`,
+      sub: `${d.status === "approved" ? "معتمد" : d.status === "rejected" ? "مرفوض" : "قيد المراجعة"} · ${fdate(d.createdAt)}`,
+      amt: Number(d.amount || 0),
+      cur: d.cur || wObj.cur,
+      pos: true
+    });
+  });
+  STATE.orders.forEach(o => {
+    txItems.push({
+      t: toMs(o.createdAt),
+      title: `طلب ${o.productName || ""}`,
+      sub: `${o.optionLabel || ""} · ${fdate(o.createdAt)}`,
+      amt: -Math.abs(Number(o.price || 0)),
+      cur: o.cur || "د.ل",
+      pos: false
+    });
+  });
+  txItems.sort((a, b) => b.t - a.t);
+  const filteredTx = txItems.filter(x => STATE.txFilter === "all" || (STATE.txFilter === "in" ? x.pos : !x.pos));
+
+  return `
+    <div class="sub-top">
+      <button type="button" class="back-sq" onclick="location.hash='#home'">رجوع</button>
+      <h1>المحفظة</h1>
+      <span style="width:48px"></span>
+    </div>
+
+    <div class="panel-card">
+      ${list.map(w => {
+        const isCur = w.key === curKey;
+        return `<div class="w-row">
+          <div>
+            <b>${esc(w.name)} ${isCur ? "· النشطة" : ""}</b>
+            <small>${fmtMoney(walletBal(w.key), w.cur)}</small>
+          </div>
+          <div class="w-actions">
+            ${!isCur ? `<button type="button" class="mini-btn" onclick="selectDefaultWallet('${w.key}')">تفعيل</button>` : `<span class="mini-btn active">مفعّلة</span>`}
+            <button type="button" class="mini-btn active" onclick="openTopupDrawer('${w.key}')">+ شحن</button>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+
+    <div class="sec-bar"><h2>سجل العمليات</h2></div>
+    <div class="filter-row">
+      ${[["all", "الكل"], ["in", "إيداع"], ["out", "مشتريات"]].map(([k, lbl]) =>
+        `<button type="button" class="${STATE.txFilter === k ? "on" : ""}" onclick="setTxFilter('${k}')">${lbl}</button>`
+      ).join("")}
+    </div>
+
+    ${filteredTx.length ? `<div class="panel-card">${filteredTx.map(x => `
+      <div class="w-row">
+        <div><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></div>
+        <strong style="color:${x.pos ? "var(--ok)" : "var(--bad)"}">${x.pos ? "+" : "−"} ${fmtMoney(Math.abs(x.amt), x.cur)}</strong>
+      </div>
+    `).join("")}</div>` : `<div class="empty-box">لا توجد عمليات مسجلة</div>`}
+  `;
+}
+
+function viewOrders(){
+  const list = STATE.orders.filter(o => {
+    if (STATE.orderFilter === "all") return true;
+    if (STATE.orderFilter === "active") return ["pending", "processing"].includes(o.status);
+    return o.status === STATE.orderFilter;
+  });
+  const stMap = {
+    pending: ["قيد التنفيذ", "t-pend"],
+    processing: ["جاري التنفيذ", "t-proc"],
+    done: ["مكتمل", "t-done"],
+    cancelled: ["ملغي", "t-bad"]
+  };
+
+  return `
+    <div class="sub-top">
+      <button type="button" class="back-sq" onclick="location.hash='#home'">رجوع</button>
+      <h1>طلباتي</h1>
+      <span style="width:48px"></span>
+    </div>
+
+    <div class="filter-row">
+      ${[["all", "الكل"], ["active", "قيد التنفيذ"], ["done", "مكتمل"], ["cancelled", "ملغي"]].map(([k, lbl]) =>
+        `<button type="button" class="${STATE.orderFilter === k ? "on" : ""}" onclick="setOrderFilter('${k}')">${lbl}</button>`
+      ).join("")}
+    </div>
+
+    ${list.length ? list.map(o => {
+      const [txt, cls] = stMap[o.status] || stMap.pending;
+      return `<button type="button" class="order-row" onclick="openOrderDrawer('${o.id}')">
+        <div>
+          <b>${esc(o.productName || "طلب")}</b>
+          <small>${esc(o.optionLabel || "")} · #${esc(o.no || o.id.slice(0, 6))}</small>
+          <small>${fdate(o.createdAt)} · ${fmtMoney(o.price, o.cur)}</small>
+        </div>
+        <span class="tag ${cls}">${txt}</span>
+      </button>`;
+    }).join("") : `<div class="empty-box">لا توجد طلبات في هذا القسم</div>`}
+  `;
+}
+
+function viewAccountSub(){
+  const m = STATE.me || {};
+  const initial = (m.name || m.email || "T").trim()[0].toUpperCase();
+  const wk = curWalletKey(), wObj = getWallet(wk);
+
+  if (!STATE.subRoute) {
+    return `
+      <div class="sub-top">
+        <button type="button" class="back-sq" onclick="location.hash='#home'">رجوع</button>
+        <h1>حسابي</h1>
+        <span style="width:48px"></span>
+      </div>
+      <div class="acct-banner">
+        <div class="mark-circle sm">${esc(initial)}</div>
+        <div>
+          <h2>${esc(m.name || "مستخدم")}</h2>
+          <small>ID: <span class="num">${esc(m.short || "")}</span> · ${fmtMoney(walletBal(wk), wObj.cur)}</small>
+        </div>
+      </div>
+      <div class="nav-list">
+        <button type="button" onclick="openSub('channels')"><span>قنواتي</span><span>›</span></button>
+        <button type="button" onclick="openSub('support')"><span>الدعم والتذاكر</span><span>›</span></button>
+        <button type="button" onclick="openSub('info')"><span>معلومات الحساب</span><span>›</span></button>
+        <button type="button" class="danger" onclick="doLogout()"><span>تسجيل الخروج</span><span>×</span></button>
+      </div>
+    `;
+  }
+
+  if (STATE.subRoute === "channels") {
+    const ch = STATE.settings.channels || [];
+    return `
+      <div class="sub-top">
+        <button type="button" class="back-sq" onclick="openSub(null)">رجوع</button>
+        <h1>قنواتي</h1>
+        <span style="width:48px"></span>
+      </div>
+      ${ch.length ? `<div class="panel-card">${ch.map(c => `
+        <div class="w-row">
+          <div><b>${esc(c.title || "قناة")}</b><small>${esc(c.handle || "")}</small></div>
+          <a class="mini-btn active" href="${esc(c.url || "#")}" target="_blank" rel="noopener">${esc(c.btn || "فتح")}</a>
+        </div>
+      `).join("")}</div>` : `<div class="empty-box">لا توجد قنوات مضافة حالياً</div>`}
+    `;
+  }
+
+  if (STATE.subRoute === "support") {
+    const sp = STATE.settings.support || {};
+    const wa = String(sp.whatsapp || "").replace(/[^\d]/g, "");
+    const tg = String(sp.telegram || "").replace(/^@/, "");
+    return `
+      <div class="sub-top">
+        <button type="button" class="back-sq" onclick="openSub(null)">رجوع</button>
+        <h1>الدعم والتذاكر</h1>
+        <span style="width:48px"></span>
+      </div>
+      ${(wa || tg) ? `<div class="panel-card" style="display:flex;gap:8px;flex-wrap:wrap">
+        ${wa ? `<a class="mini-btn active" href="https://wa.me/${wa}" target="_blank" rel="noopener">واتساب الدعم</a>` : ""}
+        ${tg ? `<a class="mini-btn" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">تيليجرام الدعم</a>` : ""}
+      </div>` : ""}
+      <form class="panel-card" id="ticketForm">
+        <div class="field"><label>نوع التذكرة</label><select class="ctrl" id="tkKind"><option>استفسار عام</option><option>مشكلة في طلب</option><option>مشكلة في شحن الرصيد</option><option>اقتراح</option></select></div>
+        <div class="field"><label>الرسالة</label><textarea class="ctrl" id="tkBody" placeholder="اكتب تفاصيل رسالتك..." required></textarea></div>
+        <button class="act-btn primary" type="submit">إرسال التذكرة</button>
+      </form>
+      ${STATE.tickets.length ? `<div class="panel-card">${STATE.tickets.map(t => `
+        <div class="w-row" style="flex-direction:column;align-items:stretch">
+          <div style="display:flex;justify-content:space-between"><b>${esc(t.type || t.subject || "تذكرة")}</b><span class="tag ${t.status === "closed" ? "t-done" : "t-pend"}">${t.status === "closed" ? "مغلقة" : "مفتوحة"}</span></div>
+          <small style="margin-top:4px">${esc(t.message || "")}</small>
+          ${t.reply ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:13px"><b>الرد:</b> ${esc(t.reply)}</div>` : ""}
+        </div>
+      `).join("")}</div>` : ""}
+    `;
+  }
+
+  return `
+    <div class="sub-top">
+      <button type="button" class="back-sq" onclick="openSub(null)">رجوع</button>
+      <h1>معلومات الحساب</h1>
+      <span style="width:48px"></span>
+    </div>
+    <form class="panel-card" id="infoForm">
+      <div class="field"><label>الاسم</label><input class="ctrl" id="infName" value="${esc(m.name || "")}" required></div>
+      <div class="field"><label>رقم الهاتف</label><input class="ctrl num" id="infPhone" type="tel" value="${esc(m.phone || "")}" style="text-align:right"></div>
+      <div class="field"><label>البريد الإلكتروني</label><input class="ctrl" value="${esc(m.email || "")}" readonly dir="ltr" style="text-align:right"></div>
+      <div class="field"><label>كلمة مرور جديدة (اختياري)</label><input class="ctrl" id="infPass" type="password" placeholder="اتركها فارغة لعدم التغيير"></div>
+      <button class="act-btn primary" type="submit">حفظ التعديلات</button>
+    </form>
+  `;
+}
+
+function bindAccountSub(){
+  const tkF = $("#ticketForm");
+  if (tkF) {
+    tkF.onsubmit = async e => {
+      e.preventDefault();
+      const msg = $("#tkBody").value.trim();
+      if (msg.length < 4) return toast("اكتب رسالة أوضح", "e");
+      await addDoc(collection(db, "tickets"), {
+        userId: STATE.user.uid,
+        userName: STATE.me?.name || "",
+        userEmail: STATE.me?.email || "",
+        type: $("#tkKind").value,
+        subject: $("#tkKind").value,
+        message: msg,
+        status: "open",
+        createdAt: serverTimestamp()
+      });
+      toast("تم إرسال التذكرة ✓", "s");
+      await loadProfileAndAccount(STATE.user);
+      render();
+    };
+  }
+  const infF = $("#infoForm");
+  if (infF) {
+    infF.onsubmit = async e => {
+      e.preventDefault();
+      const name = $("#infName").value.trim(), phone = $("#infPhone").value.trim(), pass = $("#infPass").value;
+      if (name.length < 2) return toast("اكتب الاسم", "e");
+      await setDoc(doc(db, "users", STATE.user.uid), { name, phone }, { merge: true });
+      if (pass) {
+        if (pass.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", "e");
+        await updatePassword(STATE.user, pass);
+      }
+      toast("تم حفظ التعديلات ✓", "s");
+      await loadProfileAndAccount(STATE.user);
+      STATE.subRoute = null;
+      render();
+    };
+  }
+}
+
+/* Drawers */
+function openDrawer(html){
+  $("#drawer").innerHTML = html;
+  $("#drawer").classList.add("on");
+  $("#backdrop").classList.add("on");
+  applyBrandMark();
+}
+function closeDrawer(){
+  $("#drawer").classList.remove("on");
+  $("#backdrop").classList.remove("on");
+}
+$("#backdrop").onclick = closeDrawer;
+window.closeDrawer = closeDrawer;
+
+window.setTypeFilter = k => { STATE.filterType = k; STATE.showMore = false; render(); };
+window.toggleShowMore = () => { STATE.showMore = !STATE.showMore; render(); };
+window.setOrderFilter = k => { STATE.orderFilter = k; render(); };
+window.setTxFilter = k => { STATE.txFilter = k; render(); };
+window.openSub = r => { STATE.subRoute = r; render(); };
+window.doLogout = async () => { await signOut(auth); location.hash = ""; };
+
+window.selectDefaultWallet = async k => {
+  await setDoc(doc(db, "users", STATE.user.uid), { defWallet: k }, { merge: true });
+  STATE.me.defWallet = k;
+  toast(`تم تفعيل ${getWallet(k).name} ✓`, "s");
+  render();
+};
+
+window.switchWalletSheet = () => {
+  const cur = curWalletKey();
+  openDrawer(`
+    <h3 style="margin-bottom:10px">اختيار المحفظة</h3>
+    ${activeWallets().map(w => `
+      <div class="w-row">
+        <div><b>${esc(w.name)}</b><small>${fmtMoney(walletBal(w.key), w.cur)}</small></div>
+        <button type="button" class="mini-btn ${w.key === cur ? "active" : ""}" onclick="selectDefaultWallet('${w.key}');closeDrawer()">${w.key === cur ? "الحالية" : "اختيار"}</button>
+      </div>
+    `).join("")}
+  `);
+};
+
+window.openCatDrawer = catId => {
+  const c = STATE.categories.find(x => x.id === catId);
+  if (!c) return;
+  const items = STATE.products.filter(p => p.catId === catId);
+  const wk = curWalletKey(), wObj = getWallet(wk);
+  openDrawer(`
+    <h3 style="margin-bottom:10px">${esc(c.name)}</h3>
+    ${items.length ? `<div class="prod-grid">${items.map(p => {
+      const mp = minPkgPrice(p, wk);
+      return `<button type="button" class="prod-item" onclick="closeDrawer();setTimeout(()=>openProductDrawer('${p.id}'),150)">
+        ${p.img ? `<img class="prod-thumb" src="${esc(p.img)}" alt="">` : `<div class="prod-ph" style="background:#1E293B">${esc(p.name)}</div>`}
+        <div class="prod-body"><div class="prod-name">${esc(p.name)}</div><div class="prod-price">${mp > 0 ? `من ${fmtMoney(mp, wObj.cur)}` : "اختر الباقة"}</div></div>
+      </button>`;
+    }).join("")}</div>` : `<div class="empty-box">لا توجد منتجات في هذا القسم</div>`}
+  `);
+};
+
+window.openProductDrawer = pid => {
+  const p = STATE.products.find(x => x.id === pid);
+  if (!p) return;
+  const wk = curWalletKey(), wObj = getWallet(wk);
+  const opts = (p.options || []).filter(o => !o.off);
+  let chosenIdx = opts.length === 1 ? 0 : -1;
+
+  openDrawer(`
+    <h3 style="margin-bottom:4px">${esc(p.name)}</h3>
+    ${p.description ? `<p style="font-size:13px;color:var(--sub);margin-bottom:8px">${esc(p.description)}</p>` : ""}
+    <div class="pkg-list" id="pkgBox">
+      ${opts.map((o, idx) => `<button type="button" class="pkg-btn ${idx === chosenIdx ? "on" : ""}" data-idx="${idx}">
+        <b>${esc(o.label || "باقة")}</b>
+        <small>${fmtMoney(pkgPrice(o, wk), wObj.cur)}</small>
+      </button>`).join("")}
+    </div>
+    ${p.needsInput ? `<div class="field"><label>${esc(p.inputLabel)}</label><input class="ctrl" id="ordInp" placeholder="أدخل البيانات المطلوبة"></div>` : ""}
+    <div class="sum-line"><span>رصيد ${esc(wObj.name)}: ${fmtMoney(walletBal(wk), wObj.cur)}</span><b id="ordTotal">${chosenIdx >= 0 ? fmtMoney(pkgPrice(opts[chosenIdx], wk), wObj.cur) : "—"}</b></div>
+    <button type="button" class="act-btn primary" id="ordConfirm">تأكيد الشراء</button>
+  `);
+
+  document.querySelectorAll("#pkgBox .pkg-btn").forEach(btn => {
+    btn.onclick = () => {
+      chosenIdx = Number(btn.dataset.idx);
+      document.querySelectorAll("#pkgBox .pkg-btn").forEach(b => b.classList.toggle("on", Number(b.dataset.idx) === chosenIdx));
+      $("#ordTotal").innerHTML = fmtMoney(pkgPrice(opts[chosenIdx], wk), wObj.cur);
+    };
+  });
+
+  $("#ordConfirm").onclick = async () => {
+    if (chosenIdx < 0) return toast("اختر باقة أولاً", "e");
+    const userInp = $("#ordInp")?.value.trim() || "";
+    if (p.needsInput && !userInp) return toast("يرجى إدخال البيانات المطلوبة", "e");
+    const opt = opts[chosenIdx];
+    const price = pkgPrice(opt, wk);
+    if (walletBal(wk) < price) return toast("الرصيد غير كافٍ في المحفظة", "e");
+
+    const nextBal = Math.max(0, walletBal(wk) - price);
+    await setDoc(doc(db, "users", STATE.user.uid), { wallets: { ...STATE.me.wallets, [wk]: nextBal } }, { merge: true });
+    await addDoc(collection(db, "orders"), {
+      userId: STATE.user.uid,
+      no: String(Date.now()).slice(-6),
+      productId: p.id,
+      productName: p.name,
+      optionLabel: opt.label || "",
+      input: userInp,
+      price,
+      total: price,
+      cur: wObj.cur,
+      wallet: wk,
+      status: "pending",
+      fulfillment: "pending",
+      payment: { status: "paid", method: "wallet" },
+      createdAt: serverTimestamp()
+    });
+    closeDrawer();
+    toast("تم تسجيل الطلب بنجاح ✓", "s");
+    location.hash = "#orders";
+    await loadProfileAndAccount(STATE.user);
+    render();
+  };
+};
+
+window.openOrderDrawer = oid => {
+  const o = STATE.orders.find(x => x.id === oid);
+  if (!o) return;
+  const deliv = o.delivery || o.deliveryText || "";
+  openDrawer(`
+    <h3 style="margin-bottom:10px">${esc(o.productName || "تفاصيل الطلب")}</h3>
+    <div class="sum-line"><span>رقم الطلب</span><b class="num">#${esc(o.no || o.id.slice(0, 6))}</b></div>
+    <div class="sum-line"><span>الباقة</span><b>${esc(o.optionLabel || "—")}</b></div>
+    ${o.input ? `<div class="sum-line"><span>البيانات</span><b>${esc(o.input)}</b></div>` : ""}
+    <div class="sum-line"><span>المبلغ</span><b>${fmtMoney(o.price, o.cur)}</b></div>
+    ${deliv ? `<div class="panel-card" style="white-space:pre-line"><b>بيانات التسليم:</b>\n${esc(deliv)}</div>` : ""}
+  `);
+};
+
+window.openTopupDrawer = wk => {
+  const wObj = getWallet(wk);
+  const fields = (wObj.fields || ["sender"]).map(k => FIELD_META[k]).filter(Boolean);
+  let receiptData = "";
+
+  openDrawer(`
+    <h3 style="margin-bottom:8px">شحن ${esc(wObj.name)}</h3>
+    ${wObj.account ? `<div class="panel-card"><small style="color:var(--sub)">بيانات التحويل</small><div><b class="num">${esc(wObj.account)}</b></div>${wObj.note ? `<small style="display:block;color:var(--sub);margin-top:4px">${esc(wObj.note)}</small>` : ""}</div>` : ""}
+    <form id="depForm">
+      <div class="field"><label>المبلغ (${esc(wObj.cur)})</label><input class="ctrl num" id="depAmt" type="number" step="0.01" min="0.01" placeholder="0.00" style="text-align:right" required></div>
+      ${fields.map(f => f.type === "image"
+        ? `<div class="field"><label>${esc(f.label)}</label><input class="ctrl" type="file" accept="image/*" id="depShot" required><div id="depPrev" style="margin-top:6px"></div></div>`
+        : `<div class="field"><label>${esc(f.label)}</label><input class="ctrl ${f.type === "tel" ? "num" : ""}" data-dep-field="${esc(f.label)}" ${f.type === "tel" ? 'type="tel" style="text-align:right"' : 'type="text"'} required></div>`
+      ).join("")}
+      <button class="act-btn primary" type="submit">إرسال طلب الشحن</button>
+    </form>
+  `);
+
+  const shotInp = $("#depShot");
+  if (shotInp) {
+    shotInp.onchange = async () => {
+      const f = shotInp.files[0];
+      if (!f) return;
+      try {
+        receiptData = await compressReceipt(f);
+        $("#depPrev").innerHTML = `<img src="${receiptData}" style="max-height:140px;border-radius:10px">`;
+      } catch (err) { toast(err.message, "e"); }
+    };
+  }
+
+  $("#depForm").onsubmit = async e => {
+    e.preventDefault();
+    const amount = toMinor($("#depAmt").value);
+    if (!(amount > 0)) return toast("اكتب مبلغاً صحيحاً", "e");
+    const extra = {};
+    document.querySelectorAll("[data-dep-field]").forEach(el => { extra[el.dataset.depField] = el.value.trim(); });
+    await addDoc(collection(db, "deposits"), {
+      userId: STATE.user.uid,
+      wallet: wObj.key,
+      methodName: wObj.name,
+      amount,
+      cur: wObj.cur,
+      fields: extra,
+      shot: receiptData,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+    closeDrawer();
+    toast("تم إرسال طلب الشحن للمراجعة ✓", "s");
+    await loadProfileAndAccount(STATE.user);
+    render();
+  };
+};
+
+await authReady;
+await loadCatalog();
+onAuthStateChanged(auth, async u => {
+  STATE.user = u;
+  const sp = $("#splash");
+  if (sp) { sp.style.opacity = 0; setTimeout(() => sp.remove(), 350); }
+  if (!u) {
+    $("#authView").classList.remove("hidden");
+    $("#appView").classList.add("hidden");
+    $("#fSubmit").disabled = false;
+    return;
+  }
+  $("#authView").classList.add("hidden");
+  $("#appView").classList.remove("hidden");
+  await loadProfileAndAccount(u);
+  render();
+});
+</script>
+</body>
+</html>
