@@ -75,9 +75,13 @@ header small{display:block;font-size:12px;color:var(--muted);font-weight:600}
 .card .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .box2{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(10,22,46,.5)}
 .thumb{
-  width:52px;height:52px;border-radius:12px;object-fit:cover;flex-shrink:0;
+  width:54px;height:54px;border-radius:12px;object-fit:cover;flex-shrink:0;
   background:#0A1530;border:1px solid var(--line);display:grid;place-items:center;
   font-size:10.5px;font-weight:800;text-align:center;overflow:hidden;padding:2px
+}
+.banner-prev{
+  width:100%;max-height:150px;object-fit:cover;border-radius:12px;
+  border:1px solid var(--line);margin-bottom:8px;display:block;background:#0A1530
 }
 .kv{display:flex;gap:8px;font-size:13px;margin-top:4px;align-items:center}
 .kv span{color:var(--muted);flex-shrink:0}
@@ -103,11 +107,6 @@ textarea.inp{min-height:80px;resize:vertical}
 .sw{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:11px}
 .sw input{width:20px;height:20px;accent-color:var(--blue)}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.stat b{display:block;font-size:20px;font-weight:900}
-.stat small{color:var(--muted);font-size:12px}
-.sec{font-weight:800;font-size:15.5px;margin:16px 2px 8px}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,4,14,.7);z-index:40;opacity:0;pointer-events:none;transition:.2s}
 .sheet-bg.on{opacity:1;pointer-events:auto}
 .sheet{
@@ -129,8 +128,7 @@ textarea.inp{min-height:80px;resize:vertical}
 .login{max-width:400px;margin:60px auto 0;text-align:center}
 .login .brand-badge{width:64px;height:64px;font-size:24px;border-radius:18px;margin:0 auto 12px}
 .login h2{margin-bottom:16px}
-.preview{max-height:140px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:8px}
-.opt-row{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:rgba(8,18,40,.55)}
+.preview{max-height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:8px;display:block}
 </style>
 </head>
 <body>
@@ -175,7 +173,6 @@ import {
   esc,
   fmt,
   parseLyd,
-  toast,
   errMsg,
   authReady,
   PAY,
@@ -227,7 +224,39 @@ async function busy(btn, fn) {
   if (btn) btn.disabled = false;
 }
 
-/* ---------- التحقق المباشر من رتبة admin في Firestore ---------- */
+/* ضغط الصورة بدون Firebase Storage لتحويلها إلى Data URL مناسب لـ Firestore */
+function compressImage(file, maxW = 700, maxH = 700, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      let { width: w, height: h } = img;
+      const ratio = Math.min(1, maxW / w, maxH / h);
+      w = Math.max(1, Math.round(w * ratio));
+      h = Math.max(1, Math.round(h * ratio));
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      let out = canvas.toDataURL("image/webp", quality);
+      if (!out.startsWith("data:image/webp")) out = canvas.toDataURL("image/jpeg", quality);
+      URL.revokeObjectURL(url);
+      if (out.length > 750000) {
+        reject(new Error("حجم الصورة بعد الضغط كبير لقاعدة البيانات، اختر صورة أصغر أو ضع رابطاً"));
+        return;
+      }
+      resolve(out);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("تعذر قراءة الصورة"));
+    };
+    img.src = url;
+  });
+}
+
+/* التحقق المباشر من رتبة admin في Firestore */
 async function hasAdminRole(u) {
   if (!u || !u.uid) return false;
   const snap = await getDoc(doc(db, "users", u.uid));
@@ -245,34 +274,48 @@ $("#lf").onsubmit = async e => {
 };
 $("#out").onclick = $("#out2").onclick = () => signOut(auth);
 
-const D = { cats: [], products: [], orders: [], deposits: [], users: [], settings: {} };
-let tab = "products", ofil = "all", dfil = "all", uq = "", pq = "", pcf = "";
+const D = { cats: [], products: [], banners: [], orders: [], deposits: [], tickets: [], users: [], settings: {} };
+let tab = "products", ofil = "all", dfil = "all", kfil = "all", uq = "", pq = "", pcf = "";
 
 const TABS = [
   ["products", "المنتجات"],
   ["cats", "الأقسام"],
+  ["banners", "البنرات"],
   ["orders", "الطلبات"],
   ["deposits", "الإيداعات"],
+  ["tickets", "التذاكر"],
   ["users", "المستخدمين"],
-  ["settings", "الإعدادات"]
+  ["settings", "الدعم والإعدادات"]
 ];
 
 async function loadAll() {
-  const [cSnap, pSnap, oSnap, depSnap, uSnap, sSnap] = await Promise.all([
-    getDocs(query(collection(db, "categories"), limit(100))),
-    getDocs(query(collection(db, "products"), limit(200))),
-    getDocs(query(collection(db, "orders"), limit(100))),
-    getDocs(query(collection(db, "deposits"), limit(100))),
-    getDocs(query(collection(db, "users"), limit(200))),
+  const safeGet = async (colName, max = 100) => {
+    try {
+      const snap = await getDocs(query(collection(db, colName), limit(max)));
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch {
+      return [];
+    }
+  };
+  const [cats, products, banners, orders, deposits, tickets, users, sSnap] = await Promise.all([
+    safeGet("categories", 100),
+    safeGet("products", 200),
+    safeGet("banners", 50),
+    safeGet("orders", 100),
+    safeGet("deposits", 100),
+    safeGet("tickets", 100),
+    safeGet("users", 200),
     getDoc(doc(db, "settings", "public"))
   ]);
   const byTime = (a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
-  D.cats = cSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order || 0) - (b.order || 0));
-  D.products = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-  D.orders = oSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byTime);
-  D.deposits = depSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byTime);
-  D.users = uSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-  D.settings = sSnap.exists() ? sSnap.data() : { paymentInstructions: "", supportText: "" };
+  D.cats = cats.sort((a, b) => (a.order || 0) - (b.order || 0));
+  D.products = products;
+  D.banners = banners.sort((a, b) => (a.order || 0) - (b.order || 0));
+  D.orders = orders.sort(byTime);
+  D.deposits = deposits.sort(byTime);
+  D.tickets = tickets.sort(byTime);
+  D.users = users;
+  D.settings = sSnap.exists() ? sSnap.data() : { paymentInstructions: "", supportText: "", whatsapp: "", telegram: "" };
 }
 
 const catName = id => D.cats.find(c => c.id === id)?.name || "بدون قسم";
@@ -350,6 +393,34 @@ const V = {
     `;
   },
 
+  banners() {
+    return `
+      <div class="box2" style="margin-bottom:12px">
+        <b class="h">البنرات الإعلانية</b>
+        <p class="m" style="margin-top:4px">يمكنك رفع صورة من هاتفك مباشرة بدون Storage أو لصق رابط صورة.</p>
+      </div>
+      <button class="btn btn-p" style="margin-bottom:12px" onclick="bEdit()">+ بنر جديد</button>
+      ${D.banners.length ? D.banners.map(b => `
+        <div class="card">
+          ${b.imageUrl ? `<img class="banner-prev" src="${esc(b.imageUrl)}" alt="">` : ""}
+          <div class="top">
+            <div class="t">
+              <b class="h">${esc(b.title || "بنر بدون عنوان")}</b>
+              <div class="m">${esc(b.subtitle || "")}</div>
+              <div class="m">الترتيب: ${b.order || 0}${b.link ? ` · الرابط: ${esc(b.link)}` : ""}</div>
+            </div>
+            <span class="badge ${b.published !== false ? "b-done" : "b-canc"}">${b.published !== false ? "ظاهر" : "مخفي"}</span>
+          </div>
+          <div class="acts">
+            <button class="btn btn-o" onclick="bEdit('${b.id}')">تعديل</button>
+            <button class="btn btn-o" onclick="bToggle('${b.id}')">${b.published !== false ? "إخفاء" : "إظهار"}</button>
+            <button class="btn btn-x" onclick="bDel('${b.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty">لا توجد بنرات حالياً.</div>`}
+    `;
+  },
+
   orders() {
     const list = D.orders.filter(o => ofil === "all" || (o.payment?.status || "unpaid") === ofil);
     return `
@@ -361,8 +432,6 @@ const V = {
       ${list.length ? list.map(o => {
         const ps = o.payment?.status || "unpaid";
         const fs = o.fulfillment || "pending";
-        const pm = PAY[ps] || PAY.unpaid;
-        const fm = FUL[fs] || FUL.pending;
         return `
           <div class="card">
             <div class="top">
@@ -370,9 +439,9 @@ const V = {
                 <b class="h">طلب ${esc(o.number || o.id)} — ${fmt(o.total)}</b>
                 <div class="m">${fdate(o.createdAt)} · المستخدم: <span class="num">${esc(o.userId || "")}</span></div>
               </div>
-              ${badge(pm)}
+              ${badge(PAY[ps] || PAY.unpaid)}
             </div>
-            <div class="kv"><span>التنفيذ:</span><b>${badge(fm)}</b></div>
+            <div class="kv"><span>التنفيذ:</span><b>${badge(FUL[fs] || FUL.pending)}</b></div>
             ${o.deliveryText ? `<div class="kv"><span>التسليم:</span><b>${esc(o.deliveryText)}</b></div>` : ""}
             <div class="acts">
               <button class="btn btn-ok" onclick="oMarkPaid('${o.id}')">تأكيد الدفع</button>
@@ -394,7 +463,6 @@ const V = {
       </div>
       ${list.length ? list.map(d => {
         const st = d.status || "pending";
-        const pm = PAY[st] || PAY.pending;
         return `
           <div class="card">
             <div class="top">
@@ -402,7 +470,7 @@ const V = {
                 <b class="h">إيداع ${fmt(d.amount)}</b>
                 <div class="m">${fdate(d.createdAt)} · المستخدم: <span class="num">${esc(d.userId || "")}</span></div>
               </div>
-              ${badge(pm)}
+              ${badge(PAY[st] || PAY.pending)}
             </div>
             ${d.receiptPath ? `<div class="kv"><span>الإيصال:</span><b class="num">${esc(d.receiptPath)}</b></div>` : ""}
             <div class="acts">
@@ -412,6 +480,37 @@ const V = {
           </div>
         `;
       }).join("") : `<div class="empty">لا توجد طلبات إيداع.</div>`}
+    `;
+  },
+
+  tickets() {
+    const list = D.tickets.filter(t => kfil === "all" || (t.status || "open") === kfil);
+    return `
+      <div class="chips">
+        ${[["all", "الكل"], ["open", "مفتوحة"], ["closed", "مغلقة"]].map(([k, t]) =>
+          `<button class="${kfil === k ? "on" : ""}" onclick="setKfil('${k}')">${t}</button>`
+        ).join("")}
+      </div>
+      ${list.length ? list.map(t => {
+        const st = t.status || "open";
+        return `
+          <div class="card">
+            <div class="top">
+              <div class="t">
+                <b class="h">${esc(t.subject || t.type || "تذكرة دعم")}</b>
+                <div class="m">${esc(t.userName || t.userEmail || t.userId || "")} · ${fdate(t.createdAt)}</div>
+              </div>
+              <span class="badge ${st === "closed" ? "b-done" : "b-pend"}">${st === "closed" ? "مغلقة" : "مفتوحة"}</span>
+            </div>
+            ${t.message ? `<div class="kv"><span>الرسالة:</span><b>${esc(t.message)}</b></div>` : ""}
+            ${t.reply ? `<div class="kv"><span>الرد:</span><b>${esc(t.reply)}</b></div>` : ""}
+            <div class="acts">
+              <button class="btn btn-p" onclick="tReply('${t.id}')">${t.reply ? "تعديل الرد" : "رد على التذكرة"}</button>
+              ${st !== "closed" ? `<button class="btn btn-o" onclick="tClose('${t.id}')">إغلاق</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("") : `<div class="empty">لا توجد تذاكر دعم حالياً.</div>`}
     `;
   },
 
@@ -445,9 +544,19 @@ const V = {
   settings() {
     return `
       <form class="card stack" id="sf">
-        <b class="h">إعدادات المتجر العامة</b>
+        <b class="h">الدعم الفني وإعدادات المتجر</b>
+        <div class="g2">
+          <div class="fld">
+            <label for="sWa">رقم واتساب الدعم</label>
+            <input class="inp num" id="sWa" value="${esc(D.settings.whatsapp || "")}" placeholder="2189...">
+          </div>
+          <div class="fld">
+            <label for="sTg">حساب تيليجرام الدعم</label>
+            <input class="inp num" id="sTg" value="${esc(D.settings.telegram || "")}" placeholder="@username">
+          </div>
+        </div>
         <div class="fld">
-          <label for="sPay">تعليمات الدفع والتحويل (تظهر للعميل في الطلب والمحفظة)</label>
+          <label for="sPay">تعليمات الدفع والتحويل</label>
           <textarea class="inp" id="sPay">${esc(D.settings.paymentInstructions || "")}</textarea>
         </div>
         <div class="fld">
@@ -485,6 +594,8 @@ function draw() {
       e.preventDefault();
       busy($("#sB"), async () => {
         await setDoc(doc(db, "settings", "public"), {
+          whatsapp: $("#sWa").value.trim(),
+          telegram: $("#sTg").value.trim(),
           paymentInstructions: $("#sPay").value.trim(),
           supportText: $("#sSup").value.trim()
         }, { merge: true });
@@ -498,6 +609,7 @@ function draw() {
 
 window.setOfil = k => { ofil = k; draw(); };
 window.setDfil = k => { dfil = k; draw(); };
+window.setKfil = k => { kfil = k; draw(); };
 
 window.quickCat = () => {
   openSheet(`
@@ -559,6 +671,7 @@ window.pEdit = id => {
     name: "", price: 0, categoryId: D.cats[0]?.id || "", imageUrl: "",
     description: "", requirements: "", delivery: "", published: true, available: true
   };
+  let imgVal = p.imageUrl || "";
   openSheet(`
     <h3>${id ? "تعديل منتج" : "منتج جديد"}<button class="btn btn-o" onclick="closeSheet()">✕</button></h3>
     <div class="fld"><label>اسم المنتج</label><input class="inp" id="pn" value="${esc(p.name || "")}" placeholder="مثال: شدات ببجي 660 UC"></div>
@@ -572,7 +685,12 @@ window.pEdit = id => {
         </select>
       </div>
     </div>
-    <div class="fld"><label>رابط الصورة (اختياري)</label><input class="inp" id="pi" dir="ltr" value="${esc(p.imageUrl || "")}" placeholder="https://..."></div>
+    <div class="fld">
+      <label>صورة المنتج (رفع من الجهاز بدون Storage أو رابط)</label>
+      <input class="inp" id="pfile" type="file" accept="image/*">
+      <input class="inp" id="pi" style="margin-top:6px" dir="ltr" value="${imgVal.startsWith("data:") ? "" : esc(imgVal)}" placeholder="أو رابط صورة https://...">
+      <div id="pprev">${imgVal ? `<img class="preview" src="${esc(imgVal)}" alt="">` : ""}</div>
+    </div>
     <div class="fld"><label>الوصف</label><textarea class="inp" id="pd">${esc(p.description || "")}</textarea></div>
     <div class="g2">
       <div class="fld"><label>المتطلبات</label><input class="inp" id="pr" value="${esc(p.requirements || "")}" placeholder="مثال: Player ID"></div>
@@ -582,16 +700,37 @@ window.pEdit = id => {
     <label class="sw"><input type="checkbox" id="pavl" ${p.available !== false ? "checked" : ""}> متوفر للشراء</label>
     <button class="btn btn-p w" id="pb">حفظ المنتج</button>
   `);
+  $("#pfile").onchange = async () => {
+    const f = $("#pfile").files[0];
+    if (!f) return;
+    try {
+      imgVal = await compressImage(f, 500, 500, 0.78);
+      $("#pi").value = "";
+      $("#pprev").innerHTML = `<img class="preview" src="${esc(imgVal)}" alt="">`;
+      showToast("تم تجهيز الصورة ✓", "s");
+    } catch (err) {
+      showToast(err.message || "تعذر ضغط الصورة", "e");
+    }
+  };
+  $("#pi").oninput = () => {
+    const u = $("#pi").value.trim();
+    if (u) {
+      imgVal = u;
+      $("#pprev").innerHTML = `<img class="preview" src="${esc(u)}" alt="">`;
+    }
+  };
   $("#pb").onclick = () => busy($("#pb"), async () => {
     const name = $("#pn").value.trim();
     const price = parseLyd($("#pp").value);
     if (!name) throw new Error("أدخل اسم المنتج");
     if (!price) throw new Error("أدخل سعراً صحيحاً بالدينار الليبي");
+    const manualUrl = $("#pi").value.trim();
+    if (manualUrl) imgVal = manualUrl;
     const data = {
       name,
       price,
       categoryId: $("#pc").value || null,
-      imageUrl: $("#pi").value.trim(),
+      imageUrl: imgVal,
       description: $("#pd").value.trim(),
       requirements: $("#pr").value.trim(),
       delivery: $("#pdel").value.trim(),
@@ -625,6 +764,89 @@ window.pDel = id => {
     await loadAll();
     draw();
     showToast("تم حذف المنتج", "s");
+  });
+};
+
+window.bEdit = id => {
+  const b = id ? D.banners.find(x => x.id === id) : {
+    title: "", subtitle: "", imageUrl: "", link: "", order: D.banners.length + 1, published: true
+  };
+  let imgVal = b.imageUrl || "";
+  openSheet(`
+    <h3>${id ? "تعديل بنر" : "بنر جديد"}<button class="btn btn-o" onclick="closeSheet()">✕</button></h3>
+    <div class="fld"><label>عنوان البنر</label><input class="inp" id="bt" value="${esc(b.title || "")}" placeholder="مثال: عروض الشحن الفوري"></div>
+    <div class="fld"><label>نص فرعي</label><input class="inp" id="bs" value="${esc(b.subtitle || "")}" placeholder="مثال: أسرع تنفيذ بالدينار الليبي"></div>
+    <div class="fld">
+      <label>صورة البنر (رفع من الجهاز بدون Storage أو رابط)</label>
+      <input class="inp" id="bfile" type="file" accept="image/*">
+      <input class="inp" id="bi" style="margin-top:6px" dir="ltr" value="${imgVal.startsWith("data:") ? "" : esc(imgVal)}" placeholder="أو رابط صورة https://...">
+      <div id="bprev">${imgVal ? `<img class="preview" src="${esc(imgVal)}" alt="">` : ""}</div>
+    </div>
+    <div class="g2">
+      <div class="fld"><label>رابط عند النقر (اختياري)</label><input class="inp" id="bl" dir="ltr" value="${esc(b.link || "")}" placeholder="#/ أو https://..."></div>
+      <div class="fld"><label>الترتيب</label><input class="inp num" id="bo" type="number" value="${esc(b.order ?? 1)}"></div>
+    </div>
+    <label class="sw"><input type="checkbox" id="bp" ${b.published !== false ? "checked" : ""}> منشور في المتجر</label>
+    <button class="btn btn-p w" id="bb">حفظ البنر</button>
+  `);
+  $("#bfile").onchange = async () => {
+    const f = $("#bfile").files[0];
+    if (!f) return;
+    try {
+      imgVal = await compressImage(f, 960, 480, 0.76);
+      $("#bi").value = "";
+      $("#bprev").innerHTML = `<img class="preview" src="${esc(imgVal)}" alt="">`;
+      showToast("تم تجهيز صورة البنر ✓", "s");
+    } catch (err) {
+      showToast(err.message || "تعذر ضغط الصورة", "e");
+    }
+  };
+  $("#bi").oninput = () => {
+    const u = $("#bi").value.trim();
+    if (u) {
+      imgVal = u;
+      $("#bprev").innerHTML = `<img class="preview" src="${esc(u)}" alt="">`;
+    }
+  };
+  $("#bb").onclick = () => busy($("#bb"), async () => {
+    const manualUrl = $("#bi").value.trim();
+    if (manualUrl) imgVal = manualUrl;
+    if (!imgVal) throw new Error("اختر صورة للبنر أو أدخل رابطاً");
+    const data = {
+      title: $("#bt").value.trim(),
+      subtitle: $("#bs").value.trim(),
+      imageUrl: imgVal,
+      link: $("#bl").value.trim(),
+      order: Number($("#bo").value) || 0,
+      published: $("#bp").checked
+    };
+    if (id) await updateDoc(doc(db, "banners", id), data);
+    else await addDoc(collection(db, "banners"), { ...data, createdAt: serverTimestamp() });
+    closeSheet();
+    await loadAll();
+    draw();
+    showToast("تم حفظ البنر ✓", "s");
+  });
+};
+
+window.bToggle = id => {
+  const b = D.banners.find(x => x.id === id);
+  if (!b) return;
+  busy(null, async () => {
+    await updateDoc(doc(db, "banners", id), { published: b.published === false });
+    await loadAll();
+    draw();
+    showToast("تم تحديث حالة البنر ✓", "s");
+  });
+};
+
+window.bDel = id => {
+  if (!confirm("حذف هذا البنر؟")) return;
+  busy(null, async () => {
+    await deleteDoc(doc(db, "banners", id));
+    await loadAll();
+    draw();
+    showToast("تم حذف البنر", "s");
   });
 };
 
@@ -675,6 +897,33 @@ window.depReject = id => busy(null, async () => {
   await loadAll();
   draw();
   showToast("تم رفض الإيداع", "s");
+});
+
+window.tReply = id => {
+  const t = D.tickets.find(x => x.id === id) || {};
+  openSheet(`
+    <h3>الرد على التذكرة<button class="btn btn-o" onclick="closeSheet()">✕</button></h3>
+    <div class="fld"><label>نص الرد</label><textarea class="inp" id="trep">${esc(t.reply || "")}</textarea></div>
+    <label class="sw"><input type="checkbox" id="tclose" ${t.status === "closed" ? "checked" : ""}> إغلاق التذكرة بعد الرد</label>
+    <button class="btn btn-p w" id="tsave">إرسال الرد</button>
+  `);
+  $("#tsave").onclick = () => busy($("#tsave"), async () => {
+    await updateDoc(doc(db, "tickets", id), {
+      reply: $("#trep").value.trim(),
+      status: $("#tclose").checked ? "closed" : "open"
+    });
+    closeSheet();
+    await loadAll();
+    draw();
+    showToast("تم حفظ الرد ✓", "s");
+  });
+};
+
+window.tClose = id => busy(null, async () => {
+  await updateDoc(doc(db, "tickets", id), { status: "closed" });
+  await loadAll();
+  draw();
+  showToast("تم إغلاق التذكرة ✓", "s");
 });
 
 window.uRole = (uid, nextRole) => busy(null, async () => {
