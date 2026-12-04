@@ -56,7 +56,6 @@ svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;strok
   .page.narrow{max-width:740px;margin:0 auto}
   .dock{top:0;bottom:auto;left:0;right:0;max-width:none;border-top:none;border-bottom:1px solid var(--border);justify-content:center;gap:10px;padding:10px 24px!important;display:flex!important}
   .dock button{flex-direction:row;gap:8px;padding:9px 18px!important;border-radius:12px}
-  .dock .cart-fab{margin-top:0!important;width:auto!important;height:auto!important;border-radius:12px!important;padding:9px 18px!important;flex-direction:row!important}
 }
 
 /* Splash */
@@ -127,8 +126,8 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .sub-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .sub-top h1{flex:1;font-size:17.5px;font-weight:900;text-align:center}
 
-/* Search & Filter */
-.search-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+/* Search */
+.search-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .search-box{
   flex:1;display:flex;align-items:center;gap:8px;
   background:var(--surface);border:1px solid var(--border);
@@ -136,12 +135,6 @@ textarea.ctrl{min-height:88px;resize:vertical}
 }
 .search-box svg.ic{width:18px;height:18px;color:var(--sub)}
 .search-box input{flex:1;background:none;border:none;outline:none;font-size:13.5px}
-.filter-btn{
-  width:44px;height:44px;border-radius:13px;
-  background:var(--surface);border:1px solid var(--border);
-  display:grid;place-items:center;color:var(--ink);flex-shrink:0
-}
-.filter-btn.on{border-color:var(--accent-2);color:var(--accent-2);background:var(--surface-2)}
 
 .cat-strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:13px}
 .cat-strip::-webkit-scrollbar{display:none}
@@ -154,10 +147,10 @@ textarea.ctrl{min-height:88px;resize:vertical}
   background:linear-gradient(135deg,#132A5E 0%,#0C162D 100%);margin-bottom:16px
 }
 .hero-slides{display:flex;transition:transform .4s ease}
-.hero-slide{min-width:100%;min-height:154px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background-size:cover;background-position:center;position:relative}
+.hero-slide{min-width:100%;min-height:146px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background-size:cover;background-position:center;position:relative}
 .hero-slide.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(7,11,20,.92) 18%,rgba(7,11,20,.38) 80%)}
 .hero-copy{position:relative;z-index:1;max-width:74%}
-.hero-copy h2{font-size:18px;font-weight:900;line-height:1.3}
+.hero-copy h2{font-size:17.5px;font-weight:900;line-height:1.3}
 .hero-copy p{font-size:12.5px;color:#CBD5E1;margin:4px 0 11px}
 .hero-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;background:var(--gold);color:var(--gold-ink);font-size:12.5px;font-weight:900}
 .hero-dots{display:flex;justify-content:center;gap:5px;padding-bottom:9px}
@@ -165,53 +158,34 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .hero-dots i.on{width:16px;background:var(--accent-2)}
 
 /* Section Headers */
-.sec-bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.sec-bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 11px}
 .sec-title{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:900}
-.sec-title::before{content:"";width:3.5px;height:16px;border-radius:4px;background:var(--accent-2)}
-.sec-bar button{font-size:12.5px;font-weight:800;color:var(--accent-2);display:inline-flex;align-items:center;gap:3px}
+.sec-title::before{content:"";width:3.5px;height:16px;border-radius:4px;background:var(--gold)}
+.sec-bar small{font-size:12px;color:var(--sub);font-weight:700}
 
-/* 3-Column Portrait Category Grid */
+/* 3-Column Portrait Category & Subcategory Grid */
 .cat-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-@media(min-width:920px){.cat-grid-3{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:920px){.cat-grid-3{grid-template-columns:repeat(5,1fr)}}
 .cat-card{
   background:var(--surface);border:1px solid var(--border);border-radius:15px;
-  overflow:hidden;display:flex;flex-direction:column;text-align:center
+  overflow:hidden;display:flex;flex-direction:column;text-align:center;transition:border-color .2s
 }
-.cat-portrait{
-  aspect-ratio:3/4;width:100%;object-fit:cover;display:block;
-  background:var(--surface-2)
-}
+.cat-card:hover{border-color:var(--gold)}
+.cat-media{position:relative;aspect-ratio:3/4;width:100%;overflow:hidden;background:var(--surface-2)}
+.cat-portrait{width:100%;height:100%;object-fit:cover;display:block}
 .cat-ph{
-  aspect-ratio:3/4;width:100%;display:flex;flex-direction:column;
+  width:100%;height:100%;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:8px;padding:10px;
-  background:linear-gradient(160deg,#16264B,#0D1528);color:var(--accent-2)
+  background:linear-gradient(160deg,#16264B,#0D1528);color:var(--gold)
 }
 .cat-ph svg.ic{width:28px;height:28px}
-.cat-card-body{padding:8px 6px 10px}
+.cat-arc{
+  position:absolute;left:-16%;right:-16%;bottom:-24px;height:44px;
+  background:var(--gold);border-radius:50% 50% 0 0;pointer-events:none
+}
+.cat-card-body{padding:9px 6px 10px}
 .cat-card-body b{display:block;font-size:12.5px;font-weight:800;line-height:1.3}
 .cat-card-body small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
-
-/* Subcategories Split (2-column portrait cards like PUBG direct vs codes) */
-.subcat-split{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:18px}
-@media(min-width:920px){.subcat-split{grid-template-columns:repeat(4,1fr)}}
-.sub-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:16px;
-  overflow:hidden;display:flex;flex-direction:column;text-align:center
-}
-.sub-portrait{aspect-ratio:3/4;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
-.sub-ph{
-  aspect-ratio:3/4;width:100%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;padding:14px;
-  background:linear-gradient(165deg,#182B54,#0E1629)
-}
-.sub-ph svg.ic{width:34px;height:34px;color:var(--gold)}
-.sub-card-body{padding:11px 10px 12px;display:flex;flex-direction:column;gap:8px}
-.sub-card-body b{font-size:14px;font-weight:900}
-.sub-card-body small{font-size:11.5px;color:var(--sub);margin-top:-4px}
-.sub-go{
-  width:100%;padding:8px 10px;border-radius:10px;
-  background:var(--accent);color:#fff;font-size:12.5px;font-weight:800
-}
 
 /* Portrait Product Grid (2 columns mobile, 4 desktop) */
 .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
@@ -220,14 +194,6 @@ textarea.ctrl{min-height:88px;resize:vertical}
   position:relative;background:var(--surface);border:1px solid var(--border);
   border-radius:16px;overflow:hidden;display:flex;flex-direction:column
 }
-.fav-pin{
-  position:absolute;top:8px;left:8px;z-index:2;
-  width:32px;height:32px;border-radius:10px;
-  background:rgba(7,11,20,.78);border:1px solid rgba(255,255,255,.14);
-  display:grid;place-items:center;color:var(--ink)
-}
-.fav-pin.on{color:var(--bad);border-color:rgba(239,68,68,.5)}
-.fav-pin.on svg.ic{fill:currentColor}
 .prod-portrait{aspect-ratio:3/4;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
 .prod-ph{
   aspect-ratio:3/4;width:100%;display:flex;flex-direction:column;
@@ -240,28 +206,14 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .prod-price{font-size:14px;font-weight:900;color:var(--gold);margin-top:auto}
 .prod-actions{display:grid;grid-template-columns:1fr 38px;gap:6px;margin-top:6px}
 .buy-btn{
-  padding:8px 10px;border-radius:10px;background:var(--accent);color:#fff;
-  font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px
+  padding:8px 10px;border-radius:10px;background:var(--gold);color:var(--gold-ink);
+  font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:5px
 }
 .cart-add-btn{
   border-radius:10px;background:var(--surface-2);border:1px solid var(--border);
   display:grid;place-items:center;color:var(--ink)
 }
 .cart-add-btn svg.ic{width:17px;height:17px}
-
-/* Offers Strip */
-.offer-card{
-  border-radius:16px;padding:15px 16px;margin-bottom:16px;
-  background:linear-gradient(125deg,#172E66,#0F1B38);
-  border:1px solid var(--border-hi);
-  display:flex;align-items:center;justify-content:space-between;gap:12px
-}
-.offer-card b{display:block;font-size:15px;font-weight:900}
-.offer-card span{color:var(--gold);font-size:20px;font-weight:900}
-.offer-card button{
-  padding:8px 13px;border-radius:10px;background:var(--gold);
-  color:var(--gold-ink);font-size:12.5px;font-weight:900;white-space:nowrap
-}
 
 /* Wallet, Orders, Account, Support */
 .panel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
@@ -295,30 +247,23 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .nav-list>*:last-child{border-bottom:none}
 .nav-list .danger{color:var(--bad)}
 
-/* 5-Item Bottom Dock with Center Cart */
+/* 4-Item Bottom Dock */
 .dock{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
   background:var(--surface);border-top:1px solid var(--border);
   padding:6px 6px calc(7px + var(--sb));
-  display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:2px;
+  display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;
 }
 .dock button{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:3px;padding:6px 2px;border-radius:11px;font-size:11px;font-weight:800;color:var(--sub)
 }
 .dock button svg.ic{width:20px;height:20px}
-.dock button.on{color:var(--accent-2)}
-.dock .cart-fab{
-  position:relative;margin-top:-18px;
-  background:var(--accent);color:#fff;
-  border:3px solid var(--bg);border-radius:18px;
-  padding:9px 4px 7px;
-}
-.dock .cart-fab.on{background:#1D4ED8;color:#fff}
+.dock button.on{color:var(--gold)}
 .dock .cart-badge{
-  position:absolute;top:-5px;left:10px;min-width:18px;height:18px;padding:0 4px;
+  position:absolute;top:2px;left:26%;min-width:17px;height:17px;padding:0 4px;
   border-radius:99px;background:var(--gold);color:var(--gold-ink);
-  font-size:10.5px;font-weight:900;display:grid;place-items:center
+  font-size:10px;font-weight:900;display:grid;place-items:center
 }
 
 /* Modal Sheet */
@@ -380,18 +325,14 @@ textarea.ctrl{min-height:88px;resize:vertical}
       <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
       <span>الرئيسية</span>
     </button>
-    <button type="button" data-nav="categories">
-      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>الأقسام</span>
+    <button type="button" data-nav="orders">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>طلباتي</span>
     </button>
-    <button type="button" data-nav="cart" class="cart-fab">
+    <button type="button" data-nav="cart">
       <span class="cart-badge hidden" id="dockCartBadge">0</span>
       <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.5l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L21.5 7H6"/></svg>
       <span>السلة</span>
-    </button>
-    <button type="button" data-nav="favorites">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 4.1 4.5 7.6 4.5c2 0 3.5 1 4.4 2.3.9-1.3 2.4-2.3 4.4-2.3 3.5 0 6.1 3.4 4.8 6.8-1.7 4.5-9.2 9.2-9.2 9.2Z"/></svg>
-      <span>المفضلة</span>
     </button>
     <button type="button" data-nav="account">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
@@ -422,11 +363,9 @@ const toMs = t => typeof t === "number" ? t : t?.toMillis ? t.toMillis() : (t?.s
 
 const ICONS = {
   search: `<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
-  sliders: `<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>`,
   wallet: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>`,
   bell: `<svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>`,
   back: `<svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>`,
-  heart: `<svg class="ic" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 4.1 4.5 7.6 4.5c2 0 3.5 1 4.4 2.3.9-1.3 2.4-2.3 4.4-2.3 3.5 0 6.1 3.4 4.8 6.8-1.7 4.5-9.2 9.2-9.2 9.2Z"/></svg>`,
   cart: `<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.5l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L21.5 7H6"/></svg>`,
   bolt: `<svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>`,
   ticket: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/></svg>`,
@@ -463,15 +402,6 @@ function compressReceipt(file){
   });
 }
 
-const DEF_CATS_BAR = [
-  { key: "all", name: "الكل" },
-  { key: "games", name: "ألعاب" },
-  { key: "cards", name: "بطاقات" },
-  { key: "local", name: "رصيد محلي" },
-  { key: "subs", name: "اشتراكات" },
-  { key: "apps", name: "تطبيقات" }
-];
-
 const DEF_WALLETS = [
   { key: "libyana", name: "ليبيانا", sub: "رصيد ليبيانا", cur: "د.ل", account: "", note: "", fields: ["sender"] },
   { key: "almadar", name: "المدار", sub: "رصيد المدار", cur: "د.ل", account: "", note: "", fields: ["sender"] },
@@ -504,12 +434,9 @@ const STATE = {
   deposits: [],
   tickets: [],
   settings: { payments: DEF_WALLETS, channels: [], support: {}, faq: [] },
-  filterType: "all",
-  showFilterBar: false,
   search: "",
   orderFilter: "all",
   txFilter: "all",
-  favorites: readLocalSet("tokyo_favs"),
   cart: readLocalSet("tokyo_cart_v2")
 };
 
@@ -528,7 +455,6 @@ const minPkgPrice = (p, wk) => {
   const vals = (p.options || []).filter(o => !o.off).map(o => pkgPrice(o, wk)).filter(v => v > 0);
   return vals.length ? Math.min(...vals) : 0;
 };
-const isFav = pid => STATE.favorites.includes(pid);
 
 function syncDockBadges(){
   const cb = $("#dockCartBadge");
@@ -710,8 +636,9 @@ function parseRoute(){
 }
 
 function activeDockKey(screen){
-  if (["home", "categories", "cart", "favorites", "account"].includes(screen)) return screen;
-  if (["cat", "sub"].includes(screen)) return "categories";
+  if (["home", "cat", "sub", "categories"].includes(screen)) return "home";
+  if (screen === "orders") return "orders";
+  if (screen === "cart") return "cart";
   return "account";
 }
 
@@ -723,21 +650,17 @@ function render(){
   document.querySelectorAll("#dock button").forEach(b => b.classList.toggle("on", b.dataset.nav === dockKey));
   const host = $("#pageHost");
 
-  if (r.screen === "home") {
+  if (r.screen === "home" || r.screen === "categories") {
     host.innerHTML = `<div class="page">${viewHome()}</div>`;
     bindHome();
-  } else if (r.screen === "categories") {
-    host.innerHTML = `<div class="page">${viewCategoriesScreen()}</div>`;
   } else if (r.screen === "cat") {
     host.innerHTML = `<div class="page">${viewMainCategoryScreen(r.id)}</div>`;
   } else if (r.screen === "sub") {
     host.innerHTML = `<div class="page">${viewSubcategoryProductsScreen(r.catId, r.subId)}</div>`;
   } else if (r.screen === "cart") {
     host.innerHTML = `<div class="page narrow">${viewCartScreen()}</div>`;
-  } else if (r.screen === "favorites") {
-    host.innerHTML = `<div class="page">${viewFavoritesScreen()}</div>`;
   } else if (r.screen === "wallet") {
-    host.innerHTML = `<div class="page">${viewWallet()}</div>`;
+    host.innerHTML = `<div class="page narrow">${viewWallet()}</div>`;
   } else if (r.screen === "orders") {
     host.innerHTML = `<div class="page narrow">${viewOrders()}</div>`;
   } else {
@@ -767,7 +690,7 @@ function topHeaderHTML(){
           ${ICONS.wallet}
           <b>${fmtMoney(walletBal(wk), wObj.cur)}</b>
         </button>
-        <button type="button" class="icon-sq" onclick="location.hash='#orders'" aria-label="الإشعارات والطلبات">
+        <button type="button" class="icon-sq" onclick="location.hash='#orders'" aria-label="الطلبات">
           ${ICONS.bell}
           ${activeOrders ? `<span class="count-dot">${activeOrders}</span>` : ""}
         </button>
@@ -777,38 +700,25 @@ function topHeaderHTML(){
     <div class="search-row">
       <label class="search-box">
         ${ICONS.search}
-        <input id="searchInp" placeholder="ابحث عن منتج أو خدمة..." value="${esc(STATE.search)}" autocomplete="off">
+        <input id="searchInp" placeholder="ابحث عن لعبة أو بطاقة أو خدمة..." value="${esc(STATE.search)}" autocomplete="off">
       </label>
-      <button type="button" class="filter-btn ${STATE.showFilterBar || STATE.filterType !== "all" ? "on" : ""}" onclick="toggleFilterBar()" aria-label="الفلترة">
-        ${ICONS.sliders}
-      </button>
     </div>
-
-    ${STATE.showFilterBar ? `
-      <div class="cat-strip">
-        ${DEF_CATS_BAR.map(c => `<button type="button" class="cat-pill ${STATE.filterType === c.key ? "on" : ""}" onclick="setTypeFilter('${c.key}')">${esc(c.name)}</button>`).join("")}
-      </div>
-    ` : ""}
   `;
 }
 
 function productCardHTML(p, wk, wObj){
   const mp = minPkgPrice(p, wk);
-  const fav = isFav(p.id);
   const thumb = p.img
     ? `<img class="prod-portrait" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`
     : `<div class="prod-ph">${esc(p.name)}</div>`;
   return `
     <article class="prod-card">
-      <button type="button" class="fav-pin ${fav ? "on" : ""}" onclick="toggleFav('${p.id}')" aria-label="مفضلة">
-        ${ICONS.heart}
-      </button>
       <div onclick="openProductDrawer('${p.id}')" style="cursor:pointer">
         ${thumb}
       </div>
       <div class="prod-body">
         <div class="prod-name" onclick="openProductDrawer('${p.id}')" style="cursor:pointer">${esc(p.name)}</div>
-        <div class="prod-sub">${esc(p.subtitle || p.delivery || "شحن فوري")}</div>
+        <div class="prod-sub">${esc(p.subtitle || p.delivery || (p.needsInput ? "شحن مباشر" : "كود رقمي"))}</div>
         <div class="prod-price">${mp > 0 ? fmtMoney(mp, wObj.cur) : "اختر الباقة"}</div>
         <div class="prod-actions">
           <button type="button" class="buy-btn" onclick="openProductDrawer('${p.id}')">شراء الآن</button>
@@ -819,73 +729,72 @@ function productCardHTML(p, wk, wObj){
   `;
 }
 
-/* Screen 1: Home */
+/* Screen 1: Home (Main Categories ONLY — no products displayed here unless searching) */
 function viewHome(){
   const wk = curWalletKey(), wObj = getWallet(wk);
   const q = STATE.search.trim().toLowerCase();
-  const filteredProds = STATE.products.filter(p =>
-    (STATE.filterType === "all" || p.category === STATE.filterType) &&
-    (!q || String(p.name || "").toLowerCase().includes(q))
-  );
   const slides = STATE.banners.length ? STATE.banners : [
-    { title: "شحن الألعاب والبطاقات بأفضل الأسعار", subtitle: "تنفيذ فوري وآمن بالدينار الليبي", cta: "اشحن الآن", link: "#categories" }
+    { title: "شحن الألعاب والبطاقات بأفضل الأسعار", subtitle: "اختر القسم المناسب وابدأ الشحن الفوري", cta: "", link: "" }
   ];
+
+  if (q) {
+    const matchedProds = STATE.products.filter(p => String(p.name || "").toLowerCase().includes(q));
+    return `
+      ${topHeaderHTML()}
+      <div class="sec-bar">
+        <h2 class="sec-title">نتائج البحث عن «${esc(STATE.search)}»</h2>
+        <button type="button" style="color:var(--accent-2);font-size:12.5px;font-weight:800" onclick="STATE.search='';render()">مسح البحث</button>
+      </div>
+      ${matchedProds.length ? `
+        <div class="prod-grid">
+          ${matchedProds.map(p => productCardHTML(p, wk, wObj)).join("")}
+        </div>
+      ` : `<div class="empty-box">لا توجد منتجات مطابقة لبحثك</div>`}
+    `;
+  }
 
   return `
     ${topHeaderHTML()}
 
-    ${!q ? `
-      <div class="hero-box">
-        <div class="hero-slides" id="heroTrack">
-          ${slides.map(s => `
-            <div class="hero-slide ${s.img ? "has-img" : ""}" style="${s.img ? `background-image:url('${esc(s.img)}')` : ""}">
-              <div class="hero-copy">
-                <h2>${esc(s.title || "TOKYO")}</h2>
-                ${s.subtitle ? `<p>${esc(s.subtitle)}</p>` : ""}
-                ${s.cta ? `<button type="button" class="hero-cta" data-go-link="${esc(s.link || "#categories")}">${esc(s.cta)} ←</button>` : ""}
-              </div>
-              <div class="mark-circle sm" data-tk-badge style="position:relative;z-index:1">to</div>
+    <div class="hero-box">
+      <div class="hero-slides" id="heroTrack">
+        ${slides.map(s => `
+          <div class="hero-slide ${s.img ? "has-img" : ""}" style="${s.img ? `background-image:url('${esc(s.img)}')` : ""}">
+            <div class="hero-copy">
+              <h2>${esc(s.title || "TOKYO")}</h2>
+              ${s.subtitle ? `<p>${esc(s.subtitle)}</p>` : ""}
+              ${s.cta ? `<button type="button" class="hero-cta" data-go-link="${esc(s.link || "")}">${esc(s.cta)} ←</button>` : ""}
             </div>
-          `).join("")}
-        </div>
-        <div class="hero-dots" id="heroDots">${slides.length > 1 ? slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : ""}</div>
+            <div class="mark-circle sm" data-tk-badge style="position:relative;z-index:1">to</div>
+          </div>
+        `).join("")}
       </div>
-
-      ${STATE.categories.length ? `
-        <div class="sec-bar">
-          <h2 class="sec-title">الأقسام الرئيسية</h2>
-          <button type="button" onclick="location.hash='#categories'">عرض الكل ←</button>
-        </div>
-        <div class="cat-grid-3">
-          ${STATE.categories.slice(0, 6).map(c => {
-            const ci = c.image || c.imageUrl || "";
-            return `<button type="button" class="cat-card" onclick="location.hash='#cat/${encodeURIComponent(c.id)}'">
-              ${ci ? `<img class="cat-portrait" src="${esc(ci)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="cat-ph">${ICONS.grid}</div>`}
-              <div class="cat-card-body"><b>${esc(c.name)}</b></div>
-            </button>`;
-          }).join("")}
-        </div>
-      ` : ""}
-
-      <div class="offer-card">
-        <div>
-          <b>عروض وباقات مميزة</b>
-          <span>خصومات وتحديثات مستمرة</span>
-        </div>
-        <button type="button" onclick="location.hash='#categories'">اكتشف العروض ←</button>
-      </div>
-    ` : ""}
-
-    <div class="sec-bar">
-      <h2 class="sec-title">${q ? "نتائج البحث" : "منتجات مقترحة"}</h2>
-      ${!q ? `<button type="button" onclick="location.hash='#categories'">كل الأقسام ←</button>` : ""}
+      <div class="hero-dots" id="heroDots">${slides.length > 1 ? slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : ""}</div>
     </div>
 
-    ${filteredProds.length ? `
-      <div class="prod-grid">
-        ${(q ? filteredProds : filteredProds.slice(0, 8)).map(p => productCardHTML(p, wk, wObj)).join("")}
+    <div class="sec-bar">
+      <h2 class="sec-title">الأقسام الرئيسية</h2>
+      <small>${STATE.categories.length} أقسام</small>
+    </div>
+
+    ${STATE.categories.length ? `
+      <div class="cat-grid-3">
+        ${STATE.categories.map(c => {
+          const ci = c.image || c.imageUrl || "";
+          const subsCount = resolveSubcategoriesForCategory(c).length;
+          return `<button type="button" class="cat-card" onclick="location.hash='#cat/${encodeURIComponent(c.id)}'">
+            <div class="cat-media">
+              ${ci ? `<img class="cat-portrait" src="${esc(ci)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="cat-ph">${ICONS.grid}</div>`}
+              <span class="cat-arc" aria-hidden="true"></span>
+            </div>
+            <div class="cat-card-body">
+              <b>${esc(c.name)}</b>
+              <small>${subsCount} أقسام فرعية</small>
+            </div>
+          </button>`;
+        }).join("")}
       </div>
-    ` : `<div class="empty-box">لا توجد منتجات مطابقة حالياً</div>`}
+    ` : `<div class="empty-box">لا توجد أقسام رئيسية منشورة حالياً</div>`}
   `;
 }
 
@@ -904,10 +813,8 @@ function bindHome(){
     if (!l) return;
     if (l.startsWith("#")) { location.hash = l; return; }
     if (/^https?:\/\//.test(l)) return window.open(l, "_blank");
-    if (DEF_CATS_BAR.some(c => c.key === l)) return setTypeFilter(l);
     if (STATE.categories.some(c => c.id === l)) { location.hash = "#cat/" + encodeURIComponent(l); return; }
     if (STATE.products.some(p => p.id === l)) return openProductDrawer(l);
-    location.hash = "#categories";
   });
   const track = $("#heroTrack");
   if (track && track.children.length > 1) {
@@ -921,40 +828,7 @@ function bindHome(){
   }
 }
 
-/* Screen 2: Categories (3 per row, portrait images) */
-function viewCategoriesScreen(){
-  const q = STATE.search.trim().toLowerCase();
-  const cats = STATE.categories.filter(c => !q || String(c.name || "").toLowerCase().includes(q));
-  return `
-    <div class="sub-top">
-      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
-      <h1>الأقسام</h1>
-      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="بحث">${ICONS.search}</button>
-    </div>
-
-    <div class="sec-bar">
-      <h2 class="sec-title">جميع الأقسام الرئيسية</h2>
-    </div>
-
-    ${cats.length ? `
-      <div class="cat-grid-3">
-        ${cats.map(c => {
-          const ci = c.image || c.imageUrl || "";
-          const count = STATE.products.filter(p => p.catId === c.id).length;
-          return `<button type="button" class="cat-card" onclick="location.hash='#cat/${encodeURIComponent(c.id)}'">
-            ${ci ? `<img class="cat-portrait" src="${esc(ci)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="cat-ph">${ICONS.grid}</div>`}
-            <div class="cat-card-body">
-              <b>${esc(c.name)}</b>
-              <small>${count} منتج</small>
-            </div>
-          </button>`;
-        }).join("")}
-      </div>
-    ` : `<div class="empty-box">لا توجد أقسام مضافة حالياً</div>`}
-  `;
-}
-
-/* Screen 3: Main Category (e.g. PUBG Mobile -> Direct Top-up & Codes subcategories) */
+/* Screen 2: Main Category -> Subcategories ONLY (3 per row, portrait + yellow arc) */
 function resolveSubcategoriesForCategory(cat){
   const fromDb = STATE.subcategories.filter(sc => (sc.catId || sc.categoryId) === cat.id);
   if (fromDb.length) return fromDb;
@@ -965,73 +839,66 @@ function resolveSubcategoriesForCategory(cat){
 
   const subs = [];
   if (directProds.length || !catProds.length) {
-    subs.push({ id: "direct", name: "نشحنها لك", subtitle: "شحن مباشر بالمعرّف", icon: "bolt", image: cat.directImage || cat.image || cat.imageUrl || "" });
+    subs.push({
+      id: "direct",
+      name: "نشحنها لك",
+      subtitle: "شحن مباشر بالمعرّف",
+      icon: "bolt",
+      image: cat.directImage || cat.image || cat.imageUrl || ""
+    });
   }
   if (codeProds.length || !catProds.length) {
-    subs.push({ id: "codes", name: `أكواد ${cat.name}`, subtitle: "قسائم وأكواد فورية", icon: "ticket", image: cat.codesImage || cat.image || cat.imageUrl || "" });
+    subs.push({
+      id: "codes",
+      name: `أكواد ${cat.name}`,
+      subtitle: "قسائم وأكواد فورية",
+      icon: "ticket",
+      image: cat.codesImage || cat.image || cat.imageUrl || ""
+    });
   }
   return subs;
 }
 
 function viewMainCategoryScreen(catId){
   const cat = STATE.categories.find(c => c.id === catId);
-  if (!cat) return `<div class="empty-box">القسم غير موجود <br><br><button type="button" class="mini-btn active" onclick="location.hash='#categories'">العودة للأقسام</button></div>`;
+  if (!cat) return `<div class="empty-box">القسم غير موجود <br><br><button type="button" class="mini-btn active" onclick="location.hash='#home'">العودة للرئيسية</button></div>`;
 
-  const wk = curWalletKey(), wObj = getWallet(wk);
-  const catImg = cat.banner || cat.image || cat.imageUrl || "";
   const subs = resolveSubcategoriesForCategory(cat);
-  const catProds = STATE.products.filter(p => p.catId === cat.id);
 
   return `
     <div class="sub-top">
-      <button type="button" class="icon-sq" onclick="location.hash='#categories'" aria-label="رجوع">${ICONS.back}</button>
+      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
       <h1>${esc(cat.name)}</h1>
-      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="بحث">${ICONS.search}</button>
-    </div>
-
-    <div class="hero-box">
-      <div class="hero-slide ${catImg ? "has-img" : ""}" style="${catImg ? `background-image:url('${esc(catImg)}')` : ""}">
-        <div class="hero-copy">
-          <h2>${esc(cat.name)}</h2>
-          <p>${esc(cat.description || "اختر طريقة الشحن المناسبة لك")}</p>
-        </div>
-        <div class="mark-circle sm" data-tk-badge style="position:relative;z-index:1">to</div>
-      </div>
+      <span style="width:38px"></span>
     </div>
 
     <div class="sec-bar">
       <h2 class="sec-title">الأقسام الفرعية</h2>
+      <small>اختر القسم المناسب</small>
     </div>
 
-    <div class="subcat-split">
+    <div class="cat-grid-3">
       ${subs.map(sc => {
         const si = sc.image || sc.imageUrl || "";
         const ic = sc.icon === "ticket" ? ICONS.ticket : ICONS.bolt;
         return `
-          <div class="sub-card">
-            ${si ? `<img class="sub-portrait" src="${esc(si)}" alt="${esc(sc.name)}" loading="lazy">` : `<div class="sub-ph">${ic}</div>`}
-            <div class="sub-card-body">
-              <b>${esc(sc.name)}</b>
-              <small>${esc(sc.subtitle || "تصفح الباقات")}</small>
-              <button type="button" class="sub-go" onclick="location.hash='#sub/${encodeURIComponent(cat.id)}/${encodeURIComponent(sc.id)}'">عرض القسم ←</button>
+          <button type="button" class="cat-card" onclick="location.hash='#sub/${encodeURIComponent(cat.id)}/${encodeURIComponent(sc.id)}'">
+            <div class="cat-media">
+              ${si ? `<img class="cat-portrait" src="${esc(si)}" alt="${esc(sc.name)}" loading="lazy">` : `<div class="cat-ph">${ic}</div>`}
+              <span class="cat-arc" aria-hidden="true"></span>
             </div>
-          </div>
+            <div class="cat-card-body">
+              <b>${esc(sc.name)}</b>
+              <small>${esc(sc.subtitle || "تصفح المنتجات")}</small>
+            </div>
+          </button>
         `;
       }).join("")}
     </div>
-
-    ${catProds.length ? `
-      <div class="sec-bar">
-        <h2 class="sec-title">منتجات ${esc(cat.name)}</h2>
-      </div>
-      <div class="prod-grid">
-        ${catProds.slice(0, 6).map(p => productCardHTML(p, wk, wObj)).join("")}
-      </div>
-    ` : ""}
   `;
 }
 
-/* Screen 4: Subcategory Products (Portrait cards + price + buy + favorite) */
+/* Screen 3: Subcategory Products */
 function viewSubcategoryProductsScreen(catId, subId){
   const cat = STATE.categories.find(c => c.id === catId);
   const subs = cat ? resolveSubcategoriesForCategory(cat) : [];
@@ -1047,9 +914,9 @@ function viewSubcategoryProductsScreen(catId, subId){
 
   return `
     <div class="sub-top">
-      <button type="button" class="icon-sq" onclick="location.hash='${cat ? "#cat/" + encodeURIComponent(cat.id) : "#categories"}'" aria-label="رجوع">${ICONS.back}</button>
+      <button type="button" class="icon-sq" onclick="location.hash='${cat ? "#cat/" + encodeURIComponent(cat.id) : "#home"}'" aria-label="رجوع">${ICONS.back}</button>
       <h1>${esc(sub?.name || cat?.name || "المنتجات")}</h1>
-      <button type="button" class="icon-sq" onclick="location.hash='#favorites'" aria-label="المفضلة">${ICONS.heart}</button>
+      <span style="width:38px"></span>
     </div>
 
     ${subs.length > 1 ? `
@@ -1108,24 +975,6 @@ function viewCartScreen(){
         <b style="color:var(--gold)">${fmtMoney(grand, wObj.cur)}</b>
       </div>
     ` : `<div class="empty-box">السلة فارغة حالياً</div>`}
-  `;
-}
-
-/* Favorites Screen */
-function viewFavoritesScreen(){
-  const wk = curWalletKey(), wObj = getWallet(wk);
-  const list = STATE.products.filter(p => STATE.favorites.includes(p.id));
-  return `
-    <div class="sub-top">
-      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
-      <h1>المفضلة</h1>
-      <span style="width:38px"></span>
-    </div>
-    ${list.length ? `
-      <div class="prod-grid">
-        ${list.map(p => productCardHTML(p, wk, wObj)).join("")}
-      </div>
-    ` : `<div class="empty-box">لم تقم بإضافة منتجات إلى المفضلة بعد</div>`}
   `;
 }
 
@@ -1385,23 +1234,9 @@ function closeDrawer(){
 $("#backdrop").onclick = closeDrawer;
 window.closeDrawer = closeDrawer;
 
-window.toggleFilterBar = () => { STATE.showFilterBar = !STATE.showFilterBar; render(); };
-window.setTypeFilter = k => { STATE.filterType = k; render(); };
 window.setOrderFilter = k => { STATE.orderFilter = k; render(); };
 window.setTxFilter = k => { STATE.txFilter = k; render(); };
 window.doLogout = async () => { await signOut(auth); location.hash = ""; };
-
-window.toggleFav = pid => {
-  if (STATE.favorites.includes(pid)) {
-    STATE.favorites = STATE.favorites.filter(x => x !== pid);
-    toast("تمت الإزالة من المفضلة");
-  } else {
-    STATE.favorites = [...STATE.favorites, pid];
-    toast("تمت الإضافة للمفضلة ✓");
-  }
-  writeLocalSet("tokyo_favs", STATE.favorites);
-  render();
-};
 
 window.quickAddCart = pid => {
   const existing = STATE.cart.find(x => x.pid === pid && x.optIdx === 0);
