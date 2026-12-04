@@ -55,7 +55,7 @@ svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;strok
   .page{padding:86px 28px 44px!important}
   .page.narrow{max-width:740px;margin:0 auto}
   .dock{top:0;bottom:auto;left:0;right:0;max-width:none;border-top:none;border-bottom:1px solid var(--border);justify-content:center;gap:12px;padding:10px 24px!important;display:flex!important}
-  .dock button{flex-direction:row;gap:8px;padding:9px 22px!important;border-radius:12px}
+  .dock button{flex-direction:row;gap:8px;padding:9px 20px!important;border-radius:12px}
 }
 
 /* Splash */
@@ -210,20 +210,26 @@ textarea.ctrl{min-height:88px;resize:vertical}
   font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:5px
 }
 
-/* Unified Wallet & Payment Methods */
-.wallet-hero{
-  background:linear-gradient(135deg,var(--surface-2),var(--surface));
-  border:1px solid var(--border-hi);border-radius:18px;padding:18px;margin-bottom:14px
+/* Unified Wallet Card & Payment Methods */
+.wallet-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#172E66 0%,#0E1938 60%,#1B2848 100%);
+  border:1px solid var(--border-hi);border-radius:20px;padding:18px;margin-bottom:14px
 }
-.wallet-hero small{display:block;color:var(--sub);font-size:12.5px}
-.wallet-hero b{display:block;font-size:26px;font-weight:900;color:var(--gold);margin:4px 0}
+.wallet-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wallet-card-top span{font-size:12.5px;color:#CBD5E1;font-weight:700}
+.wallet-chip{
+  padding:3px 10px;border-radius:99px;background:rgba(250,204,21,.15);
+  border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:11.5px;font-weight:900
+}
+.wallet-card-bal{font-size:28px;font-weight:900;color:var(--gold);margin:10px 0 4px;line-height:1.2}
+.wallet-card-sub{font-size:12px;color:#94A3B8}
 
 .method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 .method-card{
   background:var(--bg);border:1px solid var(--border);border-radius:14px;
   padding:11px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px
 }
-.method-card.on{border-color:var(--gold);background:rgba(250,204,21,.08)}
 .method-thumb{
   width:52px;height:52px;border-radius:12px;object-fit:cover;
   background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden
@@ -266,16 +272,16 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .nav-list>*:last-child{border-bottom:none}
 .nav-list .danger{color:var(--bad)}
 
-/* 3-Item Bottom Dock */
+/* 4-Item Bottom Dock */
 .dock{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
   background:var(--surface);border-top:1px solid var(--border);
-  padding:6px 10px calc(7px + var(--sb));
-  display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:6px;
+  padding:6px 6px calc(7px + var(--sb));
+  display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;
 }
 .dock button{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;padding:6px 4px;border-radius:11px;font-size:11.5px;font-weight:800;color:var(--sub)
+  gap:3px;padding:6px 2px;border-radius:11px;font-size:11px;font-weight:800;color:var(--sub)
 }
 .dock button svg.ic{width:20px;height:20px}
 .dock button.on{color:var(--gold)}
@@ -338,6 +344,10 @@ textarea.ctrl{min-height:88px;resize:vertical}
     <button type="button" data-nav="home">
       <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
       <span>الرئيسية</span>
+    </button>
+    <button type="button" data-nav="wallet">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>
+      <span>المحفظة</span>
     </button>
     <button type="button" data-nav="orders">
       <svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
@@ -452,7 +462,7 @@ const STATE = {
   txFilter: "all"
 };
 
-const curCurrency = () => String(STATE.settings?.currency || "د.ل");
+const curCurrency = () => "د.ل";
 const activeMethods = () => {
   const m = normalizePaymentMethods(STATE.settings);
   return m.length ? m : DEF_METHODS;
@@ -629,7 +639,7 @@ async function loadCatalog(){
     STATE.settings = {
       ...STATE.settings,
       ...sd,
-      currency: sd.currency || "د.ل",
+      currency: "د.ل",
       paymentMethods: normalizePaymentMethods(sd),
       support: {
         whatsapp: sd.whatsapp || sd.support?.whatsapp || "",
@@ -653,6 +663,7 @@ function parseRoute(){
 
 function activeDockKey(screen){
   if (["home", "cat", "sub", "categories"].includes(screen)) return "home";
+  if (screen === "wallet") return "wallet";
   if (screen === "orders") return "orders";
   return "account";
 }
@@ -698,7 +709,7 @@ function topHeaderHTML(){
         <div><strong>TOKYO</strong><small>طوكيو للخدمات الرقمية</small></div>
       </div>
       <div class="top-tools">
-        <button type="button" class="wallet-pill" onclick="location.hash='#wallet'" title="المحفظة الموحدة">
+        <button type="button" class="wallet-pill" onclick="location.hash='#wallet'" title="المحفظة">
           ${ICONS.wallet}
           <b>${fmtMoney(walletBalance(), cur)}</b>
         </button>
@@ -941,9 +952,9 @@ function viewSubcategoryProductsScreen(catId, subId){
   `;
 }
 
-/* Unified Wallet Screen */
+/* Unified Wallet Card + Methods + Transactions Log */
 function viewWallet(){
-  const cur = curCurrency();
+  const cur = "د.ل";
   const methods = activeMethods();
   const txItems = [];
 
@@ -975,19 +986,22 @@ function viewWallet(){
   return `
     <div class="sub-top">
       <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
-      <h1>المحفظة الموحدة</h1>
+      <h1>المحفظة</h1>
       <span style="width:38px"></span>
     </div>
 
-    <div class="wallet-hero">
-      <small>رصيدك الموحد المتاح</small>
-      <b>${fmtMoney(walletBalance(), cur)}</b>
-      <small>رصيد واحد يُستخدم لشراء جميع المنتجات والباقات</small>
+    <div class="wallet-card">
+      <div class="wallet-card-top">
+        <span>الرصيد المتاح في المحفظة</span>
+        <span class="wallet-chip">العملة: د.ل</span>
+      </div>
+      <div class="wallet-card-bal">${fmtMoney(walletBalance(), cur)}</div>
+      <div class="wallet-card-sub">محفظة موحدة لشحن الألعاب والبطاقات والخدمات</div>
     </div>
 
     <div class="sec-bar">
-      <h2 class="sec-title">طرق شحن المحفظة</h2>
-      <small>اختر وسيلة الدفع</small>
+      <h2 class="sec-title">شحن المحفظة</h2>
+      <small>اختر طريقة الدفع</small>
     </div>
 
     <div class="panel-card">
@@ -1006,7 +1020,11 @@ function viewWallet(){
       </div>
     </div>
 
-    <div class="sec-bar"><h2 class="sec-title">سجل العمليات</h2></div>
+    <div class="sec-bar">
+      <h2 class="sec-title">سجل العمليات</h2>
+      <small>${filteredTx.length} عملية</small>
+    </div>
+
     <div class="filter-row">
       ${[["all", "الكل"], ["in", "إيداع"], ["out", "مشتريات"]].map(([k, lbl]) =>
         `<button type="button" class="${STATE.txFilter === k ? "on" : ""}" onclick="setTxFilter('${k}')">${lbl}</button>`
@@ -1018,7 +1036,7 @@ function viewWallet(){
         <div><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></div>
         <strong style="color:${x.pos ? "var(--ok)" : "var(--bad)"}">${x.pos ? "+" : "−"} ${fmtMoney(Math.abs(x.amt), cur)}</strong>
       </div>
-    `).join("")}</div>` : `<div class="empty-box">لا توجد عمليات مسجلة</div>`}
+    `).join("")}</div>` : `<div class="empty-box">لا توجد عمليات مسجلة في السجل</div>`}
   `;
 }
 
@@ -1057,7 +1075,7 @@ function viewOrders(){
         <div>
           <b>${esc(o.productName || "طلب")}</b>
           <small>${o.optionLabel ? esc(o.optionLabel) + " · " : ""}#${esc(o.no || o.id.slice(0, 6))}</small>
-          <small>${fdate(o.createdAt)} · ${fmtMoney(amt, o.cur || cur)}</small>
+          <small>${fdate(o.createdAt)} · ${fmtMoney(amt, cur)}</small>
         </div>
         <span class="tag ${cls}">${txt}</span>
       </button>`;
@@ -1086,7 +1104,7 @@ function viewAccountSub(sub){
         </div>
       </div>
       <div class="nav-list">
-        <button type="button" onclick="location.hash='#wallet'"><span>المحفظة الموحدة والشحن</span><span>›</span></button>
+        <button type="button" onclick="location.hash='#wallet'"><span>المحفظة وسجل العمليات</span><span>›</span></button>
         <button type="button" onclick="location.hash='#orders'"><span>طلباتي</span><span>›</span></button>
         <button type="button" onclick="location.hash='#account/channels'"><span>قنواتي</span><span>›</span></button>
         <button type="button" onclick="location.hash='#account/support'"><span>الدعم والتذاكر</span><span>›</span></button>
@@ -1335,7 +1353,7 @@ window.openOrderDrawer = oid => {
     <div class="sum-line"><span>رقم الطلب</span><b class="num">#${esc(o.no || o.id.slice(0, 6))}</b></div>
     ${o.optionLabel ? `<div class="sum-line"><span>الباقة</span><b>${esc(o.optionLabel)}</b></div>` : ""}
     ${o.input ? `<div class="sum-line"><span>البيانات</span><b>${esc(o.input)}</b></div>` : ""}
-    <div class="sum-line"><span>المبلغ</span><b style="color:var(--gold)">${fmtMoney(amt, o.cur || curCurrency())}</b></div>
+    <div class="sum-line"><span>المبلغ</span><b style="color:var(--gold)">${fmtMoney(amt, curCurrency())}</b></div>
     ${deliv ? `<div class="panel-card" style="white-space:pre-line"><b>بيانات التسليم:</b>\n${esc(deliv)}</div>` : ""}
   `);
 };
