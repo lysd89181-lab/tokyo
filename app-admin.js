@@ -33,6 +33,7 @@ const state = {
   isAdmin: false,
   activeTab: "orders",
   categories: [],
+  subcategories: [],
   products: [],
   orders: [],
   walletTx: [],
@@ -191,6 +192,13 @@ async function loadAllAdminData() {
       getDocs(query(collection(state.db, "wallet_transactions"), orderBy("createdAt", "desc"))),
       getDocs(collection(state.db, "payment_methods"))
     ]);
+
+    try {
+      const subSnap = await getDocs(collection(state.db, "subcategories"));
+      state.subcategories = subSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    } catch (_) {
+      state.subcategories = [];
+    }
 
     state.categories = catSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
     state.products = prodSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -424,6 +432,12 @@ function renderProductsTab(host) {
     .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`)
     .join("");
 
+  const subOptions = state.subcategories.length
+    ? state.subcategories
+        .map((sc) => `<option value="${escapeHtml(sc.id)}">${escapeHtml(sc.name)}</option>`)
+        .join("")
+    : `<option value="direct">نشحنها لك</option><option value="codes">أكواد جاهزة</option>`;
+
   host.innerHTML = `
     <div class="admin-panel">
       <h2 class="section-title" style="margin-bottom: 16px;">إضافة منتج جديد</h2>
@@ -437,8 +451,12 @@ function renderProductsTab(host) {
           <input type="number" id="prodPrice" class="input-field" step="0.01" min="0" required>
         </div>
         <div class="field-group">
-          <label for="prodCategory" class="field-label">القسم</label>
+          <label for="prodCategory" class="field-label">القسم الرئيسي</label>
           <select id="prodCategory" class="select-field">${catOptions}</select>
+        </div>
+        <div class="field-group">
+          <label for="prodSubcategory" class="field-label">القسم الفرعي</label>
+          <select id="prodSubcategory" class="select-field">${subOptions}</select>
         </div>
         <div class="field-group">
           <label for="prodRegion" class="field-label">المنطقة / التوافق (اختياري)</label>
@@ -492,15 +510,19 @@ function renderProductsTab(host) {
     const btn = document.getElementById("saveProductBtn");
     if (btn) btn.disabled = true;
     try {
+      const subVal = document.getElementById("prodSubcategory").value;
       await addDoc(collection(state.db, "products"), {
         name: document.getElementById("prodName").value.trim(),
         priceLyd: Number(document.getElementById("prodPrice").value),
         categoryId: document.getElementById("prodCategory").value,
+        subcategoryId: subVal,
+        needsInput: subVal === "direct",
         region: document.getElementById("prodRegion").value.trim(),
         imageUrl: document.getElementById("prodImageUrl").value.trim(),
         shortDesc: document.getElementById("prodDesc").value.trim(),
         available: true,
         active: true,
+        published: true,
         fulfillmentMode: "manual",
         createdAt: serverTimestamp()
       });
@@ -583,13 +605,21 @@ function renderCodesTab(host) {
 }
 
 function renderCategoriesTab(host) {
+  const catOptions = state.categories
+    .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`)
+    .join("");
+
   host.innerHTML = `
     <div class="admin-panel">
-      <h2 class="section-title" style="margin-bottom: 16px;">إضافة قسم</h2>
+      <h2 class="section-title" style="margin-bottom: 16px;">إضافة قسم رئيسي</h2>
       <form id="addCategoryForm" class="admin-form-grid admin-form-grid-2">
         <div class="field-group">
           <label for="catName" class="field-label">اسم القسم</label>
           <input type="text" id="catName" class="input-field" required>
+        </div>
+        <div class="field-group">
+          <label for="catImageUrl" class="field-label">رابط صورة القسم الطولية (اختياري)</label>
+          <input type="url" id="catImageUrl" class="input-field" placeholder="https://...">
         </div>
         <div class="field-group">
           <label for="catDesc" class="field-label">وصف مختصر (اختياري)</label>
@@ -597,6 +627,29 @@ function renderCategoriesTab(host) {
         </div>
       </form>
       <button type="submit" form="addCategoryForm" class="btn btn-primary" id="saveCatBtn">حفظ القسم</button>
+    </div>
+
+    <div class="admin-panel">
+      <h2 class="section-title" style="margin-bottom: 16px;">إضافة قسم فرعي</h2>
+      <form id="addSubcategoryForm" class="admin-form-grid admin-form-grid-2">
+        <div class="field-group">
+          <label for="subParentCat" class="field-label">القسم الرئيسي التابع له</label>
+          <select id="subParentCat" class="select-field">${catOptions}</select>
+        </div>
+        <div class="field-group">
+          <label for="subName" class="field-label">اسم القسم الفرعي (مثال: نشحنها لك / أكواد ببجي)</label>
+          <input type="text" id="subName" class="input-field" required>
+        </div>
+        <div class="field-group">
+          <label for="subSubtitle" class="field-label">وصف فرعي (اختياري)</label>
+          <input type="text" id="subSubtitle" class="input-field" placeholder="مثال: شحن فوري بالمعرّف">
+        </div>
+        <div class="field-group">
+          <label for="subImageUrl" class="field-label">رابط صورة القسم الفرعي (اختياري)</label>
+          <input type="url" id="subImageUrl" class="input-field" placeholder="https://...">
+        </div>
+      </form>
+      <button type="submit" form="addSubcategoryForm" class="btn btn-secondary" id="saveSubBtn">حفظ القسم الفرعي</button>
     </div>
 
     <div class="admin-panel">
@@ -622,7 +675,9 @@ function renderCategoriesTab(host) {
     try {
       await addDoc(collection(state.db, "categories"), {
         name: document.getElementById("catName").value.trim(),
+        imageUrl: document.getElementById("catImageUrl").value.trim(),
         description: document.getElementById("catDesc").value.trim(),
+        published: true,
         createdAt: serverTimestamp()
       });
       e.target.reset();
@@ -630,6 +685,29 @@ function renderCategoriesTab(host) {
       await loadAllAdminData();
     } catch (err) {
       showToast(getFriendlyErrorMessage(err, "تعذر إضافة القسم."), "error");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  document.getElementById("addSubcategoryForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("saveSubBtn");
+    if (btn) btn.disabled = true;
+    try {
+      await addDoc(collection(state.db, "subcategories"), {
+        categoryId: document.getElementById("subParentCat").value,
+        name: document.getElementById("subName").value.trim(),
+        subtitle: document.getElementById("subSubtitle").value.trim(),
+        imageUrl: document.getElementById("subImageUrl").value.trim(),
+        published: true,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showToast("تمت إضافة القسم الفرعي.", "success");
+      await loadAllAdminData();
+    } catch (err) {
+      showToast(getFriendlyErrorMessage(err, "تعذر إضافة القسم الفرعي."), "error");
     } finally {
       if (btn) btn.disabled = false;
     }
