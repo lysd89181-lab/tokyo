@@ -54,8 +54,8 @@ svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;strok
   .shell{max-width:1120px}
   .page{padding:86px 28px 44px!important}
   .page.narrow{max-width:740px;margin:0 auto}
-  .dock{top:0;bottom:auto;left:0;right:0;max-width:none;border-top:none;border-bottom:1px solid var(--border);justify-content:center;gap:10px;padding:10px 24px!important;display:flex!important}
-  .dock button{flex-direction:row;gap:8px;padding:9px 18px!important;border-radius:12px}
+  .dock{top:0;bottom:auto;left:0;right:0;max-width:none;border-top:none;border-bottom:1px solid var(--border);justify-content:center;gap:12px;padding:10px 24px!important;display:flex!important}
+  .dock button{flex-direction:row;gap:8px;padding:9px 22px!important;border-radius:12px}
 }
 
 /* Splash */
@@ -204,24 +204,43 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .prod-name{font-size:13.5px;font-weight:900;line-height:1.3}
 .prod-sub{font-size:11.5px;color:var(--sub)}
 .prod-price{font-size:14px;font-weight:900;color:var(--gold);margin-top:auto}
-.prod-actions{display:grid;grid-template-columns:1fr 38px;gap:6px;margin-top:6px}
 .buy-btn{
-  padding:8px 10px;border-radius:10px;background:var(--gold);color:var(--gold-ink);
+  width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;
+  background:var(--gold);color:var(--gold-ink);
   font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:5px
 }
-.cart-add-btn{
-  border-radius:10px;background:var(--surface-2);border:1px solid var(--border);
-  display:grid;place-items:center;color:var(--ink)
-}
-.cart-add-btn svg.ic{width:17px;height:17px}
 
-/* Wallet, Orders, Account, Support */
+/* Unified Wallet & Payment Methods */
+.wallet-hero{
+  background:linear-gradient(135deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border-hi);border-radius:18px;padding:18px;margin-bottom:14px
+}
+.wallet-hero small{display:block;color:var(--sub);font-size:12.5px}
+.wallet-hero b{display:block;font-size:26px;font-weight:900;color:var(--gold);margin:4px 0}
+
+.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.method-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  padding:11px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px
+}
+.method-card.on{border-color:var(--gold);background:rgba(250,204,21,.08)}
+.method-thumb{
+  width:52px;height:52px;border-radius:12px;object-fit:cover;
+  background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden
+}
+.method-thumb img{width:100%;height:100%;object-fit:cover}
+.method-card b{font-size:13px;font-weight:900}
+.fee-pill{
+  font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;
+  background:rgba(245,158,11,.15);color:var(--warn)
+}
+.fee-pill.free{background:rgba(16,185,129,.15);color:var(--ok)}
+
 .panel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
 .w-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
 .w-row:last-child{border-bottom:none}
 .w-row b{display:block;font-size:14px;font-weight:800}
 .w-row small{font-size:12px;color:var(--sub)}
-.w-actions{display:flex;align-items:center;gap:6px}
 .mini-btn{padding:6px 10px;border-radius:9px;font-size:12px;font-weight:800;background:var(--surface-2);border:1px solid var(--border)}
 .mini-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 
@@ -247,24 +266,19 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .nav-list>*:last-child{border-bottom:none}
 .nav-list .danger{color:var(--bad)}
 
-/* 4-Item Bottom Dock */
+/* 3-Item Bottom Dock */
 .dock{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
   background:var(--surface);border-top:1px solid var(--border);
-  padding:6px 6px calc(7px + var(--sb));
-  display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;
+  padding:6px 10px calc(7px + var(--sb));
+  display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:6px;
 }
 .dock button{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;padding:6px 2px;border-radius:11px;font-size:11px;font-weight:800;color:var(--sub)
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:6px 4px;border-radius:11px;font-size:11.5px;font-weight:800;color:var(--sub)
 }
 .dock button svg.ic{width:20px;height:20px}
 .dock button.on{color:var(--gold)}
-.dock .cart-badge{
-  position:absolute;top:2px;left:26%;min-width:17px;height:17px;padding:0 4px;
-  border-radius:99px;background:var(--gold);color:var(--gold-ink);
-  font-size:10px;font-weight:900;display:grid;place-items:center
-}
 
 /* Modal Sheet */
 .backdrop{position:fixed;inset:0;background:rgba(2,6,15,.74);z-index:40;opacity:0;pointer-events:none;transition:.2s}
@@ -285,7 +299,7 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .pkg-btn.on{border-color:var(--gold);background:rgba(250,204,21,.1)}
 .pkg-btn b{display:block;font-size:13.5px}
 .pkg-btn small{color:var(--gold);font-weight:900;font-size:12.5px}
-.sum-line{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:12px;font-size:13.5px}
+.sum-line{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:10px;font-size:13.5px}
 .empty-box{text-align:center;color:var(--sub);padding:30px 12px;font-size:13.5px}
 </style>
 </head>
@@ -329,11 +343,6 @@ textarea.ctrl{min-height:88px;resize:vertical}
       <svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
       <span>طلباتي</span>
     </button>
-    <button type="button" data-nav="cart">
-      <span class="cart-badge hidden" id="dockCartBadge">0</span>
-      <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.5l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L21.5 7H6"/></svg>
-      <span>السلة</span>
-    </button>
     <button type="button" data-nav="account">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
       <span>حسابي</span>
@@ -366,7 +375,6 @@ const ICONS = {
   wallet: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>`,
   bell: `<svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>`,
   back: `<svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>`,
-  cart: `<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.5l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L21.5 7H6"/></svg>`,
   bolt: `<svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>`,
   ticket: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/></svg>`,
   grid: `<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`
@@ -402,25 +410,30 @@ function compressReceipt(file){
   });
 }
 
-const DEF_WALLETS = [
-  { key: "libyana", name: "ليبيانا", sub: "رصيد ليبيانا", cur: "د.ل", account: "", note: "", fields: ["sender"] },
-  { key: "almadar", name: "المدار", sub: "رصيد المدار", cur: "د.ل", account: "", note: "", fields: ["sender"] },
-  { key: "bank", name: "مصرفي", sub: "تحويل مصرفي", cur: "د.ل", account: "", note: "", fields: ["account", "shot"] },
-  { key: "usdt", name: "USDT", sub: "محفظة رقمية", cur: "$", account: "", note: "", fields: ["txid", "shot"] }
+const DEF_METHODS = [
+  { id: "libyana", name: "ليبيانا", image: "", account: "", note: "", feePercent: 0, requiresReceipt: false, inputLabel: "الرقم المحوّل منه", active: true },
+  { id: "almadar", name: "المدار", image: "", account: "", note: "", feePercent: 0, requiresReceipt: false, inputLabel: "الرقم المحوّل منه", active: true },
+  { id: "bank", name: "تحويل مصرفي", image: "", account: "", note: "", feePercent: 0, requiresReceipt: true, inputLabel: "رقم الحساب المحوّل منه", active: true },
+  { id: "usdt", name: "USDT", image: "", account: "", note: "", feePercent: 5, requiresReceipt: true, inputLabel: "رقم العملية (TxID)", active: true }
 ];
 
-const FIELD_META = {
-  sender: { label: "الرقم المحوّل منه", type: "tel" },
-  account: { label: "رقم الحساب المحوّل منه", type: "text" },
-  txid: { label: "رقم العملية (TxID)", type: "text" },
-  shot: { label: "صورة الإيصال", type: "image" }
-};
+function normalizePaymentMethods(raw){
+  const list = Array.isArray(raw?.paymentMethods) && raw.paymentMethods.length
+    ? raw.paymentMethods
+    : (Array.isArray(raw?.payments) && raw.payments.length ? raw.payments : DEF_METHODS);
 
-function readLocalSet(key){
-  try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
-}
-function writeLocalSet(key, val){
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  return list
+    .filter(m => m && m.active !== false && m.enabled !== false && m.deleted !== true)
+    .map((m, i) => ({
+      id: String(m.id || m.key || `method_${i}`),
+      name: String(m.name || m.title || "طريقة دفع").trim(),
+      image: String(m.image || m.imageUrl || m.logo || m.iconUrl || "").trim(),
+      account: String(m.account || m.details || m.address || "").trim(),
+      note: String(m.note || m.instructions || "").trim(),
+      feePercent: Math.max(0, Math.min(99, Number(m.feePercent ?? m.commission ?? m.fee ?? 0) || 0)),
+      requiresReceipt: m.requiresReceipt !== undefined ? Boolean(m.requiresReceipt) : (Array.isArray(m.fields) ? m.fields.includes("shot") : true),
+      inputLabel: String(m.inputLabel || "مرجع التحويل / الرقم المحوّل منه").trim()
+    }));
 }
 
 const STATE = {
@@ -433,36 +446,44 @@ const STATE = {
   orders: [],
   deposits: [],
   tickets: [],
-  settings: { payments: DEF_WALLETS, channels: [], support: {}, faq: [] },
+  settings: { currency: "د.ل", paymentMethods: DEF_METHODS, channels: [], support: {} },
   search: "",
   orderFilter: "all",
-  txFilter: "all",
-  cart: readLocalSet("tokyo_cart_v2")
+  txFilter: "all"
 };
 
-const activeWallets = () => (Array.isArray(STATE.settings.payments) && STATE.settings.payments.length)
-  ? STATE.settings.payments.filter(w => w.enabled !== false)
-  : DEF_WALLETS;
-const getWallet = k => activeWallets().find(w => w.key === k) || activeWallets()[0] || DEF_WALLETS[0];
-const curWalletKey = () => {
-  const list = activeWallets();
-  const chosen = STATE.me?.defWallet;
-  return (list.find(w => w.key === chosen) || list[0]).key;
+const curCurrency = () => String(STATE.settings?.currency || "د.ل");
+const activeMethods = () => {
+  const m = normalizePaymentMethods(STATE.settings);
+  return m.length ? m : DEF_METHODS;
 };
-const walletBal = k => Number(STATE.me?.wallets?.[k] || 0);
-const pkgPrice = (opt, wk) => Number(opt?.prices && (wk in opt.prices) ? opt.prices[wk] : (opt?.price || 0)) || 0;
-const minPkgPrice = (p, wk) => {
-  const vals = (p.options || []).filter(o => !o.off).map(o => pkgPrice(o, wk)).filter(v => v > 0);
-  return vals.length ? Math.min(...vals) : 0;
-};
+const getMethod = id => activeMethods().find(m => m.id === id) || activeMethods()[0];
+const walletBalance = () => Number(STATE.me?.walletBalance ?? STATE.me?.balance ?? 0);
 
-function syncDockBadges(){
-  const cb = $("#dockCartBadge");
-  if (cb) {
-    const n = STATE.cart.reduce((s, x) => s + (x.qty || 1), 0);
-    cb.textContent = n;
-    cb.classList.toggle("hidden", n < 1);
+function getActiveOptions(p){
+  const raw = Array.isArray(p.options) ? p.options.filter(o => o && !o.off) : [];
+  if (raw.length > 1) return raw;
+  if (raw.length === 1) {
+    const lbl = String(raw[0].label || "").trim();
+    if (!lbl || lbl === "باقة أساسية") return [];
+    return raw;
   }
+  return [];
+}
+
+function getDirectPrice(p){
+  const active = Array.isArray(p.options) ? p.options.filter(o => o && !o.off) : [];
+  if (active.length === 1) return Number(active[0].price || 0);
+  return Number(p.price || 0);
+}
+
+function displayPrice(p){
+  const opts = getActiveOptions(p);
+  if (opts.length) {
+    const prices = opts.map(o => Number(o.price || 0)).filter(v => v > 0);
+    return prices.length ? Math.min(...prices) : 0;
+  }
+  return getDirectPrice(p);
 }
 
 /* Auth */
@@ -537,8 +558,7 @@ async function loadProfileAndAccount(u){
       phone: pendingReg?.phone || "",
       email: u.email || "",
       role: "user",
-      defWallet: "libyana",
-      wallets: { libyana: 0, almadar: 0, bank: 0, usdt: 0 },
+      walletBalance: 0,
       createdAt: serverTimestamp()
     };
     await setDoc(uRef, fresh, { merge: true });
@@ -550,19 +570,15 @@ async function loadProfileAndAccount(u){
       await setDoc(uRef, { name: pendingReg.name || d.name, phone: pendingReg.phone || d.phone }, { merge: true });
       pendingReg = null;
     }
+    const legacySum = Object.values(d.wallets || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+    const bal = d.walletBalance !== undefined ? Number(d.walletBalance || 0) : (d.balance !== undefined ? Number(d.balance || 0) : legacySum);
     STATE.me = {
       short: d.short || u.uid.slice(0, 6).toUpperCase(),
       name: d.name || fallbackLabel,
       phone: d.phone || "",
       email: d.email || u.email || "",
       role: d.role || "user",
-      defWallet: d.defWallet || "libyana",
-      wallets: {
-        libyana: Number(d.wallets?.libyana || 0),
-        almadar: Number(d.wallets?.almadar || 0),
-        bank: Number(d.wallets?.bank || 0),
-        usdt: Number(d.wallets?.usdt || 0)
-      }
+      walletBalance: bal
     };
   }
 
@@ -602,23 +618,23 @@ async function loadCatalog(){
     img: p.image || p.imageUrl || "",
     catId: p.catId || p.categoryId || "",
     subId: p.subId || p.subcategoryId || p.mode || "",
-    category: p.category || "games",
     needsInput: Boolean(p.needsInput ?? p.requirements),
     inputLabel: p.inputLabel || p.requirements || "ID الحساب",
-    options: Array.isArray(p.options) && p.options.length
-      ? p.options
-      : [{ label: p.delivery || "باقة أساسية", price: Number(p.price || 0), off: false }]
+    price: Number(p.price || 0),
+    options: Array.isArray(p.options) ? p.options : []
   })).sort(byOrd);
+
   if (sSnap.exists()) {
     const sd = sSnap.data();
     STATE.settings = {
       ...STATE.settings,
       ...sd,
+      currency: sd.currency || "د.ل",
+      paymentMethods: normalizePaymentMethods(sd),
       support: {
         whatsapp: sd.whatsapp || sd.support?.whatsapp || "",
         telegram: sd.telegram || sd.support?.telegram || ""
-      },
-      payments: Array.isArray(sd.payments) && sd.payments.length ? sd.payments : DEF_WALLETS
+      }
     };
   }
 }
@@ -638,13 +654,11 @@ function parseRoute(){
 function activeDockKey(screen){
   if (["home", "cat", "sub", "categories"].includes(screen)) return "home";
   if (screen === "orders") return "orders";
-  if (screen === "cart") return "cart";
   return "account";
 }
 
 function render(){
   if (!STATE.user) return;
-  syncDockBadges();
   const r = parseRoute();
   const dockKey = activeDockKey(r.screen);
   document.querySelectorAll("#dock button").forEach(b => b.classList.toggle("on", b.dataset.nav === dockKey));
@@ -657,8 +671,6 @@ function render(){
     host.innerHTML = `<div class="page">${viewMainCategoryScreen(r.id)}</div>`;
   } else if (r.screen === "sub") {
     host.innerHTML = `<div class="page">${viewSubcategoryProductsScreen(r.catId, r.subId)}</div>`;
-  } else if (r.screen === "cart") {
-    host.innerHTML = `<div class="page narrow">${viewCartScreen()}</div>`;
   } else if (r.screen === "wallet") {
     host.innerHTML = `<div class="page narrow">${viewWallet()}</div>`;
   } else if (r.screen === "orders") {
@@ -677,7 +689,7 @@ document.querySelectorAll("#dock button").forEach(b => {
 
 /* Shared Top Header + Search */
 function topHeaderHTML(){
-  const wk = curWalletKey(), wObj = getWallet(wk);
+  const cur = curCurrency();
   const activeOrders = STATE.orders.filter(o => ["pending", "processing"].includes(o.status)).length;
   return `
     <div class="top-strip">
@@ -686,9 +698,9 @@ function topHeaderHTML(){
         <div><strong>TOKYO</strong><small>طوكيو للخدمات الرقمية</small></div>
       </div>
       <div class="top-tools">
-        <button type="button" class="wallet-pill" onclick="switchWalletSheet()" title="المحفظة">
+        <button type="button" class="wallet-pill" onclick="location.hash='#wallet'" title="المحفظة الموحدة">
           ${ICONS.wallet}
-          <b>${fmtMoney(walletBal(wk), wObj.cur)}</b>
+          <b>${fmtMoney(walletBalance(), cur)}</b>
         </button>
         <button type="button" class="icon-sq" onclick="location.hash='#orders'" aria-label="الطلبات">
           ${ICONS.bell}
@@ -706,8 +718,9 @@ function topHeaderHTML(){
   `;
 }
 
-function productCardHTML(p, wk, wObj){
-  const mp = minPkgPrice(p, wk);
+function productCardHTML(p){
+  const cur = curCurrency();
+  const dp = displayPrice(p);
   const thumb = p.img
     ? `<img class="prod-portrait" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`
     : `<div class="prod-ph">${esc(p.name)}</div>`;
@@ -719,22 +732,18 @@ function productCardHTML(p, wk, wObj){
       <div class="prod-body">
         <div class="prod-name" onclick="openProductDrawer('${p.id}')" style="cursor:pointer">${esc(p.name)}</div>
         <div class="prod-sub">${esc(p.subtitle || p.delivery || (p.needsInput ? "شحن مباشر" : "كود رقمي"))}</div>
-        <div class="prod-price">${mp > 0 ? fmtMoney(mp, wObj.cur) : "اختر الباقة"}</div>
-        <div class="prod-actions">
-          <button type="button" class="buy-btn" onclick="openProductDrawer('${p.id}')">شراء الآن</button>
-          <button type="button" class="cart-add-btn" onclick="quickAddCart('${p.id}')" aria-label="أضف للسلة">${ICONS.cart}</button>
-        </div>
+        <div class="prod-price">${dp > 0 ? fmtMoney(dp, cur) : "اختر الباقة"}</div>
+        <button type="button" class="buy-btn" onclick="openProductDrawer('${p.id}')">شراء الآن</button>
       </div>
     </article>
   `;
 }
 
-/* Screen 1: Home (Main Categories ONLY — no products displayed here unless searching) */
+/* Screen 1: Home (Main Categories ONLY) */
 function viewHome(){
-  const wk = curWalletKey(), wObj = getWallet(wk);
   const q = STATE.search.trim().toLowerCase();
   const slides = STATE.banners.length ? STATE.banners : [
-    { title: "شحن الألعاب والبطاقات بأفضل الأسعار", subtitle: "اختر القسم المناسب وابدأ الشحن الفوري", cta: "", link: "" }
+    { title: "شحن الألعاب والبطاقات بأفضل الأسعار", subtitle: "محفظة موحدة وشحن فوري وآمن", cta: "", link: "" }
   ];
 
   if (q) {
@@ -747,7 +756,7 @@ function viewHome(){
       </div>
       ${matchedProds.length ? `
         <div class="prod-grid">
-          ${matchedProds.map(p => productCardHTML(p, wk, wObj)).join("")}
+          ${matchedProds.map(p => productCardHTML(p)).join("")}
         </div>
       ` : `<div class="empty-box">لا توجد منتجات مطابقة لبحثك</div>`}
     `;
@@ -828,7 +837,7 @@ function bindHome(){
   }
 }
 
-/* Screen 2: Main Category -> Subcategories ONLY (3 per row, portrait + yellow arc) */
+/* Screen 2: Subcategories ONLY */
 function resolveSubcategoriesForCategory(cat){
   const fromDb = STATE.subcategories.filter(sc => (sc.catId || sc.categoryId) === cat.id);
   if (fromDb.length) return fromDb;
@@ -903,7 +912,6 @@ function viewSubcategoryProductsScreen(catId, subId){
   const cat = STATE.categories.find(c => c.id === catId);
   const subs = cat ? resolveSubcategoriesForCategory(cat) : [];
   const sub = subs.find(s => s.id === subId);
-  const wk = curWalletKey(), wObj = getWallet(wk);
 
   const list = STATE.products.filter(p => {
     if (cat && p.catId !== cat.id) return false;
@@ -927,107 +935,75 @@ function viewSubcategoryProductsScreen(catId, subId){
 
     ${list.length ? `
       <div class="prod-grid">
-        ${list.map(p => productCardHTML(p, wk, wObj)).join("")}
+        ${list.map(p => productCardHTML(p)).join("")}
       </div>
     ` : `<div class="empty-box">لا توجد منتجات منشورة في هذا القسم الفرعي حالياً</div>`}
   `;
 }
 
-/* Cart Screen */
-function viewCartScreen(){
-  const wk = curWalletKey(), wObj = getWallet(wk);
-  const items = STATE.cart.map(item => {
-    const p = STATE.products.find(x => x.id === item.pid);
-    if (!p) return null;
-    const opts = (p.options || []).filter(o => !o.off);
-    const opt = opts[item.optIdx] || opts[0];
-    const unit = opt ? pkgPrice(opt, wk) : 0;
-    return { ...item, p, opt, unit, total: unit * (item.qty || 1) };
-  }).filter(Boolean);
-
-  const grand = items.reduce((s, x) => s + x.total, 0);
-
-  return `
-    <div class="sub-top">
-      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
-      <h1>السلة</h1>
-      <span style="width:38px"></span>
-    </div>
-
-    ${items.length ? `
-      <div class="panel-card">
-        ${items.map((x, idx) => `
-          <div class="w-row">
-            <div>
-              <b>${esc(x.p.name)}</b>
-              <small>${esc(x.opt?.label || "")} · الكمية: <span class="num">${x.qty}</span></small>
-              <small style="color:var(--gold);font-weight:800">${fmtMoney(x.total, wObj.cur)}</small>
-            </div>
-            <div class="w-actions">
-              <button type="button" class="mini-btn" onclick="openProductDrawer('${x.p.id}')">شراء</button>
-              <button type="button" class="mini-btn" onclick="removeCartItem(${idx})">حذف</button>
-            </div>
-          </div>
-        `).join("")}
-      </div>
-      <div class="sum-line">
-        <span>الإجمالي التقديري (${esc(wObj.name)})</span>
-        <b style="color:var(--gold)">${fmtMoney(grand, wObj.cur)}</b>
-      </div>
-    ` : `<div class="empty-box">السلة فارغة حالياً</div>`}
-  `;
-}
-
-/* Wallet Screen */
+/* Unified Wallet Screen */
 function viewWallet(){
-  const list = activeWallets(), curKey = curWalletKey();
+  const cur = curCurrency();
+  const methods = activeMethods();
   const txItems = [];
+
   STATE.deposits.forEach(d => {
-    const wk = d.wallet || "libyana";
-    const wObj = getWallet(wk);
+    const credited = Number(d.creditedAmount ?? d.amount ?? 0);
+    const fee = Number(d.feeAmount || 0);
     txItems.push({
       t: toMs(d.createdAt),
-      title: `شحن ${wObj.name}`,
-      sub: `${d.status === "approved" ? "معتمد" : d.status === "rejected" ? "مرفوض" : "قيد المراجعة"} · ${fdate(d.createdAt)}`,
-      amt: Number(d.amount || 0),
-      cur: d.cur || wObj.cur,
+      title: `شحن عبر ${d.methodName || "طريقة دفع"}`,
+      sub: `${d.status === "approved" ? "معتمد" : d.status === "rejected" ? "مرفوض" : "قيد المراجعة"}${fee > 0 ? ` · عمولة ${fmtMoney(fee, cur)}` : ""} · ${fdate(d.createdAt)}`,
+      amt: credited,
       pos: true
     });
   });
+
   STATE.orders.forEach(o => {
     txItems.push({
       t: toMs(o.createdAt),
-      title: `طلب ${o.productName || ""}`,
-      sub: `${o.optionLabel || ""} · ${fdate(o.createdAt)}`,
-      amt: -Math.abs(Number(o.price || 0)),
-      cur: o.cur || "د.ل",
+      title: `شراء ${o.productName || "منتج"}`,
+      sub: `${o.optionLabel ? o.optionLabel + " · " : ""}${fdate(o.createdAt)}`,
+      amt: -Math.abs(Number(o.price ?? o.total ?? 0)),
       pos: false
     });
   });
+
   txItems.sort((a, b) => b.t - a.t);
   const filteredTx = txItems.filter(x => STATE.txFilter === "all" || (STATE.txFilter === "in" ? x.pos : !x.pos));
 
   return `
     <div class="sub-top">
       <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
-      <h1>المحفظة</h1>
+      <h1>المحفظة الموحدة</h1>
       <span style="width:38px"></span>
     </div>
 
+    <div class="wallet-hero">
+      <small>رصيدك الموحد المتاح</small>
+      <b>${fmtMoney(walletBalance(), cur)}</b>
+      <small>رصيد واحد يُستخدم لشراء جميع المنتجات والباقات</small>
+    </div>
+
+    <div class="sec-bar">
+      <h2 class="sec-title">طرق شحن المحفظة</h2>
+      <small>اختر وسيلة الدفع</small>
+    </div>
+
     <div class="panel-card">
-      ${list.map(w => {
-        const isCur = w.key === curKey;
-        return `<div class="w-row">
-          <div>
-            <b>${esc(w.name)} ${isCur ? "· النشطة" : ""}</b>
-            <small>${fmtMoney(walletBal(w.key), w.cur)}</small>
-          </div>
-          <div class="w-actions">
-            ${!isCur ? `<button type="button" class="mini-btn" onclick="selectDefaultWallet('${w.key}')">تفعيل</button>` : `<span class="mini-btn active">مفعّلة</span>`}
-            <button type="button" class="mini-btn active" onclick="openTopupDrawer('${w.key}')">+ شحن</button>
-          </div>
-        </div>`;
-      }).join("")}
+      <div class="method-grid">
+        ${methods.map(m => `
+          <button type="button" class="method-card" onclick="openTopupDrawer('${encodeURIComponent(m.id)}')">
+            <div class="method-thumb">
+              ${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.name)}" loading="lazy">` : ICONS.wallet}
+            </div>
+            <b>${esc(m.name)}</b>
+            <span class="fee-pill ${m.feePercent > 0 ? "" : "free"}">
+              ${m.feePercent > 0 ? `عمولة ${esc(m.feePercent)}%` : "بدون عمولة"}
+            </span>
+          </button>
+        `).join("")}
+      </div>
     </div>
 
     <div class="sec-bar"><h2 class="sec-title">سجل العمليات</h2></div>
@@ -1040,7 +1016,7 @@ function viewWallet(){
     ${filteredTx.length ? `<div class="panel-card">${filteredTx.map(x => `
       <div class="w-row">
         <div><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></div>
-        <strong style="color:${x.pos ? "var(--ok)" : "var(--bad)"}">${x.pos ? "+" : "−"} ${fmtMoney(Math.abs(x.amt), x.cur)}</strong>
+        <strong style="color:${x.pos ? "var(--ok)" : "var(--bad)"}">${x.pos ? "+" : "−"} ${fmtMoney(Math.abs(x.amt), cur)}</strong>
       </div>
     `).join("")}</div>` : `<div class="empty-box">لا توجد عمليات مسجلة</div>`}
   `;
@@ -1048,6 +1024,7 @@ function viewWallet(){
 
 /* Orders Screen */
 function viewOrders(){
+  const cur = curCurrency();
   const list = STATE.orders.filter(o => {
     if (STATE.orderFilter === "all") return true;
     if (STATE.orderFilter === "active") return ["pending", "processing"].includes(o.status);
@@ -1075,11 +1052,12 @@ function viewOrders(){
 
     ${list.length ? list.map(o => {
       const [txt, cls] = stMap[o.status] || stMap.pending;
+      const amt = Number(o.price ?? o.total ?? 0);
       return `<button type="button" class="order-row" onclick="openOrderDrawer('${o.id}')">
         <div>
           <b>${esc(o.productName || "طلب")}</b>
-          <small>${esc(o.optionLabel || "")} · #${esc(o.no || o.id.slice(0, 6))}</small>
-          <small>${fdate(o.createdAt)} · ${fmtMoney(o.price, o.cur)}</small>
+          <small>${o.optionLabel ? esc(o.optionLabel) + " · " : ""}#${esc(o.no || o.id.slice(0, 6))}</small>
+          <small>${fdate(o.createdAt)} · ${fmtMoney(amt, o.cur || cur)}</small>
         </div>
         <span class="tag ${cls}">${txt}</span>
       </button>`;
@@ -1091,7 +1069,7 @@ function viewOrders(){
 function viewAccountSub(sub){
   const m = STATE.me || {};
   const initial = (m.name || m.email || "T").trim()[0].toUpperCase();
-  const wk = curWalletKey(), wObj = getWallet(wk);
+  const cur = curCurrency();
 
   if (!sub) {
     return `
@@ -1104,11 +1082,11 @@ function viewAccountSub(sub){
         <div class="mark-circle sm">${esc(initial)}</div>
         <div>
           <h2>${esc(m.name || "مستخدم")}</h2>
-          <small>ID: <span class="num">${esc(m.short || "")}</span> · ${fmtMoney(walletBal(wk), wObj.cur)}</small>
+          <small>ID: <span class="num">${esc(m.short || "")}</span> · الرصيد: ${fmtMoney(walletBalance(), cur)}</small>
         </div>
       </div>
       <div class="nav-list">
-        <button type="button" onclick="location.hash='#wallet'"><span>المحفظة والشحن</span><span>›</span></button>
+        <button type="button" onclick="location.hash='#wallet'"><span>المحفظة الموحدة والشحن</span><span>›</span></button>
         <button type="button" onclick="location.hash='#orders'"><span>طلباتي</span><span>›</span></button>
         <button type="button" onclick="location.hash='#account/channels'"><span>قنواتي</span><span>›</span></button>
         <button type="button" onclick="location.hash='#account/support'"><span>الدعم والتذاكر</span><span>›</span></button>
@@ -1150,13 +1128,24 @@ function viewAccountSub(sub){
         ${tg ? `<a class="mini-btn" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">تيليجرام الدعم</a>` : ""}
       </div>` : ""}
       <form class="panel-card" id="ticketForm">
-        <div class="field"><label>نوع التذكرة</label><select class="ctrl" id="tkKind"><option>استفسار عام</option><option>مشكلة في طلب</option><option>مشكلة في شحن الرصيد</option><option>اقتراح</option></select></div>
-        <div class="field"><label>الرسالة</label><textarea class="ctrl" id="tkBody" placeholder="اكتب تفاصيل رسالتك..." required></textarea></div>
-        <button class="act-btn primary" type="submit">إرسال التذكرة</button>
+        <div class="field">
+          <label for="tkKind">نوع التذكرة</label>
+          <select class="ctrl" id="tkKind">
+            <option value="استفسار عام">استفسار عام</option>
+            <option value="مشكلة في طلب">مشكلة في طلب</option>
+            <option value="مشكلة في شحن الرصيد">مشكلة في شحن الرصيد</option>
+            <option value="اقتراح">اقتراح</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tkBody">الرسالة</label>
+          <textarea class="ctrl" id="tkBody" placeholder="اكتب تفاصيل رسالتك..." required></textarea>
+        </div>
+        <button class="act-btn primary" id="tkSubmit" type="submit">إرسال التذكرة</button>
       </form>
       ${STATE.tickets.length ? `<div class="panel-card">${STATE.tickets.map(t => `
         <div class="w-row" style="flex-direction:column;align-items:stretch">
-          <div style="display:flex;justify-content:space-between"><b>${esc(t.type || t.subject || "تذكرة")}</b><span class="tag ${t.status === "closed" ? "t-done" : "t-pend"}">${t.status === "closed" ? "مغلقة" : "مفتوحة"}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(t.type || t.subject || "تذكرة")}</b><span class="tag ${t.status === "closed" ? "t-done" : "t-pend"}">${t.status === "closed" ? "مغلقة" : "مفتوحة"}</span></div>
           <small style="margin-top:4px">${esc(t.message || "")}</small>
           ${t.reply ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:13px"><b>الرد:</b> ${esc(t.reply)}</div>` : ""}
         </div>
@@ -1185,37 +1174,54 @@ function bindAccountSub(){
   if (tkF) {
     tkF.onsubmit = async e => {
       e.preventDefault();
-      const msg = $("#tkBody").value.trim();
-      if (msg.length < 4) return toast("اكتب رسالة أوضح", "e");
-      await addDoc(collection(db, "tickets"), {
-        userId: STATE.user.uid,
-        userName: STATE.me?.name || "",
-        userEmail: STATE.me?.email || "",
-        type: $("#tkKind").value,
-        subject: $("#tkKind").value,
-        message: msg,
-        status: "open",
-        createdAt: serverTimestamp()
-      });
-      toast("تم إرسال التذكرة ✓", "s");
-      await loadProfileAndAccount(STATE.user);
-      render();
+      if (!STATE.user) return toast("يرجى تسجيل الدخول أولاً", "e");
+      const kindEl = document.getElementById("tkKind");
+      const bodyEl = document.getElementById("tkBody");
+      const btnEl = document.getElementById("tkSubmit");
+      const msg = (bodyEl?.value || "").trim();
+      const kind = (kindEl?.value || "استفسار عام").trim();
+      if (msg.length < 2) return toast("اكتب تفاصيل التذكرة أولاً", "e");
+
+      if (btnEl) btnEl.disabled = true;
+      try {
+        await addDoc(collection(db, "tickets"), {
+          userId: STATE.user.uid,
+          userName: STATE.me?.name || STATE.user.displayName || "",
+          userEmail: STATE.me?.email || STATE.user.email || "",
+          type: kind,
+          subject: kind,
+          message: msg,
+          status: "open",
+          createdAt: serverTimestamp()
+        });
+        toast("تم إرسال التذكرة بنجاح ✓", "s");
+        await loadProfileAndAccount(STATE.user);
+        render();
+      } catch (err) {
+        toast(errMsg(err) || "تعذر إرسال التذكرة", "e");
+        if (btnEl) btnEl.disabled = false;
+      }
     };
   }
+
   const infF = $("#infoForm");
   if (infF) {
     infF.onsubmit = async e => {
       e.preventDefault();
       const name = $("#infName").value.trim(), phone = $("#infPhone").value.trim(), pass = $("#infPass").value;
       if (name.length < 2) return toast("اكتب الاسم", "e");
-      await setDoc(doc(db, "users", STATE.user.uid), { name, phone }, { merge: true });
-      if (pass) {
-        if (pass.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", "e");
-        await updatePassword(STATE.user, pass);
+      try {
+        await setDoc(doc(db, "users", STATE.user.uid), { name, phone }, { merge: true });
+        if (pass) {
+          if (pass.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", "e");
+          await updatePassword(STATE.user, pass);
+        }
+        toast("تم حفظ التعديلات ✓", "s");
+        await loadProfileAndAccount(STATE.user);
+        location.hash = "#account";
+      } catch (err) {
+        toast(errMsg(err), "e");
       }
-      toast("تم حفظ التعديلات ✓", "s");
-      await loadProfileAndAccount(STATE.user);
-      location.hash = "#account";
     };
   }
 }
@@ -1238,116 +1244,84 @@ window.setOrderFilter = k => { STATE.orderFilter = k; render(); };
 window.setTxFilter = k => { STATE.txFilter = k; render(); };
 window.doLogout = async () => { await signOut(auth); location.hash = ""; };
 
-window.quickAddCart = pid => {
-  const existing = STATE.cart.find(x => x.pid === pid && x.optIdx === 0);
-  if (existing) existing.qty = Math.min(10, (existing.qty || 1) + 1);
-  else STATE.cart.push({ pid, optIdx: 0, qty: 1 });
-  writeLocalSet("tokyo_cart_v2", STATE.cart);
-  syncDockBadges();
-  toast("تمت الإضافة للسلة ✓");
-};
-
-window.removeCartItem = idx => {
-  STATE.cart.splice(idx, 1);
-  writeLocalSet("tokyo_cart_v2", STATE.cart);
-  render();
-};
-
-window.selectDefaultWallet = async k => {
-  await setDoc(doc(db, "users", STATE.user.uid), { defWallet: k }, { merge: true });
-  STATE.me.defWallet = k;
-  toast(`تم تفعيل ${getWallet(k).name} ✓`, "s");
-  render();
-};
-
-window.switchWalletSheet = () => {
-  const cur = curWalletKey();
-  openDrawer(`
-    <h3 style="margin-bottom:10px">اختيار المحفظة</h3>
-    ${activeWallets().map(w => `
-      <div class="w-row">
-        <div><b>${esc(w.name)}</b><small>${fmtMoney(walletBal(w.key), w.cur)}</small></div>
-        <button type="button" class="mini-btn ${w.key === cur ? "active" : ""}" onclick="selectDefaultWallet('${w.key}');closeDrawer()">${w.key === cur ? "الحالية" : "اختيار"}</button>
-      </div>
-    `).join("")}
-    <button type="button" class="act-btn ghost" style="margin-top:10px" onclick="closeDrawer();location.hash='#wallet'">إدارة وشحن المحفظة</button>
-  `);
-};
-
 window.openProductDrawer = pid => {
   const p = STATE.products.find(x => x.id === pid);
   if (!p) return;
-  const wk = curWalletKey(), wObj = getWallet(wk);
-  const opts = (p.options || []).filter(o => !o.off);
-  let chosenIdx = opts.length === 1 ? 0 : -1;
+  const cur = curCurrency();
+  const opts = getActiveOptions(p);
+  const hasMultiplePackages = opts.length > 0;
+  let chosenIdx = hasMultiplePackages ? -1 : 0;
+  const initialPrice = hasMultiplePackages ? 0 : getDirectPrice(p);
 
   openDrawer(`
     <h3 style="margin-bottom:4px">${esc(p.name)}</h3>
     ${p.description ? `<p style="font-size:13px;color:var(--sub);margin-bottom:8px">${esc(p.description)}</p>` : ""}
-    <div class="pkg-list" id="pkgBox">
-      ${opts.map((o, idx) => `<button type="button" class="pkg-btn ${idx === chosenIdx ? "on" : ""}" data-idx="${idx}">
-        <b>${esc(o.label || "باقة")}</b>
-        <small>${fmtMoney(pkgPrice(o, wk), wObj.cur)}</small>
-      </button>`).join("")}
-    </div>
+    ${hasMultiplePackages ? `
+      <div class="pkg-list" id="pkgBox">
+        ${opts.map((o, idx) => `<button type="button" class="pkg-btn" data-idx="${idx}">
+          <b>${esc(o.label || "باقة")}</b>
+          <small>${fmtMoney(Number(o.price || 0), cur)}</small>
+        </button>`).join("")}
+      </div>
+    ` : ""}
     ${p.needsInput ? `<div class="field"><label>${esc(p.inputLabel)}</label><input class="ctrl" id="ordInp" placeholder="أدخل البيانات المطلوبة"></div>` : ""}
-    <div class="sum-line"><span>رصيد ${esc(wObj.name)}: ${fmtMoney(walletBal(wk), wObj.cur)}</span><b id="ordTotal" style="color:var(--gold)">${chosenIdx >= 0 ? fmtMoney(pkgPrice(opts[chosenIdx], wk), wObj.cur) : "—"}</b></div>
-    <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
-      <button type="button" class="act-btn gold" id="ordConfirm">تأكيد الشراء</button>
-      <button type="button" class="act-btn ghost" style="width:auto;padding:0 14px" id="ordToCart" aria-label="أضف للسلة">${ICONS.cart}</button>
+    <div class="sum-line">
+      <span>رصيد المحفظة: ${fmtMoney(walletBalance(), cur)}</span>
+      <b id="ordTotal" style="color:var(--gold)">${!hasMultiplePackages && initialPrice > 0 ? fmtMoney(initialPrice, cur) : "—"}</b>
     </div>
+    <button type="button" class="act-btn gold" id="ordConfirm">تأكيد الشراء</button>
   `);
 
   document.querySelectorAll("#pkgBox .pkg-btn").forEach(btn => {
     btn.onclick = () => {
       chosenIdx = Number(btn.dataset.idx);
       document.querySelectorAll("#pkgBox .pkg-btn").forEach(b => b.classList.toggle("on", Number(b.dataset.idx) === chosenIdx));
-      $("#ordTotal").innerHTML = fmtMoney(pkgPrice(opts[chosenIdx], wk), wObj.cur);
+      $("#ordTotal").innerHTML = fmtMoney(Number(opts[chosenIdx].price || 0), cur);
     };
   });
 
-  $("#ordToCart").onclick = () => {
-    const idx = chosenIdx >= 0 ? chosenIdx : 0;
-    const existing = STATE.cart.find(x => x.pid === p.id && x.optIdx === idx);
-    if (existing) existing.qty = Math.min(10, (existing.qty || 1) + 1);
-    else STATE.cart.push({ pid: p.id, optIdx: idx, qty: 1 });
-    writeLocalSet("tokyo_cart_v2", STATE.cart);
-    syncDockBadges();
-    closeDrawer();
-    toast("تمت الإضافة للسلة ✓");
-  };
-
   $("#ordConfirm").onclick = async () => {
-    if (chosenIdx < 0) return toast("اختر باقة أولاً", "e");
+    if (hasMultiplePackages && chosenIdx < 0) return toast("اختر باقة أولاً", "e");
     const userInp = $("#ordInp")?.value.trim() || "";
     if (p.needsInput && !userInp) return toast("يرجى إدخال البيانات المطلوبة", "e");
-    const opt = opts[chosenIdx];
-    const price = pkgPrice(opt, wk);
-    if (walletBal(wk) < price) return toast("الرصيد غير كافٍ في المحفظة", "e");
 
-    const nextBal = Math.max(0, walletBal(wk) - price);
-    await setDoc(doc(db, "users", STATE.user.uid), { wallets: { ...STATE.me.wallets, [wk]: nextBal } }, { merge: true });
-    await addDoc(collection(db, "orders"), {
-      userId: STATE.user.uid,
-      no: String(Date.now()).slice(-6),
-      productId: p.id,
-      productName: p.name,
-      optionLabel: opt.label || "",
-      input: userInp,
-      price,
-      total: price,
-      cur: wObj.cur,
-      wallet: wk,
-      status: "pending",
-      fulfillment: "pending",
-      payment: { status: "paid", method: "wallet" },
-      createdAt: serverTimestamp()
-    });
-    closeDrawer();
-    toast("تم تسجيل الطلب بنجاح ✓", "s");
-    location.hash = "#orders";
-    await loadProfileAndAccount(STATE.user);
-    render();
+    const chosenOpt = hasMultiplePackages ? opts[chosenIdx] : null;
+    const price = chosenOpt ? Number(chosenOpt.price || 0) : getDirectPrice(p);
+    const bal = walletBalance();
+
+    if (bal < price) {
+      closeDrawer();
+      toast("رصيد المحفظة غير كافٍ، يرجى شحن المحفظة أولاً", "e");
+      location.hash = "#wallet";
+      return;
+    }
+
+    const nextBal = Math.max(0, bal - price);
+    try {
+      await setDoc(doc(db, "users", STATE.user.uid), { walletBalance: nextBal }, { merge: true });
+      await addDoc(collection(db, "orders"), {
+        userId: STATE.user.uid,
+        no: String(Date.now()).slice(-6),
+        productId: p.id,
+        productName: p.name,
+        optionLabel: chosenOpt ? (chosenOpt.label || "") : "",
+        input: userInp,
+        price,
+        total: price,
+        cur,
+        status: "pending",
+        fulfillment: "pending",
+        payment: { status: "paid", method: "wallet" },
+        createdAt: serverTimestamp()
+      });
+      closeDrawer();
+      toast("تم تسجيل الطلب بنجاح ✓", "s");
+      location.hash = "#orders";
+      await loadProfileAndAccount(STATE.user);
+      render();
+    } catch (err) {
+      toast(errMsg(err), "e");
+    }
   };
 };
 
@@ -1355,33 +1329,79 @@ window.openOrderDrawer = oid => {
   const o = STATE.orders.find(x => x.id === oid);
   if (!o) return;
   const deliv = o.delivery || o.deliveryText || "";
+  const amt = Number(o.price ?? o.total ?? 0);
   openDrawer(`
     <h3 style="margin-bottom:10px">${esc(o.productName || "تفاصيل الطلب")}</h3>
     <div class="sum-line"><span>رقم الطلب</span><b class="num">#${esc(o.no || o.id.slice(0, 6))}</b></div>
-    <div class="sum-line"><span>الباقة</span><b>${esc(o.optionLabel || "—")}</b></div>
+    ${o.optionLabel ? `<div class="sum-line"><span>الباقة</span><b>${esc(o.optionLabel)}</b></div>` : ""}
     ${o.input ? `<div class="sum-line"><span>البيانات</span><b>${esc(o.input)}</b></div>` : ""}
-    <div class="sum-line"><span>المبلغ</span><b style="color:var(--gold)">${fmtMoney(o.price, o.cur)}</b></div>
+    <div class="sum-line"><span>المبلغ</span><b style="color:var(--gold)">${fmtMoney(amt, o.cur || curCurrency())}</b></div>
     ${deliv ? `<div class="panel-card" style="white-space:pre-line"><b>بيانات التسليم:</b>\n${esc(deliv)}</div>` : ""}
   `);
 };
 
-window.openTopupDrawer = wk => {
-  const wObj = getWallet(wk);
-  const fields = (wObj.fields || ["sender"]).map(k => FIELD_META[k]).filter(Boolean);
+window.openTopupDrawer = encodedId => {
+  const mid = decodeURIComponent(encodedId || "");
+  const mObj = getMethod(mid);
+  const cur = curCurrency();
+  const feePct = Number(mObj.feePercent || 0);
   let receiptData = "";
 
   openDrawer(`
-    <h3 style="margin-bottom:8px">شحن ${esc(wObj.name)}</h3>
-    ${wObj.account ? `<div class="panel-card"><small style="color:var(--sub)">بيانات التحويل</small><div><b class="num">${esc(wObj.account)}</b></div>${wObj.note ? `<small style="display:block;color:var(--sub);margin-top:4px">${esc(wObj.note)}</small>` : ""}</div>` : ""}
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div class="method-thumb">
+        ${mObj.image ? `<img src="${esc(mObj.image)}" alt="${esc(mObj.name)}">` : ICONS.wallet}
+      </div>
+      <div>
+        <h3>شحن عبر ${esc(mObj.name)}</h3>
+        <small class="${feePct > 0 ? "fee-pill" : "fee-pill free"}">${feePct > 0 ? `عمولة ${esc(feePct)}%` : "بدون عمولة"}</small>
+      </div>
+    </div>
+
+    ${(mObj.account || mObj.note) ? `
+      <div class="panel-card">
+        ${mObj.account ? `<small style="color:var(--sub)">بيانات التحويل</small><div><b class="num">${esc(mObj.account)}</b></div>` : ""}
+        ${mObj.note ? `<small style="display:block;color:var(--sub);margin-top:4px">${esc(mObj.note)}</small>` : ""}
+      </div>
+    ` : ""}
+
     <form id="depForm">
-      <div class="field"><label>المبلغ (${esc(wObj.cur)})</label><input class="ctrl num" id="depAmt" type="number" step="0.01" min="0.01" placeholder="0.00" style="text-align:right" required></div>
-      ${fields.map(f => f.type === "image"
-        ? `<div class="field"><label>${esc(f.label)}</label><input class="ctrl" type="file" accept="image/*" id="depShot" required><div id="depPrev" style="margin-top:6px"></div></div>`
-        : `<div class="field"><label>${esc(f.label)}</label><input class="ctrl ${f.type === "tel" ? "num" : ""}" data-dep-field="${esc(f.label)}" ${f.type === "tel" ? 'type="tel" style="text-align:right"' : 'type="text"'} required></div>`
-      ).join("")}
-      <button class="act-btn gold" type="submit">إرسال طلب الشحن</button>
+      <div class="field">
+        <label>المبلغ المحوّل (${esc(cur)})</label>
+        <input class="ctrl num" id="depAmt" type="number" step="0.01" min="0.01" placeholder="مثال: 100" style="text-align:right" required>
+      </div>
+      <div class="sum-line">
+        <span>العمولة (${esc(feePct)}%)</span>
+        <b id="depFee" style="color:var(--warn)">${fmtMoney(0, cur)}</b>
+      </div>
+      <div class="sum-line">
+        <span>الرصيد الذي سيضاف للمحفظة</span>
+        <b id="depNet" style="color:var(--ok)">${fmtMoney(0, cur)}</b>
+      </div>
+      <div class="field">
+        <label>${esc(mObj.inputLabel)}</label>
+        <input class="ctrl" id="depRef" type="text" required>
+      </div>
+      ${mObj.requiresReceipt ? `
+        <div class="field">
+          <label>صورة الإيصال</label>
+          <input class="ctrl" type="file" accept="image/*" id="depShot" required>
+          <div id="depPrev" style="margin-top:6px"></div>
+        </div>
+      ` : ""}
+      <button class="act-btn gold" id="depSubmit" type="submit">إرسال طلب الشحن</button>
     </form>
   `);
+
+  const amtInp = $("#depAmt");
+  const updateCalc = () => {
+    const gross = Math.max(0, toMinor(amtInp.value));
+    const fee = Math.round(gross * (feePct / 100));
+    const net = Math.max(0, gross - fee);
+    $("#depFee").innerHTML = fmtMoney(fee, cur);
+    $("#depNet").innerHTML = fmtMoney(net, cur);
+  };
+  amtInp.oninput = updateCalc;
 
   const shotInp = $("#depShot");
   if (shotInp) {
@@ -1397,25 +1417,39 @@ window.openTopupDrawer = wk => {
 
   $("#depForm").onsubmit = async e => {
     e.preventDefault();
-    const amount = toMinor($("#depAmt").value);
+    const amount = toMinor(amtInp.value);
     if (!(amount > 0)) return toast("اكتب مبلغاً صحيحاً", "e");
-    const extra = {};
-    document.querySelectorAll("[data-dep-field]").forEach(el => { extra[el.dataset.depField] = el.value.trim(); });
-    await addDoc(collection(db, "deposits"), {
-      userId: STATE.user.uid,
-      wallet: wObj.key,
-      methodName: wObj.name,
-      amount,
-      cur: wObj.cur,
-      fields: extra,
-      shot: receiptData,
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
-    closeDrawer();
-    toast("تم إرسال طلب الشحن للمراجعة ✓", "s");
-    await loadProfileAndAccount(STATE.user);
-    render();
+    if (mObj.requiresReceipt && !receiptData) return toast("يرجى إرفاق صورة الإيصال", "e");
+
+    const feeAmount = Math.round(amount * (feePct / 100));
+    const creditedAmount = Math.max(0, amount - feeAmount);
+    const refVal = $("#depRef").value.trim();
+    const btn = $("#depSubmit");
+    if (btn) btn.disabled = true;
+
+    try {
+      await addDoc(collection(db, "deposits"), {
+        userId: STATE.user.uid,
+        methodId: mObj.id,
+        methodName: mObj.name,
+        amount,
+        feePercent: feePct,
+        feeAmount,
+        creditedAmount,
+        cur,
+        reference: refVal,
+        shot: receiptData,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+      closeDrawer();
+      toast(`تم إرسال طلب الشحن (الصافي المقدر: ${(creditedAmount / 100).toFixed(2)} ${cur}) ✓`, "s");
+      await loadProfileAndAccount(STATE.user);
+      render();
+    } catch (err) {
+      toast(errMsg(err), "e");
+      if (btn) btn.disabled = false;
+    }
   };
 };
 
