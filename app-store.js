@@ -28,6 +28,7 @@ import {
 } from "./shared-core.js";
 
 const CART_STORAGE_KEY = "tokyo_cart_v1";
+const FAV_STORAGE_KEY = "tokyo_favorites_v1";
 
 const state = {
   firebaseReady: false,
@@ -36,14 +37,17 @@ const state = {
   storage: null,
   user: null,
   categories: [],
+  subcategories: [],
   products: [],
   paymentMethods: [],
   orders: [],
   wallet: { balance: 0 },
   walletTx: [],
   selectedCategoryId: null,
+  selectedSubcategoryId: null,
   searchQuery: "",
   cart: loadCart(),
+  favorites: loadFavorites(),
   loadingCatalog: true,
   catalogError: false
 };
@@ -65,6 +69,40 @@ function saveCart() {
     // ignore storage errors
   }
   updateCartBadge();
+}
+
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(FAV_STORAGE_KEY);
+    const parsed = JSON.parse(raw || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(state.favorites));
+  } catch (_) {
+    // ignore storage errors
+  }
+}
+
+function isFavorite(productId) {
+  return state.favorites.includes(productId);
+}
+
+function toggleFavorite(productId) {
+  if (isFavorite(productId)) {
+    state.favorites = state.favorites.filter((id) => id !== productId);
+    showToast("تمت إزالة المنتج من المفضلة.", "info");
+  } else {
+    state.favorites = [...state.favorites, productId];
+    showToast("تمت إضافة المنتج إلى المفضلة.", "success");
+  }
+  saveFavorites();
+  renderProducts();
 }
 
 function updateCartBadge() {
@@ -125,6 +163,31 @@ function setActiveBottomNav(targetId) {
   });
 }
 
+function getSubcategoriesForCategory(cat) {
+  if (!cat) return [];
+  const fromDb = state.subcategories.filter(
+    (sc) => (sc.categoryId || sc.catId) === cat.id && sc.published !== false
+  );
+  if (fromDb.length) return fromDb;
+
+  return [
+    {
+      id: "direct",
+      categoryId: cat.id,
+      name: "نشحنها لك",
+      subtitle: "شحن مباشر بالمعرّف",
+      imageUrl: cat.directImage || cat.imageUrl || ""
+    },
+    {
+      id: "codes",
+      categoryId: cat.id,
+      name: `أكواد ${cat.name}`,
+      subtitle: "قسائم وأكواد جاهزة",
+      imageUrl: cat.codesImage || cat.imageUrl || ""
+    }
+  ];
+}
+
 function bindShellEvents() {
   const searchInput = document.getElementById("searchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -167,6 +230,7 @@ function bindShellEvents() {
 
   document.getElementById("resetCategoryBtn")?.addEventListener("click", () => {
     state.selectedCategoryId = null;
+    state.selectedSubcategoryId = null;
     document.getElementById("resetCategoryBtn").hidden = true;
     renderCategories();
     renderProducts();
@@ -188,12 +252,73 @@ function bindShellEvents() {
   });
 }
 
+function renderSubcategoriesPanel() {
+  const panel = document.getElementById("subcategoriesContainer");
+  if (!panel) return;
+
+  if (!state.selectedCategoryId) {
+    panel.innerHTML = "";
+    return;
+  }
+
+  const cat = state.categories.find((c) => c.id === state.selectedCategoryId);
+  if (!cat) {
+    panel.innerHTML = "";
+    return;
+  }
+
+  const subs = getSubcategoriesForCategory(cat);
+  panel.innerHTML = `
+    <div class="subcat-box">
+      <div class="subcat-head">
+        <strong>الأقسام الفرعية — ${escapeHtml(cat.name)}</strong>
+        ${
+          state.selectedSubcategoryId
+            ? `<button type="button" class="btn btn-ghost btn-sm" id="clearSubcatBtn">كل باقات القسم</button>`
+            : ""
+        }
+      </div>
+      <div class="subcat-grid">
+        ${subs
+          .map((sc) => {
+            const active = state.selectedSubcategoryId === sc.id ? "is-selected" : "";
+            const img = sc.imageUrl
+              ? `<img src="${escapeHtml(sc.imageUrl)}" alt="${escapeHtml(sc.name)}" loading="lazy">`
+              : placeholderSvg();
+            return `<button type="button" class="subcat-card ${active}" data-sub-id="${escapeHtml(sc.id)}">
+              <div class="subcat-thumb">${img}</div>
+              <span class="subcat-title">${escapeHtml(sc.name)}</span>
+              <span class="muted-text">${escapeHtml(sc.subtitle || "")}</span>
+            </button>`;
+          })
+          .join("")}
+      </div>
+    </div>
+  `;
+
+  panel.querySelectorAll("[data-sub-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const subId = btn.dataset.subId;
+      state.selectedSubcategoryId = state.selectedSubcategoryId === subId ? null : subId;
+      renderSubcategoriesPanel();
+      renderProducts();
+    });
+  });
+
+  document.getElementById("clearSubcatBtn")?.addEventListener("click", () => {
+    state.selectedSubcategoryId = null;
+    renderSubcategoriesPanel();
+    renderProducts();
+  });
+}
+
 function renderCategories() {
   const container = document.getElementById("categoriesContainer");
   if (!container) return;
 
   if (state.loadingCatalog) {
-    container.innerHTML = skeletonHtml(4);
+    container.innerHTML = skeletonHtml(3);
+    renderSubcategoriesPanel();
     return;
   }
 
@@ -213,13 +338,18 @@ function renderCategories() {
       "لا توجد أقسام حالياً",
       "تُضاف الأقسام من لوحة الإدارة."
     );
+    renderSubcategoriesPanel();
     return;
   }
 
   container.innerHTML = state.categories
     .map((cat) => {
       const active = state.selectedCategoryId === cat.id ? "is-selected" : "";
+      const imgHtml = cat.imageUrl
+        ? `<img src="${escapeHtml(cat.imageUrl)}" alt="${escapeHtml(cat.name)}" loading="lazy">`
+        : placeholderSvg();
       return `<button type="button" class="category-card ${active}" data-cat-id="${escapeHtml(cat.id)}">
+        <div class="category-portrait">${imgHtml}</div>
         <span class="category-name">${escapeHtml(cat.name)}</span>
         <span class="muted-text">${escapeHtml(cat.description || "قسم رقمي")}</span>
       </button>`;
@@ -229,7 +359,13 @@ function renderCategories() {
   container.querySelectorAll(".category-card").forEach((btn) => {
     btn.addEventListener("click", () => {
       const clickedId = btn.dataset.catId;
-      state.selectedCategoryId = state.selectedCategoryId === clickedId ? null : clickedId;
+      if (state.selectedCategoryId === clickedId) {
+        state.selectedCategoryId = null;
+        state.selectedSubcategoryId = null;
+      } else {
+        state.selectedCategoryId = clickedId;
+        state.selectedSubcategoryId = null;
+      }
       const resetBtn = document.getElementById("resetCategoryBtn");
       if (resetBtn) resetBtn.hidden = !state.selectedCategoryId;
       renderCategories();
@@ -237,6 +373,8 @@ function renderCategories() {
       document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" });
     });
   });
+
+  renderSubcategoriesPanel();
 }
 
 function getFilteredProducts() {
@@ -244,6 +382,16 @@ function getFilteredProducts() {
     if (prod.active === false) return false;
     if (state.selectedCategoryId && prod.categoryId !== state.selectedCategoryId) {
       return false;
+    }
+    if (state.selectedSubcategoryId) {
+      const pSub = prod.subcategoryId || prod.subId || prod.mode || "";
+      if (state.selectedSubcategoryId === "direct") {
+        if (pSub !== "direct" && !prod.needsInput) return false;
+      } else if (state.selectedSubcategoryId === "codes") {
+        if (pSub !== "codes" && (pSub === "direct" || prod.needsInput)) return false;
+      } else if (pSub !== state.selectedSubcategoryId) {
+        return false;
+      }
     }
     if (state.searchQuery) {
       const hay = `${prod.name || ""} ${prod.region || ""} ${prod.shortDesc || ""}`.toLowerCase();
@@ -277,7 +425,7 @@ function renderProducts() {
   if (!list.length) {
     container.innerHTML = emptyBoxHtml(
       "لا توجد منتجات متاحة حالياً",
-      state.selectedCategoryId || state.searchQuery
+      state.selectedCategoryId || state.selectedSubcategoryId || state.searchQuery
         ? "لا توجد منتجات مطابقة للتصفية الحالية."
         : "لا توجد منتجات مضافة حتى الآن. تُضاف المنتجات من لوحة الإدارة."
     );
@@ -287,6 +435,7 @@ function renderProducts() {
   container.innerHTML = list
     .map((prod) => {
       const available = prod.available !== false;
+      const fav = isFavorite(prod.id);
       const imgHtml = prod.imageUrl
         ? `<img src="${escapeHtml(prod.imageUrl)}" alt="${escapeHtml(prod.name)}" loading="lazy">`
         : placeholderSvg();
@@ -295,6 +444,7 @@ function renderProducts() {
         <div>
           <div class="product-media" data-open-product="${escapeHtml(prod.id)}">
             ${imgHtml}
+            <button type="button" class="fav-toggle-btn ${fav ? "is-fav" : ""}" data-toggle-fav="${escapeHtml(prod.id)}" aria-label="المفضلة">♥</button>
           </div>
           <div class="product-meta-row" style="margin-top: 10px;">
             <span class="status-pill ${available ? "status-success" : "status-neutral"}">
@@ -324,6 +474,13 @@ function renderProducts() {
 
   container.querySelectorAll("[data-open-product]").forEach((el) => {
     el.addEventListener("click", () => openProductDetail(el.dataset.openProduct));
+  });
+
+  container.querySelectorAll("[data-toggle-fav]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFavorite(btn.dataset.toggleFav);
+    });
   });
 
   container.querySelectorAll("[data-add-cart]").forEach((btn) => {
@@ -1017,6 +1174,13 @@ async function loadCatalogData() {
       getDocs(collection(state.db, "products")),
       getDocs(collection(state.db, "payment_methods"))
     ]);
+
+    try {
+      const subSnap = await getDocs(collection(state.db, "subcategories"));
+      state.subcategories = subSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    } catch (_) {
+      state.subcategories = [];
+    }
 
     state.categories = catSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
     state.products = prodSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
