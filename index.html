@@ -16,17 +16,20 @@
   --bg:#070B14;
   --surface:#0E1526;
   --surface-2:#141E36;
-  --border:#22304F;
-  --border-hi:#3B66B8;
+  --surface-3:#1A2744;
+  --border:#1F2D4A;
+  --border-hi:#2F4D85;
   --accent:#2563EB;
   --accent-2:#60A5FA;
+  --gold:#FACC15;
+  --gold-ink:#090D16;
   --ink:#F1F5FF;
   --sub:#94A3B8;
   --muted:#64748B;
   --ok:#10B981;
   --warn:#F59E0B;
   --bad:#EF4444;
-  --nav-h:68px;
+  --nav-h:72px;
   --sb:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -42,31 +45,31 @@ body{
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:none;cursor:pointer}
 a{color:inherit;text-decoration:none}
+svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .hidden,[hidden]{display:none!important}
 
 .shell{max-width:520px;margin:0 auto;min-height:100vh}
 @media(min-width:920px){
   .shell{max-width:1120px}
-  .page{padding:84px 28px 40px!important}
+  .page{padding:86px 28px 44px!important}
   .page.narrow{max-width:740px;margin:0 auto}
-  .dock{top:0;bottom:auto;left:0;right:0;max-width:none;border-top:none;border-bottom:1px solid var(--border);justify-content:center;gap:10px;padding:10px 24px!important}
-  .dock button{flex-direction:row;gap:8px;padding:9px 18px!important;border-radius:10px}
-  .dock button.on{background:var(--surface-2);color:var(--accent-2)}
+  .dock{top:0;bottom:auto;left:0;right:0;max-width:none;border-top:none;border-bottom:1px solid var(--border);justify-content:center;gap:10px;padding:10px 24px!important;display:flex!important}
+  .dock button{flex-direction:row;gap:8px;padding:9px 18px!important;border-radius:12px}
+  .dock .cart-fab{margin-top:0!important;width:auto!important;height:auto!important;border-radius:12px!important;padding:9px 18px!important;flex-direction:row!important}
 }
 
 /* Splash */
-#splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .35s}
+#splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .3s}
 .mark-circle{
-  width:88px;height:88px;border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,#3B82F6,#1D4ED8 60%,#0B1D4A 100%);
-  border:2px solid rgba(147,197,253,.45);
-  display:grid;place-items:center;color:#fff;font-weight:900;font-size:36px;letter-spacing:-1px;
+  width:84px;height:84px;border-radius:50%;
+  background:#1D4ED8;
+  border:2px solid #3B82F6;
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:34px;letter-spacing:-1px;
   overflow:hidden;flex-shrink:0;user-select:none
 }
 .mark-circle img{width:100%;height:100%;object-fit:cover;display:block}
-.mark-circle.sm{width:40px;height:40px;font-size:17px}
-.mark-circle.lg{width:92px;height:92px;font-size:38px}
+.mark-circle.sm{width:38px;height:38px;font-size:16px}
 
 /* Auth */
 .auth-box{min-height:100vh;padding:36px 20px calc(28px + var(--sb));display:flex;flex-direction:column;justify-content:center}
@@ -84,74 +87,181 @@ a{color:inherit;text-decoration:none}
 .ctrl:focus{border-color:var(--accent-2)}
 .ctrl[readonly]{opacity:.65}
 textarea.ctrl{min-height:88px;resize:vertical}
-.pw-wrap{position:relative}.pw-wrap .ctrl{padding-left:42px}
+.pw-wrap{position:relative}.pw-wrap .ctrl{padding-left:46px}
 .pw-wrap button{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:12px;font-weight:800;padding:4px 6px}
 
 .act-btn{width:100%;padding:12px 15px;border-radius:12px;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px}
 .act-btn.primary{background:var(--accent);color:#fff}
+.act-btn.gold{background:var(--gold);color:var(--gold-ink)}
 .act-btn.ghost{background:var(--surface-2);border:1px solid var(--border);color:var(--ink)}
 .act-btn.google{background:#fff;color:#111827;margin-top:10px}
 .act-btn[disabled]{opacity:.55;pointer-events:none}
 .err-txt{color:var(--bad);font-size:12.5px;font-weight:700;min-height:18px;margin-bottom:8px}
 .link-txt{color:var(--accent-2);font-size:13px;font-weight:700;margin-top:10px}
 
-/* Page & Header */
-.page{padding:14px 16px calc(var(--nav-h) + var(--sb) + 18px)}
-.top-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.brand-row{display:flex;align-items:center;gap:10px}
-.brand-row strong{font-size:18px;font-weight:900;letter-spacing:1px;display:block;line-height:1.1}
-.brand-row small{font-size:11.5px;color:var(--sub);font-weight:600}
-.wallet-pill{background:var(--surface);border:1px solid var(--border-hi);border-radius:12px;padding:6px 12px;text-align:right}
-.wallet-pill small{display:block;font-size:10.5px;color:var(--sub)}
-.wallet-pill b{font-size:14px;font-weight:900;color:var(--accent-2)}
+/* Page & Top Bar */
+.page{padding:14px 15px calc(var(--nav-h) + var(--sb) + 22px)}
+.top-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.brand-row{display:flex;align-items:center;gap:9px}
+.brand-row strong{font-size:18px;font-weight:900;letter-spacing:.8px;display:block;line-height:1.1}
+.brand-row small{font-size:11px;color:var(--sub);font-weight:600}
+.top-tools{display:flex;align-items:center;gap:7px}
+.wallet-pill{
+  display:flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid var(--border-hi);
+  border-radius:12px;padding:7px 11px;
+}
+.wallet-pill svg.ic{width:17px;height:17px;color:var(--gold)}
+.wallet-pill b{font-size:13px;font-weight:900;color:var(--ink)}
+.icon-sq{
+  position:relative;width:38px;height:38px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--ink);flex-shrink:0
+}
+.icon-sq .count-dot{
+  position:absolute;top:-4px;left:-4px;min-width:17px;height:17px;padding:0 4px;
+  border-radius:99px;background:var(--bad);color:#fff;font-size:10px;font-weight:900;
+  display:grid;place-items:center
+}
 
-.sub-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.sub-top h1{flex:1;font-size:18px;font-weight:900;text-align:center}
-.back-sq{padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:800;color:var(--sub)}
+.sub-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sub-top h1{flex:1;font-size:17.5px;font-weight:900;text-align:center}
 
-/* Search & Category Strip */
-.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 12px;margin-bottom:12px}
-.search-box input{flex:1;background:none;border:none;outline:none;padding:10px 0;font-size:14px}
-.cat-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:14px}
+/* Search & Filter */
+.search-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.search-box{
+  flex:1;display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:13px;padding:0 12px;height:44px
+}
+.search-box svg.ic{width:18px;height:18px;color:var(--sub)}
+.search-box input{flex:1;background:none;border:none;outline:none;font-size:13.5px}
+.filter-btn{
+  width:44px;height:44px;border-radius:13px;
+  background:var(--surface);border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--ink);flex-shrink:0
+}
+.filter-btn.on{border-color:var(--accent-2);color:var(--accent-2);background:var(--surface-2)}
+
+.cat-strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:13px}
 .cat-strip::-webkit-scrollbar{display:none}
-.cat-pill{flex-shrink:0;padding:8px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:800;color:var(--sub)}
+.cat-pill{flex-shrink:0;padding:7px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:800;color:var(--sub)}
 .cat-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* Promo Banner */
 .hero-box{
   position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);
-  background:linear-gradient(125deg,#10224A 0%,#0B1326 65%);margin-bottom:16px
+  background:linear-gradient(135deg,#132A5E 0%,#0C162D 100%);margin-bottom:16px
 }
-.hero-slides{display:flex;transition:transform .45s ease}
-.hero-slide{min-width:100%;min-height:152px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background-size:cover;background-position:center;position:relative}
-.hero-slide.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(7,11,20,.88) 15%,rgba(7,11,20,.35) 75%)}
-.hero-copy{position:relative;z-index:1;max-width:72%}
-.hero-copy h2{font-size:19px;font-weight:900;line-height:1.3}
-.hero-copy p{font-size:13px;color:#CBD5E1;margin:4px 0 10px}
-.hero-cta{display:inline-block;padding:6px 14px;border-radius:9px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800}
+.hero-slides{display:flex;transition:transform .4s ease}
+.hero-slide{min-width:100%;min-height:154px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background-size:cover;background-position:center;position:relative}
+.hero-slide.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(7,11,20,.92) 18%,rgba(7,11,20,.38) 80%)}
+.hero-copy{position:relative;z-index:1;max-width:74%}
+.hero-copy h2{font-size:18px;font-weight:900;line-height:1.3}
+.hero-copy p{font-size:12.5px;color:#CBD5E1;margin:4px 0 11px}
+.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;background:var(--gold);color:var(--gold-ink);font-size:12.5px;font-weight:900}
 .hero-dots{display:flex;justify-content:center;gap:5px;padding-bottom:9px}
-.hero-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.35)}
+.hero-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.3)}
 .hero-dots i.on{width:16px;background:var(--accent-2)}
 
-/* Section Title & Grids */
+/* Section Headers */
 .sec-bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
-.sec-bar h2{font-size:15.5px;font-weight:900}
-.sec-bar button{font-size:12.5px;font-weight:800;color:var(--accent-2)}
+.sec-title{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:900}
+.sec-title::before{content:"";width:3.5px;height:16px;border-radius:4px;background:var(--accent-2)}
+.sec-bar button{font-size:12.5px;font-weight:800;color:var(--accent-2);display:inline-flex;align-items:center;gap:3px}
 
-.subcat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
-@media(min-width:920px){.subcat-grid{grid-template-columns:repeat(6,1fr)}}
-.subcat-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-.subcat-item img{width:44px;height:44px;border-radius:10px;object-fit:cover}
-.subcat-item span{font-size:12.5px;font-weight:800}
+/* 3-Column Portrait Category Grid */
+.cat-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+@media(min-width:920px){.cat-grid-3{grid-template-columns:repeat(6,1fr)}}
+.cat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:15px;
+  overflow:hidden;display:flex;flex-direction:column;text-align:center
+}
+.cat-portrait{
+  aspect-ratio:3/4;width:100%;object-fit:cover;display:block;
+  background:var(--surface-2)
+}
+.cat-ph{
+  aspect-ratio:3/4;width:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;padding:10px;
+  background:linear-gradient(160deg,#16264B,#0D1528);color:var(--accent-2)
+}
+.cat-ph svg.ic{width:28px;height:28px}
+.cat-card-body{padding:8px 6px 10px}
+.cat-card-body b{display:block;font-size:12.5px;font-weight:800;line-height:1.3}
+.cat-card-body small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
 
-.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+/* Subcategories Split (2-column portrait cards like PUBG direct vs codes) */
+.subcat-split{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:18px}
+@media(min-width:920px){.subcat-split{grid-template-columns:repeat(4,1fr)}}
+.sub-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;display:flex;flex-direction:column;text-align:center
+}
+.sub-portrait{aspect-ratio:3/4;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
+.sub-ph{
+  aspect-ratio:3/4;width:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;padding:14px;
+  background:linear-gradient(165deg,#182B54,#0E1629)
+}
+.sub-ph svg.ic{width:34px;height:34px;color:var(--gold)}
+.sub-card-body{padding:11px 10px 12px;display:flex;flex-direction:column;gap:8px}
+.sub-card-body b{font-size:14px;font-weight:900}
+.sub-card-body small{font-size:11.5px;color:var(--sub);margin-top:-4px}
+.sub-go{
+  width:100%;padding:8px 10px;border-radius:10px;
+  background:var(--accent);color:#fff;font-size:12.5px;font-weight:800
+}
+
+/* Portrait Product Grid (2 columns mobile, 4 desktop) */
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
 @media(min-width:920px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
-.prod-item{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;text-align:right;display:flex;flex-direction:column}
-.prod-thumb{aspect-ratio:16/10;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
-.prod-ph{aspect-ratio:16/10;width:100%;display:grid;place-items:center;font-weight:900;font-size:14px;padding:8px;text-align:center;color:#fff}
-.prod-body{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px}
-.prod-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prod-price{font-size:12.5px;font-weight:800;color:var(--accent-2)}
+.prod-card{
+  position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;display:flex;flex-direction:column
+}
+.fav-pin{
+  position:absolute;top:8px;left:8px;z-index:2;
+  width:32px;height:32px;border-radius:10px;
+  background:rgba(7,11,20,.78);border:1px solid rgba(255,255,255,.14);
+  display:grid;place-items:center;color:var(--ink)
+}
+.fav-pin.on{color:var(--bad);border-color:rgba(239,68,68,.5)}
+.fav-pin.on svg.ic{fill:currentColor}
+.prod-portrait{aspect-ratio:3/4;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
+.prod-ph{
+  aspect-ratio:3/4;width:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;
+  background:linear-gradient(160deg,#1A2E5C,#0D1528);font-weight:900;font-size:14px
+}
+.prod-body{padding:10px 10px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+.prod-name{font-size:13.5px;font-weight:900;line-height:1.3}
+.prod-sub{font-size:11.5px;color:var(--sub)}
+.prod-price{font-size:14px;font-weight:900;color:var(--gold);margin-top:auto}
+.prod-actions{display:grid;grid-template-columns:1fr 38px;gap:6px;margin-top:6px}
+.buy-btn{
+  padding:8px 10px;border-radius:10px;background:var(--accent);color:#fff;
+  font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px
+}
+.cart-add-btn{
+  border-radius:10px;background:var(--surface-2);border:1px solid var(--border);
+  display:grid;place-items:center;color:var(--ink)
+}
+.cart-add-btn svg.ic{width:17px;height:17px}
+
+/* Offers Strip */
+.offer-card{
+  border-radius:16px;padding:15px 16px;margin-bottom:16px;
+  background:linear-gradient(125deg,#172E66,#0F1B38);
+  border:1px solid var(--border-hi);
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.offer-card b{display:block;font-size:15px;font-weight:900}
+.offer-card span{color:var(--gold);font-size:20px;font-weight:900}
+.offer-card button{
+  padding:8px 13px;border-radius:10px;background:var(--gold);
+  color:var(--gold-ink);font-size:12.5px;font-weight:900;white-space:nowrap
+}
 
 /* Wallet, Orders, Account, Support */
 .panel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
@@ -185,24 +295,38 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .nav-list>*:last-child{border-bottom:none}
 .nav-list .danger{color:var(--bad)}
 
-/* Bottom Dock */
+/* 5-Item Bottom Dock with Center Cart */
 .dock{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
   background:var(--surface);border-top:1px solid var(--border);
-  padding:7px 8px calc(7px + var(--sb));
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  padding:6px 6px calc(7px + var(--sb));
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:2px;
 }
-.dock button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 4px;border-radius:10px;font-size:11.5px;font-weight:800;color:var(--muted)}
-.dock button .dot-tag{font-size:10px;line-height:1;padding:2px 6px;border-radius:99px;background:var(--surface-2)}
-.dock button.on{color:#fff;background:var(--accent)}
-.dock button.on .dot-tag{background:rgba(255,255,255,.2)}
+.dock button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:6px 2px;border-radius:11px;font-size:11px;font-weight:800;color:var(--sub)
+}
+.dock button svg.ic{width:20px;height:20px}
+.dock button.on{color:var(--accent-2)}
+.dock .cart-fab{
+  position:relative;margin-top:-18px;
+  background:var(--accent);color:#fff;
+  border:3px solid var(--bg);border-radius:18px;
+  padding:9px 4px 7px;
+}
+.dock .cart-fab.on{background:#1D4ED8;color:#fff}
+.dock .cart-badge{
+  position:absolute;top:-5px;left:10px;min-width:18px;height:18px;padding:0 4px;
+  border-radius:99px;background:var(--gold);color:var(--gold-ink);
+  font-size:10.5px;font-weight:900;display:grid;place-items:center
+}
 
 /* Modal Sheet */
-.backdrop{position:fixed;inset:0;background:rgba(2,6,15,.72);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.backdrop{position:fixed;inset:0;background:rgba(2,6,15,.74);z-index:40;opacity:0;pointer-events:none;transition:.2s}
 .backdrop.on{opacity:1;pointer-events:auto}
 .drawer{
   position:fixed;left:50%;bottom:0;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;z-index:41;
-  transform:translate(-50%,102%);transition:transform .28s ease;
+  transform:translate(-50%,102%);transition:transform .26s ease;
   background:var(--surface);border:1px solid var(--border-hi);border-bottom:none;border-radius:20px 20px 0 0;
   padding:16px 16px calc(22px + var(--sb));
 }
@@ -213,11 +337,11 @@ textarea.ctrl{min-height:88px;resize:vertical}
 }
 .pkg-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
 .pkg-btn{padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);text-align:center}
-.pkg-btn.on{border-color:var(--accent-2);background:rgba(37,99,235,.18)}
+.pkg-btn.on{border-color:var(--gold);background:rgba(250,204,21,.1)}
 .pkg-btn b{display:block;font-size:13.5px}
-.pkg-btn small{color:var(--accent-2);font-weight:800;font-size:12px}
+.pkg-btn small{color:var(--gold);font-weight:900;font-size:12.5px}
 .sum-line{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:12px;font-size:13.5px}
-.empty-box{text-align:center;color:var(--sub);padding:28px 12px;font-size:13.5px}
+.empty-box{text-align:center;color:var(--sub);padding:30px 12px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -252,10 +376,27 @@ textarea.ctrl{min-height:88px;resize:vertical}
     <main id="pageHost"></main>
   </div>
   <nav class="dock" id="dock">
-    <button type="button" data-nav="home"><span class="dot-tag">01</span><span>الرئيسية</span></button>
-    <button type="button" data-nav="wallet"><span class="dot-tag">02</span><span>المحفظة</span></button>
-    <button type="button" data-nav="orders"><span class="dot-tag">03</span><span>طلباتي</span></button>
-    <button type="button" data-nav="account"><span class="dot-tag">04</span><span>حسابي</span></button>
+    <button type="button" data-nav="home">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" data-nav="categories">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>الأقسام</span>
+    </button>
+    <button type="button" data-nav="cart" class="cart-fab">
+      <span class="cart-badge hidden" id="dockCartBadge">0</span>
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.5l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L21.5 7H6"/></svg>
+      <span>السلة</span>
+    </button>
+    <button type="button" data-nav="favorites">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 4.1 4.5 7.6 4.5c2 0 3.5 1 4.4 2.3.9-1.3 2.4-2.3 4.4-2.3 3.5 0 6.1 3.4 4.8 6.8-1.7 4.5-9.2 9.2-9.2 9.2Z"/></svg>
+      <span>المفضلة</span>
+    </button>
+    <button type="button" data-nav="account">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+      <span>حسابي</span>
+    </button>
   </nav>
 </section>
 
@@ -278,6 +419,19 @@ const $ = s => document.querySelector(s);
 const toMinor = v => Math.round(parseFloat(String(v || "0").replace(",", ".")) * 100);
 const fmtMoney = (minor, cur = "د.ل") => `<span class="num">${((Number(minor) || 0) / 100).toFixed(2)}</span> ${esc(cur)}`;
 const toMs = t => typeof t === "number" ? t : t?.toMillis ? t.toMillis() : (t?.seconds ? t.seconds * 1000 : 0);
+
+const ICONS = {
+  search: `<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+  sliders: `<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>`,
+  wallet: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>`,
+  bell: `<svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>`,
+  back: `<svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>`,
+  heart: `<svg class="ic" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 4.1 4.5 7.6 4.5c2 0 3.5 1 4.4 2.3.9-1.3 2.4-2.3 4.4-2.3 3.5 0 6.1 3.4 4.8 6.8-1.7 4.5-9.2 9.2-9.2 9.2Z"/></svg>`,
+  cart: `<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.5l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L21.5 7H6"/></svg>`,
+  bolt: `<svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>`,
+  ticket: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/></svg>`,
+  grid: `<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`
+};
 
 function applyBrandMark(){
   document.querySelectorAll("[data-tk-badge]").forEach(box => {
@@ -332,10 +486,18 @@ const FIELD_META = {
   shot: { label: "صورة الإيصال", type: "image" }
 };
 
+function readLocalSet(key){
+  try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
+}
+function writeLocalSet(key, val){
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
 const STATE = {
   user: null,
   me: null,
   categories: [],
+  subcategories: [],
   products: [],
   banners: [],
   orders: [],
@@ -343,11 +505,12 @@ const STATE = {
   tickets: [],
   settings: { payments: DEF_WALLETS, channels: [], support: {}, faq: [] },
   filterType: "all",
+  showFilterBar: false,
   search: "",
-  showMore: false,
   orderFilter: "all",
   txFilter: "all",
-  subRoute: null
+  favorites: readLocalSet("tokyo_favs"),
+  cart: readLocalSet("tokyo_cart_v2")
 };
 
 const activeWallets = () => (Array.isArray(STATE.settings.payments) && STATE.settings.payments.length)
@@ -365,6 +528,16 @@ const minPkgPrice = (p, wk) => {
   const vals = (p.options || []).filter(o => !o.off).map(o => pkgPrice(o, wk)).filter(v => v > 0);
   return vals.length ? Math.min(...vals) : 0;
 };
+const isFav = pid => STATE.favorites.includes(pid);
+
+function syncDockBadges(){
+  const cb = $("#dockCartBadge");
+  if (cb) {
+    const n = STATE.cart.reduce((s, x) => s + (x.qty || 1), 0);
+    cb.textContent = n;
+    cb.classList.toggle("hidden", n < 1);
+  }
+}
 
 /* Auth */
 let authMode = "login", pendingReg = null;
@@ -488,18 +661,21 @@ async function loadCatalog(){
     } catch { return []; }
   };
   const byOrd = (a, b) => (a.sort ?? a.order ?? 999) - (b.sort ?? b.order ?? 999);
-  const [cats, prods, bans, sSnap] = await Promise.all([
+  const [cats, subcats, prods, bans, sSnap] = await Promise.all([
     grabAll("categories", 100),
-    grabAll("products", 200),
+    grabAll("subcategories", 150),
+    grabAll("products", 250),
     grabAll("banners", 50),
     getDoc(doc(db, "settings", "public"))
   ]);
   STATE.categories = cats.filter(c => c.published !== false).sort(byOrd);
+  STATE.subcategories = subcats.filter(sc => sc.published !== false).sort(byOrd);
   STATE.banners = bans.filter(b => b.published !== false).map(b => ({ ...b, img: b.image || b.imageUrl || "" })).sort(byOrd);
   STATE.products = prods.filter(p => p.published !== false && p.available !== false).map(p => ({
     ...p,
     img: p.image || p.imageUrl || "",
     catId: p.catId || p.categoryId || "",
+    subId: p.subId || p.subcategoryId || p.mode || "",
     category: p.category || "games",
     needsInput: Boolean(p.needsInput ?? p.requirements),
     inputLabel: p.inputLabel || p.requirements || "ID الحساب",
@@ -521,119 +697,193 @@ async function loadCatalog(){
   }
 }
 
-/* Router & Render */
-function currentTab(){
-  if (STATE.subRoute) return "account";
-  const h = (location.hash || "#home").slice(1);
-  return ["home", "wallet", "orders", "account"].includes(h) ? h : "home";
+/* Router */
+function parseRoute(){
+  const raw = (location.hash || "#home").slice(1);
+  if (raw.startsWith("cat/")) return { screen: "cat", id: decodeURIComponent(raw.slice(4)) };
+  if (raw.startsWith("sub/")) {
+    const [catId, subId] = raw.slice(4).split("/");
+    return { screen: "sub", catId: decodeURIComponent(catId || ""), subId: decodeURIComponent(subId || "") };
+  }
+  if (raw.startsWith("account/")) return { screen: "account", sub: decodeURIComponent(raw.slice(8)) };
+  return { screen: raw || "home" };
+}
+
+function activeDockKey(screen){
+  if (["home", "categories", "cart", "favorites", "account"].includes(screen)) return screen;
+  if (["cat", "sub"].includes(screen)) return "categories";
+  return "account";
 }
 
 function render(){
   if (!STATE.user) return;
-  const tab = currentTab();
-  document.querySelectorAll("#dock button").forEach(b => b.classList.toggle("on", b.dataset.nav === tab));
+  syncDockBadges();
+  const r = parseRoute();
+  const dockKey = activeDockKey(r.screen);
+  document.querySelectorAll("#dock button").forEach(b => b.classList.toggle("on", b.dataset.nav === dockKey));
   const host = $("#pageHost");
-  if (tab === "home") {
+
+  if (r.screen === "home") {
     host.innerHTML = `<div class="page">${viewHome()}</div>`;
     bindHome();
-  } else if (tab === "wallet") {
+  } else if (r.screen === "categories") {
+    host.innerHTML = `<div class="page">${viewCategoriesScreen()}</div>`;
+  } else if (r.screen === "cat") {
+    host.innerHTML = `<div class="page">${viewMainCategoryScreen(r.id)}</div>`;
+  } else if (r.screen === "sub") {
+    host.innerHTML = `<div class="page">${viewSubcategoryProductsScreen(r.catId, r.subId)}</div>`;
+  } else if (r.screen === "cart") {
+    host.innerHTML = `<div class="page narrow">${viewCartScreen()}</div>`;
+  } else if (r.screen === "favorites") {
+    host.innerHTML = `<div class="page">${viewFavoritesScreen()}</div>`;
+  } else if (r.screen === "wallet") {
     host.innerHTML = `<div class="page">${viewWallet()}</div>`;
-  } else if (tab === "orders") {
+  } else if (r.screen === "orders") {
     host.innerHTML = `<div class="page narrow">${viewOrders()}</div>`;
   } else {
-    host.innerHTML = `<div class="page narrow">${viewAccountSub()}</div>`;
+    host.innerHTML = `<div class="page narrow">${viewAccountSub(r.sub || null)}</div>`;
     bindAccountSub();
   }
   applyBrandMark();
 }
 
-window.addEventListener("hashchange", () => { STATE.subRoute = null; render(); window.scrollTo(0, 0); });
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 document.querySelectorAll("#dock button").forEach(b => {
-  b.onclick = () => { STATE.subRoute = null; location.hash = "#" + b.dataset.nav; };
+  b.onclick = () => { location.hash = "#" + b.dataset.nav; };
 });
 
-function viewHome(){
+/* Shared Top Header + Search */
+function topHeaderHTML(){
   const wk = curWalletKey(), wObj = getWallet(wk);
-  const q = STATE.search.trim().toLowerCase();
-  const list = STATE.products.filter(p =>
-    (STATE.filterType === "all" || p.category === STATE.filterType) &&
-    (!q || String(p.name || "").toLowerCase().includes(q))
-  );
-  const visible = (!q && !STATE.showMore) ? list.slice(0, 12) : list;
-  const slides = STATE.banners.length ? STATE.banners : [
-    { title: "مرحباً بك في TOKYO", subtitle: "شحن فوري للبطاقات والألعاب والخدمات الرقمية", cta: "تصفح المنتجات", link: "games" }
-  ];
-
+  const activeOrders = STATE.orders.filter(o => ["pending", "processing"].includes(o.status)).length;
   return `
     <div class="top-strip">
       <div class="brand-row">
         <div class="mark-circle sm" data-tk-badge>to</div>
         <div><strong>TOKYO</strong><small>طوكيو للخدمات الرقمية</small></div>
       </div>
-      <button type="button" class="wallet-pill" onclick="switchWalletSheet()">
-        <small>${esc(wObj.name)} ▾</small>
-        <b>${fmtMoney(walletBal(wk), wObj.cur)}</b>
+      <div class="top-tools">
+        <button type="button" class="wallet-pill" onclick="switchWalletSheet()" title="المحفظة">
+          ${ICONS.wallet}
+          <b>${fmtMoney(walletBal(wk), wObj.cur)}</b>
+        </button>
+        <button type="button" class="icon-sq" onclick="location.hash='#orders'" aria-label="الإشعارات والطلبات">
+          ${ICONS.bell}
+          ${activeOrders ? `<span class="count-dot">${activeOrders}</span>` : ""}
+        </button>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <label class="search-box">
+        ${ICONS.search}
+        <input id="searchInp" placeholder="ابحث عن منتج أو خدمة..." value="${esc(STATE.search)}" autocomplete="off">
+      </label>
+      <button type="button" class="filter-btn ${STATE.showFilterBar || STATE.filterType !== "all" ? "on" : ""}" onclick="toggleFilterBar()" aria-label="الفلترة">
+        ${ICONS.sliders}
       </button>
     </div>
 
-    <div class="hero-box">
-      <div class="hero-slides" id="heroTrack">
-        ${slides.map(s => `
-          <div class="hero-slide ${s.img ? "has-img" : ""}" style="${s.img ? `background-image:url('${esc(s.img)}')` : ""}">
-            <div class="hero-copy">
-              <h2>${esc(s.title || "TOKYO")}</h2>
-              ${s.subtitle ? `<p>${esc(s.subtitle)}</p>` : ""}
-              ${s.cta ? `<button type="button" class="hero-cta" data-go-link="${esc(s.link || "")}">${esc(s.cta)}</button>` : ""}
-            </div>
-            <div class="mark-circle sm" data-tk-badge style="position:relative;z-index:1">to</div>
-          </div>
-        `).join("")}
+    ${STATE.showFilterBar ? `
+      <div class="cat-strip">
+        ${DEF_CATS_BAR.map(c => `<button type="button" class="cat-pill ${STATE.filterType === c.key ? "on" : ""}" onclick="setTypeFilter('${c.key}')">${esc(c.name)}</button>`).join("")}
       </div>
-      <div class="hero-dots" id="heroDots">${slides.length > 1 ? slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : ""}</div>
-    </div>
+    ` : ""}
+  `;
+}
 
-    <label class="search-box">
-      <span>بحث</span>
-      <input id="searchInp" placeholder="ابحث عن منتج أو لعبة..." value="${esc(STATE.search)}" autocomplete="off">
-    </label>
+function productCardHTML(p, wk, wObj){
+  const mp = minPkgPrice(p, wk);
+  const fav = isFav(p.id);
+  const thumb = p.img
+    ? `<img class="prod-portrait" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`
+    : `<div class="prod-ph">${esc(p.name)}</div>`;
+  return `
+    <article class="prod-card">
+      <button type="button" class="fav-pin ${fav ? "on" : ""}" onclick="toggleFav('${p.id}')" aria-label="مفضلة">
+        ${ICONS.heart}
+      </button>
+      <div onclick="openProductDrawer('${p.id}')" style="cursor:pointer">
+        ${thumb}
+      </div>
+      <div class="prod-body">
+        <div class="prod-name" onclick="openProductDrawer('${p.id}')" style="cursor:pointer">${esc(p.name)}</div>
+        <div class="prod-sub">${esc(p.subtitle || p.delivery || "شحن فوري")}</div>
+        <div class="prod-price">${mp > 0 ? fmtMoney(mp, wObj.cur) : "اختر الباقة"}</div>
+        <div class="prod-actions">
+          <button type="button" class="buy-btn" onclick="openProductDrawer('${p.id}')">شراء الآن</button>
+          <button type="button" class="cart-add-btn" onclick="quickAddCart('${p.id}')" aria-label="أضف للسلة">${ICONS.cart}</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
 
-    <div class="cat-strip">
-      ${DEF_CATS_BAR.map(c => `<button type="button" class="cat-pill ${STATE.filterType === c.key ? "on" : ""}" onclick="setTypeFilter('${c.key}')">${esc(c.name)}</button>`).join("")}
-    </div>
+/* Screen 1: Home */
+function viewHome(){
+  const wk = curWalletKey(), wObj = getWallet(wk);
+  const q = STATE.search.trim().toLowerCase();
+  const filteredProds = STATE.products.filter(p =>
+    (STATE.filterType === "all" || p.category === STATE.filterType) &&
+    (!q || String(p.name || "").toLowerCase().includes(q))
+  );
+  const slides = STATE.banners.length ? STATE.banners : [
+    { title: "شحن الألعاب والبطاقات بأفضل الأسعار", subtitle: "تنفيذ فوري وآمن بالدينار الليبي", cta: "اشحن الآن", link: "#categories" }
+  ];
 
-    ${STATE.categories.length && !q ? `
-      <div class="sec-bar"><h2>الأقسام</h2></div>
-      <div class="subcat-grid">
-        ${STATE.categories.map(c => {
-          const ci = c.image || c.imageUrl || "";
-          return `<button type="button" class="subcat-item" onclick="openCatDrawer('${c.id}')">
-            ${ci ? `<img src="${esc(ci)}" alt="">` : `<div class="mark-circle sm" data-tk-badge>to</div>`}
-            <span>${esc(c.name)}</span>
-          </button>`;
-        }).join("")}
+  return `
+    ${topHeaderHTML()}
+
+    ${!q ? `
+      <div class="hero-box">
+        <div class="hero-slides" id="heroTrack">
+          ${slides.map(s => `
+            <div class="hero-slide ${s.img ? "has-img" : ""}" style="${s.img ? `background-image:url('${esc(s.img)}')` : ""}">
+              <div class="hero-copy">
+                <h2>${esc(s.title || "TOKYO")}</h2>
+                ${s.subtitle ? `<p>${esc(s.subtitle)}</p>` : ""}
+                ${s.cta ? `<button type="button" class="hero-cta" data-go-link="${esc(s.link || "#categories")}">${esc(s.cta)} ←</button>` : ""}
+              </div>
+              <div class="mark-circle sm" data-tk-badge style="position:relative;z-index:1">to</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="hero-dots" id="heroDots">${slides.length > 1 ? slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : ""}</div>
+      </div>
+
+      ${STATE.categories.length ? `
+        <div class="sec-bar">
+          <h2 class="sec-title">الأقسام الرئيسية</h2>
+          <button type="button" onclick="location.hash='#categories'">عرض الكل ←</button>
+        </div>
+        <div class="cat-grid-3">
+          ${STATE.categories.slice(0, 6).map(c => {
+            const ci = c.image || c.imageUrl || "";
+            return `<button type="button" class="cat-card" onclick="location.hash='#cat/${encodeURIComponent(c.id)}'">
+              ${ci ? `<img class="cat-portrait" src="${esc(ci)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="cat-ph">${ICONS.grid}</div>`}
+              <div class="cat-card-body"><b>${esc(c.name)}</b></div>
+            </button>`;
+          }).join("")}
+        </div>
+      ` : ""}
+
+      <div class="offer-card">
+        <div>
+          <b>عروض وباقات مميزة</b>
+          <span>خصومات وتحديثات مستمرة</span>
+        </div>
+        <button type="button" onclick="location.hash='#categories'">اكتشف العروض ←</button>
       </div>
     ` : ""}
 
     <div class="sec-bar">
-      <h2>${q ? "نتائج البحث" : "المنتجات"}</h2>
-      ${(!q && list.length > 12) ? `<button type="button" onclick="toggleShowMore()">${STATE.showMore ? "عرض أقل" : "عرض الكل"}</button>` : ""}
+      <h2 class="sec-title">${q ? "نتائج البحث" : "منتجات مقترحة"}</h2>
+      ${!q ? `<button type="button" onclick="location.hash='#categories'">كل الأقسام ←</button>` : ""}
     </div>
 
-    ${visible.length ? `
+    ${filteredProds.length ? `
       <div class="prod-grid">
-        ${visible.map(p => {
-          const mp = minPkgPrice(p, wk);
-          const thumb = p.img
-            ? `<img class="prod-thumb" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`
-            : `<div class="prod-ph" style="background:linear-gradient(135deg,#1E3A8A,#0F172A)">${esc(p.name)}</div>`;
-          return `<button type="button" class="prod-item" onclick="openProductDrawer('${p.id}')">
-            ${thumb}
-            <div class="prod-body">
-              <div class="prod-name">${esc(p.name)}</div>
-              <div class="prod-price">${mp > 0 ? `من ${fmtMoney(mp, wObj.cur)}` : "اختر الباقة"}</div>
-            </div>
-          </button>`;
-        }).join("")}
+        ${(q ? filteredProds : filteredProds.slice(0, 8)).map(p => productCardHTML(p, wk, wObj)).join("")}
       </div>
     ` : `<div class="empty-box">لا توجد منتجات مطابقة حالياً</div>`}
   `;
@@ -652,9 +902,12 @@ function bindHome(){
   document.querySelectorAll("[data-go-link]").forEach(b => b.onclick = () => {
     const l = b.dataset.goLink;
     if (!l) return;
+    if (l.startsWith("#")) { location.hash = l; return; }
     if (/^https?:\/\//.test(l)) return window.open(l, "_blank");
     if (DEF_CATS_BAR.some(c => c.key === l)) return setTypeFilter(l);
+    if (STATE.categories.some(c => c.id === l)) { location.hash = "#cat/" + encodeURIComponent(l); return; }
     if (STATE.products.some(p => p.id === l)) return openProductDrawer(l);
+    location.hash = "#categories";
   });
   const track = $("#heroTrack");
   if (track && track.children.length > 1) {
@@ -668,6 +921,215 @@ function bindHome(){
   }
 }
 
+/* Screen 2: Categories (3 per row, portrait images) */
+function viewCategoriesScreen(){
+  const q = STATE.search.trim().toLowerCase();
+  const cats = STATE.categories.filter(c => !q || String(c.name || "").toLowerCase().includes(q));
+  return `
+    <div class="sub-top">
+      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
+      <h1>الأقسام</h1>
+      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="بحث">${ICONS.search}</button>
+    </div>
+
+    <div class="sec-bar">
+      <h2 class="sec-title">جميع الأقسام الرئيسية</h2>
+    </div>
+
+    ${cats.length ? `
+      <div class="cat-grid-3">
+        ${cats.map(c => {
+          const ci = c.image || c.imageUrl || "";
+          const count = STATE.products.filter(p => p.catId === c.id).length;
+          return `<button type="button" class="cat-card" onclick="location.hash='#cat/${encodeURIComponent(c.id)}'">
+            ${ci ? `<img class="cat-portrait" src="${esc(ci)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="cat-ph">${ICONS.grid}</div>`}
+            <div class="cat-card-body">
+              <b>${esc(c.name)}</b>
+              <small>${count} منتج</small>
+            </div>
+          </button>`;
+        }).join("")}
+      </div>
+    ` : `<div class="empty-box">لا توجد أقسام مضافة حالياً</div>`}
+  `;
+}
+
+/* Screen 3: Main Category (e.g. PUBG Mobile -> Direct Top-up & Codes subcategories) */
+function resolveSubcategoriesForCategory(cat){
+  const fromDb = STATE.subcategories.filter(sc => (sc.catId || sc.categoryId) === cat.id);
+  if (fromDb.length) return fromDb;
+
+  const catProds = STATE.products.filter(p => p.catId === cat.id);
+  const directProds = catProds.filter(p => p.subId === "direct" || p.needsInput);
+  const codeProds = catProds.filter(p => p.subId === "codes" || (!p.needsInput && p.subId !== "direct"));
+
+  const subs = [];
+  if (directProds.length || !catProds.length) {
+    subs.push({ id: "direct", name: "نشحنها لك", subtitle: "شحن مباشر بالمعرّف", icon: "bolt", image: cat.directImage || cat.image || cat.imageUrl || "" });
+  }
+  if (codeProds.length || !catProds.length) {
+    subs.push({ id: "codes", name: `أكواد ${cat.name}`, subtitle: "قسائم وأكواد فورية", icon: "ticket", image: cat.codesImage || cat.image || cat.imageUrl || "" });
+  }
+  return subs;
+}
+
+function viewMainCategoryScreen(catId){
+  const cat = STATE.categories.find(c => c.id === catId);
+  if (!cat) return `<div class="empty-box">القسم غير موجود <br><br><button type="button" class="mini-btn active" onclick="location.hash='#categories'">العودة للأقسام</button></div>`;
+
+  const wk = curWalletKey(), wObj = getWallet(wk);
+  const catImg = cat.banner || cat.image || cat.imageUrl || "";
+  const subs = resolveSubcategoriesForCategory(cat);
+  const catProds = STATE.products.filter(p => p.catId === cat.id);
+
+  return `
+    <div class="sub-top">
+      <button type="button" class="icon-sq" onclick="location.hash='#categories'" aria-label="رجوع">${ICONS.back}</button>
+      <h1>${esc(cat.name)}</h1>
+      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="بحث">${ICONS.search}</button>
+    </div>
+
+    <div class="hero-box">
+      <div class="hero-slide ${catImg ? "has-img" : ""}" style="${catImg ? `background-image:url('${esc(catImg)}')` : ""}">
+        <div class="hero-copy">
+          <h2>${esc(cat.name)}</h2>
+          <p>${esc(cat.description || "اختر طريقة الشحن المناسبة لك")}</p>
+        </div>
+        <div class="mark-circle sm" data-tk-badge style="position:relative;z-index:1">to</div>
+      </div>
+    </div>
+
+    <div class="sec-bar">
+      <h2 class="sec-title">الأقسام الفرعية</h2>
+    </div>
+
+    <div class="subcat-split">
+      ${subs.map(sc => {
+        const si = sc.image || sc.imageUrl || "";
+        const ic = sc.icon === "ticket" ? ICONS.ticket : ICONS.bolt;
+        return `
+          <div class="sub-card">
+            ${si ? `<img class="sub-portrait" src="${esc(si)}" alt="${esc(sc.name)}" loading="lazy">` : `<div class="sub-ph">${ic}</div>`}
+            <div class="sub-card-body">
+              <b>${esc(sc.name)}</b>
+              <small>${esc(sc.subtitle || "تصفح الباقات")}</small>
+              <button type="button" class="sub-go" onclick="location.hash='#sub/${encodeURIComponent(cat.id)}/${encodeURIComponent(sc.id)}'">عرض القسم ←</button>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    ${catProds.length ? `
+      <div class="sec-bar">
+        <h2 class="sec-title">منتجات ${esc(cat.name)}</h2>
+      </div>
+      <div class="prod-grid">
+        ${catProds.slice(0, 6).map(p => productCardHTML(p, wk, wObj)).join("")}
+      </div>
+    ` : ""}
+  `;
+}
+
+/* Screen 4: Subcategory Products (Portrait cards + price + buy + favorite) */
+function viewSubcategoryProductsScreen(catId, subId){
+  const cat = STATE.categories.find(c => c.id === catId);
+  const subs = cat ? resolveSubcategoriesForCategory(cat) : [];
+  const sub = subs.find(s => s.id === subId);
+  const wk = curWalletKey(), wObj = getWallet(wk);
+
+  const list = STATE.products.filter(p => {
+    if (cat && p.catId !== cat.id) return false;
+    if (subId === "direct") return p.subId === "direct" || p.needsInput;
+    if (subId === "codes") return p.subId === "codes" || (!p.needsInput && p.subId !== "direct");
+    return p.subId === subId || p.catId === catId;
+  });
+
+  return `
+    <div class="sub-top">
+      <button type="button" class="icon-sq" onclick="location.hash='${cat ? "#cat/" + encodeURIComponent(cat.id) : "#categories"}'" aria-label="رجوع">${ICONS.back}</button>
+      <h1>${esc(sub?.name || cat?.name || "المنتجات")}</h1>
+      <button type="button" class="icon-sq" onclick="location.hash='#favorites'" aria-label="المفضلة">${ICONS.heart}</button>
+    </div>
+
+    ${subs.length > 1 ? `
+      <div class="cat-strip">
+        ${subs.map(s => `<button type="button" class="cat-pill ${s.id === subId ? "on" : ""}" onclick="location.hash='#sub/${encodeURIComponent(catId)}/${encodeURIComponent(s.id)}'">${esc(s.name)}</button>`).join("")}
+      </div>
+    ` : ""}
+
+    ${list.length ? `
+      <div class="prod-grid">
+        ${list.map(p => productCardHTML(p, wk, wObj)).join("")}
+      </div>
+    ` : `<div class="empty-box">لا توجد منتجات منشورة في هذا القسم الفرعي حالياً</div>`}
+  `;
+}
+
+/* Cart Screen */
+function viewCartScreen(){
+  const wk = curWalletKey(), wObj = getWallet(wk);
+  const items = STATE.cart.map(item => {
+    const p = STATE.products.find(x => x.id === item.pid);
+    if (!p) return null;
+    const opts = (p.options || []).filter(o => !o.off);
+    const opt = opts[item.optIdx] || opts[0];
+    const unit = opt ? pkgPrice(opt, wk) : 0;
+    return { ...item, p, opt, unit, total: unit * (item.qty || 1) };
+  }).filter(Boolean);
+
+  const grand = items.reduce((s, x) => s + x.total, 0);
+
+  return `
+    <div class="sub-top">
+      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
+      <h1>السلة</h1>
+      <span style="width:38px"></span>
+    </div>
+
+    ${items.length ? `
+      <div class="panel-card">
+        ${items.map((x, idx) => `
+          <div class="w-row">
+            <div>
+              <b>${esc(x.p.name)}</b>
+              <small>${esc(x.opt?.label || "")} · الكمية: <span class="num">${x.qty}</span></small>
+              <small style="color:var(--gold);font-weight:800">${fmtMoney(x.total, wObj.cur)}</small>
+            </div>
+            <div class="w-actions">
+              <button type="button" class="mini-btn" onclick="openProductDrawer('${x.p.id}')">شراء</button>
+              <button type="button" class="mini-btn" onclick="removeCartItem(${idx})">حذف</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="sum-line">
+        <span>الإجمالي التقديري (${esc(wObj.name)})</span>
+        <b style="color:var(--gold)">${fmtMoney(grand, wObj.cur)}</b>
+      </div>
+    ` : `<div class="empty-box">السلة فارغة حالياً</div>`}
+  `;
+}
+
+/* Favorites Screen */
+function viewFavoritesScreen(){
+  const wk = curWalletKey(), wObj = getWallet(wk);
+  const list = STATE.products.filter(p => STATE.favorites.includes(p.id));
+  return `
+    <div class="sub-top">
+      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
+      <h1>المفضلة</h1>
+      <span style="width:38px"></span>
+    </div>
+    ${list.length ? `
+      <div class="prod-grid">
+        ${list.map(p => productCardHTML(p, wk, wObj)).join("")}
+      </div>
+    ` : `<div class="empty-box">لم تقم بإضافة منتجات إلى المفضلة بعد</div>`}
+  `;
+}
+
+/* Wallet Screen */
 function viewWallet(){
   const list = activeWallets(), curKey = curWalletKey();
   const txItems = [];
@@ -698,9 +1160,9 @@ function viewWallet(){
 
   return `
     <div class="sub-top">
-      <button type="button" class="back-sq" onclick="location.hash='#home'">رجوع</button>
+      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
       <h1>المحفظة</h1>
-      <span style="width:48px"></span>
+      <span style="width:38px"></span>
     </div>
 
     <div class="panel-card">
@@ -719,7 +1181,7 @@ function viewWallet(){
       }).join("")}
     </div>
 
-    <div class="sec-bar"><h2>سجل العمليات</h2></div>
+    <div class="sec-bar"><h2 class="sec-title">سجل العمليات</h2></div>
     <div class="filter-row">
       ${[["all", "الكل"], ["in", "إيداع"], ["out", "مشتريات"]].map(([k, lbl]) =>
         `<button type="button" class="${STATE.txFilter === k ? "on" : ""}" onclick="setTxFilter('${k}')">${lbl}</button>`
@@ -735,6 +1197,7 @@ function viewWallet(){
   `;
 }
 
+/* Orders Screen */
 function viewOrders(){
   const list = STATE.orders.filter(o => {
     if (STATE.orderFilter === "all") return true;
@@ -750,9 +1213,9 @@ function viewOrders(){
 
   return `
     <div class="sub-top">
-      <button type="button" class="back-sq" onclick="location.hash='#home'">رجوع</button>
+      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
       <h1>طلباتي</h1>
-      <span style="width:48px"></span>
+      <span style="width:38px"></span>
     </div>
 
     <div class="filter-row">
@@ -775,17 +1238,18 @@ function viewOrders(){
   `;
 }
 
-function viewAccountSub(){
+/* Account & Sub-screens */
+function viewAccountSub(sub){
   const m = STATE.me || {};
   const initial = (m.name || m.email || "T").trim()[0].toUpperCase();
   const wk = curWalletKey(), wObj = getWallet(wk);
 
-  if (!STATE.subRoute) {
+  if (!sub) {
     return `
       <div class="sub-top">
-        <button type="button" class="back-sq" onclick="location.hash='#home'">رجوع</button>
+        <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
         <h1>حسابي</h1>
-        <span style="width:48px"></span>
+        <span style="width:38px"></span>
       </div>
       <div class="acct-banner">
         <div class="mark-circle sm">${esc(initial)}</div>
@@ -795,21 +1259,23 @@ function viewAccountSub(){
         </div>
       </div>
       <div class="nav-list">
-        <button type="button" onclick="openSub('channels')"><span>قنواتي</span><span>›</span></button>
-        <button type="button" onclick="openSub('support')"><span>الدعم والتذاكر</span><span>›</span></button>
-        <button type="button" onclick="openSub('info')"><span>معلومات الحساب</span><span>›</span></button>
+        <button type="button" onclick="location.hash='#wallet'"><span>المحفظة والشحن</span><span>›</span></button>
+        <button type="button" onclick="location.hash='#orders'"><span>طلباتي</span><span>›</span></button>
+        <button type="button" onclick="location.hash='#account/channels'"><span>قنواتي</span><span>›</span></button>
+        <button type="button" onclick="location.hash='#account/support'"><span>الدعم والتذاكر</span><span>›</span></button>
+        <button type="button" onclick="location.hash='#account/info'"><span>معلومات الحساب</span><span>›</span></button>
         <button type="button" class="danger" onclick="doLogout()"><span>تسجيل الخروج</span><span>×</span></button>
       </div>
     `;
   }
 
-  if (STATE.subRoute === "channels") {
+  if (sub === "channels") {
     const ch = STATE.settings.channels || [];
     return `
       <div class="sub-top">
-        <button type="button" class="back-sq" onclick="openSub(null)">رجوع</button>
+        <button type="button" class="icon-sq" onclick="location.hash='#account'" aria-label="رجوع">${ICONS.back}</button>
         <h1>قنواتي</h1>
-        <span style="width:48px"></span>
+        <span style="width:38px"></span>
       </div>
       ${ch.length ? `<div class="panel-card">${ch.map(c => `
         <div class="w-row">
@@ -820,15 +1286,15 @@ function viewAccountSub(){
     `;
   }
 
-  if (STATE.subRoute === "support") {
+  if (sub === "support") {
     const sp = STATE.settings.support || {};
     const wa = String(sp.whatsapp || "").replace(/[^\d]/g, "");
     const tg = String(sp.telegram || "").replace(/^@/, "");
     return `
       <div class="sub-top">
-        <button type="button" class="back-sq" onclick="openSub(null)">رجوع</button>
+        <button type="button" class="icon-sq" onclick="location.hash='#account'" aria-label="رجوع">${ICONS.back}</button>
         <h1>الدعم والتذاكر</h1>
-        <span style="width:48px"></span>
+        <span style="width:38px"></span>
       </div>
       ${(wa || tg) ? `<div class="panel-card" style="display:flex;gap:8px;flex-wrap:wrap">
         ${wa ? `<a class="mini-btn active" href="https://wa.me/${wa}" target="_blank" rel="noopener">واتساب الدعم</a>` : ""}
@@ -851,9 +1317,9 @@ function viewAccountSub(){
 
   return `
     <div class="sub-top">
-      <button type="button" class="back-sq" onclick="openSub(null)">رجوع</button>
+      <button type="button" class="icon-sq" onclick="location.hash='#account'" aria-label="رجوع">${ICONS.back}</button>
       <h1>معلومات الحساب</h1>
-      <span style="width:48px"></span>
+      <span style="width:38px"></span>
     </div>
     <form class="panel-card" id="infoForm">
       <div class="field"><label>الاسم</label><input class="ctrl" id="infName" value="${esc(m.name || "")}" required></div>
@@ -900,13 +1366,12 @@ function bindAccountSub(){
       }
       toast("تم حفظ التعديلات ✓", "s");
       await loadProfileAndAccount(STATE.user);
-      STATE.subRoute = null;
-      render();
+      location.hash = "#account";
     };
   }
 }
 
-/* Drawers */
+/* Drawers & Actions */
 function openDrawer(html){
   $("#drawer").innerHTML = html;
   $("#drawer").classList.add("on");
@@ -920,12 +1385,38 @@ function closeDrawer(){
 $("#backdrop").onclick = closeDrawer;
 window.closeDrawer = closeDrawer;
 
-window.setTypeFilter = k => { STATE.filterType = k; STATE.showMore = false; render(); };
-window.toggleShowMore = () => { STATE.showMore = !STATE.showMore; render(); };
+window.toggleFilterBar = () => { STATE.showFilterBar = !STATE.showFilterBar; render(); };
+window.setTypeFilter = k => { STATE.filterType = k; render(); };
 window.setOrderFilter = k => { STATE.orderFilter = k; render(); };
 window.setTxFilter = k => { STATE.txFilter = k; render(); };
-window.openSub = r => { STATE.subRoute = r; render(); };
 window.doLogout = async () => { await signOut(auth); location.hash = ""; };
+
+window.toggleFav = pid => {
+  if (STATE.favorites.includes(pid)) {
+    STATE.favorites = STATE.favorites.filter(x => x !== pid);
+    toast("تمت الإزالة من المفضلة");
+  } else {
+    STATE.favorites = [...STATE.favorites, pid];
+    toast("تمت الإضافة للمفضلة ✓");
+  }
+  writeLocalSet("tokyo_favs", STATE.favorites);
+  render();
+};
+
+window.quickAddCart = pid => {
+  const existing = STATE.cart.find(x => x.pid === pid && x.optIdx === 0);
+  if (existing) existing.qty = Math.min(10, (existing.qty || 1) + 1);
+  else STATE.cart.push({ pid, optIdx: 0, qty: 1 });
+  writeLocalSet("tokyo_cart_v2", STATE.cart);
+  syncDockBadges();
+  toast("تمت الإضافة للسلة ✓");
+};
+
+window.removeCartItem = idx => {
+  STATE.cart.splice(idx, 1);
+  writeLocalSet("tokyo_cart_v2", STATE.cart);
+  render();
+};
 
 window.selectDefaultWallet = async k => {
   await setDoc(doc(db, "users", STATE.user.uid), { defWallet: k }, { merge: true });
@@ -944,23 +1435,7 @@ window.switchWalletSheet = () => {
         <button type="button" class="mini-btn ${w.key === cur ? "active" : ""}" onclick="selectDefaultWallet('${w.key}');closeDrawer()">${w.key === cur ? "الحالية" : "اختيار"}</button>
       </div>
     `).join("")}
-  `);
-};
-
-window.openCatDrawer = catId => {
-  const c = STATE.categories.find(x => x.id === catId);
-  if (!c) return;
-  const items = STATE.products.filter(p => p.catId === catId);
-  const wk = curWalletKey(), wObj = getWallet(wk);
-  openDrawer(`
-    <h3 style="margin-bottom:10px">${esc(c.name)}</h3>
-    ${items.length ? `<div class="prod-grid">${items.map(p => {
-      const mp = minPkgPrice(p, wk);
-      return `<button type="button" class="prod-item" onclick="closeDrawer();setTimeout(()=>openProductDrawer('${p.id}'),150)">
-        ${p.img ? `<img class="prod-thumb" src="${esc(p.img)}" alt="">` : `<div class="prod-ph" style="background:#1E293B">${esc(p.name)}</div>`}
-        <div class="prod-body"><div class="prod-name">${esc(p.name)}</div><div class="prod-price">${mp > 0 ? `من ${fmtMoney(mp, wObj.cur)}` : "اختر الباقة"}</div></div>
-      </button>`;
-    }).join("")}</div>` : `<div class="empty-box">لا توجد منتجات في هذا القسم</div>`}
+    <button type="button" class="act-btn ghost" style="margin-top:10px" onclick="closeDrawer();location.hash='#wallet'">إدارة وشحن المحفظة</button>
   `);
 };
 
@@ -981,8 +1456,11 @@ window.openProductDrawer = pid => {
       </button>`).join("")}
     </div>
     ${p.needsInput ? `<div class="field"><label>${esc(p.inputLabel)}</label><input class="ctrl" id="ordInp" placeholder="أدخل البيانات المطلوبة"></div>` : ""}
-    <div class="sum-line"><span>رصيد ${esc(wObj.name)}: ${fmtMoney(walletBal(wk), wObj.cur)}</span><b id="ordTotal">${chosenIdx >= 0 ? fmtMoney(pkgPrice(opts[chosenIdx], wk), wObj.cur) : "—"}</b></div>
-    <button type="button" class="act-btn primary" id="ordConfirm">تأكيد الشراء</button>
+    <div class="sum-line"><span>رصيد ${esc(wObj.name)}: ${fmtMoney(walletBal(wk), wObj.cur)}</span><b id="ordTotal" style="color:var(--gold)">${chosenIdx >= 0 ? fmtMoney(pkgPrice(opts[chosenIdx], wk), wObj.cur) : "—"}</b></div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
+      <button type="button" class="act-btn gold" id="ordConfirm">تأكيد الشراء</button>
+      <button type="button" class="act-btn ghost" style="width:auto;padding:0 14px" id="ordToCart" aria-label="أضف للسلة">${ICONS.cart}</button>
+    </div>
   `);
 
   document.querySelectorAll("#pkgBox .pkg-btn").forEach(btn => {
@@ -992,6 +1470,17 @@ window.openProductDrawer = pid => {
       $("#ordTotal").innerHTML = fmtMoney(pkgPrice(opts[chosenIdx], wk), wObj.cur);
     };
   });
+
+  $("#ordToCart").onclick = () => {
+    const idx = chosenIdx >= 0 ? chosenIdx : 0;
+    const existing = STATE.cart.find(x => x.pid === p.id && x.optIdx === idx);
+    if (existing) existing.qty = Math.min(10, (existing.qty || 1) + 1);
+    else STATE.cart.push({ pid: p.id, optIdx: idx, qty: 1 });
+    writeLocalSet("tokyo_cart_v2", STATE.cart);
+    syncDockBadges();
+    closeDrawer();
+    toast("تمت الإضافة للسلة ✓");
+  };
 
   $("#ordConfirm").onclick = async () => {
     if (chosenIdx < 0) return toast("اختر باقة أولاً", "e");
@@ -1036,7 +1525,7 @@ window.openOrderDrawer = oid => {
     <div class="sum-line"><span>رقم الطلب</span><b class="num">#${esc(o.no || o.id.slice(0, 6))}</b></div>
     <div class="sum-line"><span>الباقة</span><b>${esc(o.optionLabel || "—")}</b></div>
     ${o.input ? `<div class="sum-line"><span>البيانات</span><b>${esc(o.input)}</b></div>` : ""}
-    <div class="sum-line"><span>المبلغ</span><b>${fmtMoney(o.price, o.cur)}</b></div>
+    <div class="sum-line"><span>المبلغ</span><b style="color:var(--gold)">${fmtMoney(o.price, o.cur)}</b></div>
     ${deliv ? `<div class="panel-card" style="white-space:pre-line"><b>بيانات التسليم:</b>\n${esc(deliv)}</div>` : ""}
   `);
 };
@@ -1055,7 +1544,7 @@ window.openTopupDrawer = wk => {
         ? `<div class="field"><label>${esc(f.label)}</label><input class="ctrl" type="file" accept="image/*" id="depShot" required><div id="depPrev" style="margin-top:6px"></div></div>`
         : `<div class="field"><label>${esc(f.label)}</label><input class="ctrl ${f.type === "tel" ? "num" : ""}" data-dep-field="${esc(f.label)}" ${f.type === "tel" ? 'type="tel" style="text-align:right"' : 'type="text"'} required></div>`
       ).join("")}
-      <button class="act-btn primary" type="submit">إرسال طلب الشحن</button>
+      <button class="act-btn gold" type="submit">إرسال طلب الشحن</button>
     </form>
   `);
 
