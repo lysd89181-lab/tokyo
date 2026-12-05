@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#070B14">
+<meta name="theme-color" content="#050914">
 <title>TOKYO — طوكيو</title>
 <meta name="description" content="طوكيو — شحن ألعاب، بطاقات رقمية، واشتراكات">
 <link rel="icon" type="image/png" href="tokyo-mark.png">
@@ -13,12 +13,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap">
 <style>
 :root{
-  --bg:#070B14;
-  --surface:#0E1526;
-  --surface-2:#141E36;
-  --surface-3:#1A2744;
-  --border:#1F2D4A;
-  --border-hi:#2F4D85;
+  --bg:#050914;
+  --surface:#0B1428;
+  --surface-2:#101D38;
+  --surface-3:#16274A;
+  --border:#1C2F54;
+  --border-hi:#2C4D87;
   --accent:#2563EB;
   --accent-2:#60A5FA;
   --gold:#FACC15;
@@ -29,7 +29,7 @@
   --ok:#10B981;
   --warn:#F59E0B;
   --bad:#EF4444;
-  --nav-h:72px;
+  --nav-h:74px;
   --sb:env(safe-area-inset-bottom,0px);
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -37,10 +37,10 @@
 html,body{min-height:100%}
 body{
   font-family:'Cairo',system-ui,sans-serif;
-  background:var(--bg);
+  background:radial-gradient(circle at 50% 0%,#0E1D3F 0%,var(--bg) 55%);
   color:var(--ink);
   font-size:15px;
-  line-height:1.55;
+  line-height:1.5;
   overflow-x:hidden;
 }
 button,input,select,textarea{font:inherit;color:inherit}
@@ -50,71 +50,50 @@ svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;strok
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .hidden,[hidden]{display:none!important}
 
-button, .cat-card, .prod-card, .method-card, .order-row, .pkg-btn, .wallet-pill, .icon-sq, .nav-list a, .nav-list button {
+button, .cat-card, .prod-card, .amt-tile, .acct-item, .acct-hero, .order-row, .pkg-btn, .icon-sq, .wallet-pill {
   transition: transform .18s var(--ease), background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .18s ease, opacity .18s ease;
 }
-.act-btn:active, .buy-btn:active, .hero-cta:active, .mini-btn:active, .pkg-btn:active, .icon-sq:active, .wallet-pill:active, .cat-pill:active, .filter-row button:active {
-  transform: scale(.96);
+button:active, .cat-card:active, .prod-card:active, .amt-tile:active, .acct-item:active, .acct-hero:active, .order-row:active, .pkg-btn:active {
+  transform: scale(.97);
 }
-.cat-card:active, .prod-card:active, .method-card:active, .order-row:active, .nav-list button:active, .nav-list a:active {
-  transform: scale(.98);
-}
-.dock button:active {
-  transform: scale(.91);
-}
+.dock button:active{transform:scale(.91)}
 @media(hover:hover){
-  .act-btn.primary:hover{background:#1D4ED8}
-  .act-btn.gold:hover{background:#EAB308}
-  .buy-btn:hover{background:#EAB308}
-  .icon-sq:hover, .wallet-pill:hover{border-color:var(--border-hi);background:var(--surface-2)}
-  .prod-card:hover, .method-card:hover, .order-row:hover{border-color:var(--border-hi);transform:translateY(-2px)}
-  .cat-card:hover{border-color:var(--gold);transform:translateY(-2px)}
-  .nav-list button:hover, .nav-list a:hover{background:var(--surface-2)}
+  .amt-tile:hover{border-color:var(--border-hi);background:var(--surface-2)}
+  .acct-item:hover, .acct-hero:hover{border-color:var(--border-hi);background:var(--surface-2)}
+  .prod-card:hover, .cat-card:hover{border-color:var(--border-hi);transform:translateY(-2px)}
+  .pay-cta:hover{filter:brightness(1.06)}
 }
 
-@keyframes pageEnter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes pageEnter{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
 }
-
-@keyframes logoReveal {
-  0% { opacity: 0; transform: scale(.78); box-shadow: 0 0 0 0 rgba(37,99,235,0); }
-  65% { opacity: 1; transform: scale(1.04); box-shadow: 0 0 0 18px rgba(37,99,235,.14); }
-  100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 28px rgba(37,99,235,0); }
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-.skel{
-  background:linear-gradient(90deg,var(--surface) 25%,var(--surface-2) 50%,var(--surface) 75%);
-  background-size:200% 100%;
-  animation:shimmer 1.3s infinite linear;
-  border-radius:14px;
+@keyframes logoReveal{
+  0%{opacity:0;transform:scale(.78);box-shadow:0 0 0 0 rgba(37,99,235,0)}
+  65%{opacity:1;transform:scale(1.04);box-shadow:0 0 0 18px rgba(37,99,235,.15)}
+  100%{opacity:1;transform:scale(1);box-shadow:0 0 0 28px rgba(37,99,235,0)}
 }
 
 .shell{max-width:520px;margin:0 auto;min-height:100vh}
 @media(min-width:920px){
   .shell{max-width:1120px}
   .page{padding:86px 28px 44px!important}
-  .page.narrow{max-width:740px;margin:0 auto}
+  .page.narrow{max-width:680px;margin:0 auto}
   .dock{top:0;bottom:auto;left:0;right:0;max-width:none;border-top:none;border-bottom:1px solid var(--border);justify-content:center;gap:12px;padding:10px 24px!important;display:flex!important}
   .dock button{flex-direction:row;gap:8px;padding:9px 20px!important;border-radius:12px}
 }
 
-#splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .35s var(--ease), transform .35s var(--ease)}
+#splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .35s var(--ease),transform .35s var(--ease)}
 #splash .mark-circle{animation:logoReveal .75s var(--ease) forwards}
 .mark-circle{
   width:84px;height:84px;border-radius:50%;
-  background:#1D4ED8;
-  border:2px solid #3B82F6;
-  display:grid;place-items:center;color:#fff;font-weight:900;font-size:34px;letter-spacing:-1px;
-  overflow:hidden;flex-shrink:0;user-select:none
+  background:#1D4ED8;border:2px solid #3B82F6;
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:34px;overflow:hidden;flex-shrink:0
 }
 .mark-circle img{width:100%;height:100%;object-fit:cover;display:block}
-.mark-circle.sm{width:38px;height:38px;font-size:16px}
+.mark-circle.sm{width:36px;height:36px;font-size:15px}
 
+/* Auth */
 .auth-box{min-height:100vh;padding:36px 20px calc(28px + var(--sb));display:flex;flex-direction:column;justify-content:center;animation:pageEnter .3s var(--ease)}
 .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;max-width:420px;width:100%;margin:0 auto}
 .auth-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
@@ -123,16 +102,14 @@ button, .cat-card, .prod-card, .method-card, .order-row, .pkg-btn, .wallet-pill,
 .mode-bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--border);margin-bottom:16px}
 .mode-bar button{padding:9px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--sub)}
 .mode-bar button.on{background:var(--accent);color:#fff}
-
 .field{margin-bottom:12px}
 .field label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
-.ctrl{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px 13px;font-size:14.5px;outline:none;transition:border-color .2s ease}
+.ctrl{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px 13px;font-size:14.5px;outline:none}
 .ctrl:focus{border-color:var(--accent-2)}
 .ctrl[readonly]{opacity:.65}
 textarea.ctrl{min-height:88px;resize:vertical}
 .pw-wrap{position:relative}.pw-wrap .ctrl{padding-left:46px}
 .pw-wrap button{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:12px;font-weight:800;padding:4px 6px}
-
 .act-btn{width:100%;padding:12px 15px;border-radius:12px;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px}
 .act-btn.primary{background:var(--accent);color:#fff}
 .act-btn.gold{background:var(--gold);color:var(--gold-ink)}
@@ -142,145 +119,238 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .err-txt{color:var(--bad);font-size:12.5px;font-weight:700;min-height:18px;margin-bottom:8px}
 .link-txt{color:var(--accent-2);font-size:13px;font-weight:700;margin-top:10px}
 
-.page{padding:14px 15px calc(var(--nav-h) + var(--sb) + 22px);animation:pageEnter .24s var(--ease)}
-.top-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.brand-row{display:flex;align-items:center;gap:9px}
-.brand-row strong{font-size:18px;font-weight:900;letter-spacing:.8px;display:block;line-height:1.1}
-.brand-row small{font-size:11px;color:var(--sub);font-weight:600}
-.top-tools{display:flex;align-items:center;gap:7px}
-.wallet-pill{
-  display:flex;align-items:center;gap:7px;
-  background:var(--surface);border:1px solid var(--border-hi);
-  border-radius:12px;padding:7px 11px;
+.page{padding:12px 15px calc(var(--nav-h) + var(--sb) + 22px);animation:pageEnter .24s var(--ease)}
+
+/* Top App Bar (Matches screenshot header) */
+.tk-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:4px 0 12px;margin-bottom:6px;
 }
-.wallet-pill svg.ic{width:17px;height:17px;color:var(--gold)}
-.wallet-pill b{font-size:13px;font-weight:900;color:var(--ink)}
-.icon-sq{
-  position:relative;width:38px;height:38px;border-radius:12px;
-  background:var(--surface);border:1px solid var(--border);
-  display:grid;place-items:center;color:var(--ink);flex-shrink:0
+.tk-bar-btn{
+  position:relative;width:40px;height:40px;border-radius:12px;
+  display:grid;place-items:center;color:var(--ink);
 }
-.icon-sq .count-dot{
-  position:absolute;top:-4px;left:-4px;min-width:17px;height:17px;padding:0 4px;
-  border-radius:99px;background:var(--bad);color:#fff;font-size:10px;font-weight:900;
-  display:grid;place-items:center
+.tk-bar-btn svg.ic{width:22px;height:22px}
+.tk-bell-badge{
+  position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;
+  border-radius:99px;background:#EF4444;color:#fff;font-size:10.5px;font-weight:900;
+  display:grid;place-items:center;line-height:1;box-shadow:0 0 0 2px var(--bg);
+}
+.tk-logo-center{display:flex;align-items:center;gap:8px;user-select:none}
+.tk-logo-word{
+  font-size:21px;font-weight:900;letter-spacing:1.2px;
+  background:linear-gradient(180deg,#93C5FD 0%,#2563EB 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 
-.sub-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.sub-top h1{flex:1;font-size:17.5px;font-weight:900;text-align:center}
-
-.search-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.search-box{
-  flex:1;display:flex;align-items:center;gap:8px;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:13px;padding:0 12px;height:44px;transition:border-color .2s ease
+.section-heading-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:10px 0 10px;
 }
-.search-box:focus-within{border-color:var(--accent-2)}
+.section-heading-main{display:flex;align-items:center;gap:8px}
+.section-heading-main h2,.section-heading-main h1{font-size:18px;font-weight:900;line-height:1.2}
+.section-heading-main svg.ic{width:20px;height:20px;color:var(--accent-2)}
+.section-heading-sub{font-size:12px;color:var(--sub);margin-top:2px}
+.link-action{font-size:13px;font-weight:800;color:var(--accent-2);display:inline-flex;align-items:center;gap:4px}
+
+/* Wallet Balance Card */
+.w-balance-card{
+  position:relative;overflow:hidden;border-radius:20px;
+  background:linear-gradient(120deg,#1D4ED8 0%,#1E40AF 45%,#0F2254 100%);
+  border:1px solid #3B82F6;
+  padding:16px;min-height:142px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 12px 30px rgba(29,78,216,.26);
+  margin-bottom:16px;
+}
+.w-balance-art{
+  width:104px;height:96px;border-radius:16px;
+  background:radial-gradient(circle at 30% 30%,rgba(250,204,21,.28),rgba(11,20,40,.55));
+  border:1px solid rgba(255,255,255,.16);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex-shrink:0;
+}
+.w-balance-art svg.ic{width:34px;height:34px;color:var(--gold)}
+.w-coin-tag{
+  background:linear-gradient(180deg,#FDE047,#EAB308);color:#1E1B06;
+  font-size:11px;font-weight:900;padding:2px 9px;border-radius:99px;
+}
+.w-balance-info{flex:1;text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.w-balance-top{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#DBEAFE}
+.eye-btn{color:#DBEAFE;display:grid;place-items:center;padding:2px}
+.w-balance-val{font-size:28px;font-weight:900;color:#fff;line-height:1.15;letter-spacing:.3px}
+.w-balance-val span.cur-lbl{font-size:16px;font-weight:800;color:#E2E8F0;margin-right:4px}
+.w-safe-pill{
+  margin-top:4px;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(6,15,38,.55);border:1px solid rgba(147,197,253,.28);
+  color:#E2E8F0;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:10px;
+}
+.w-safe-pill svg.ic{width:14px;height:14px;color:#34D399}
+
+/* Amount Presets Grid */
+.amt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.amt-tile{
+  position:relative;height:52px;border-radius:14px;
+  background:var(--surface);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:15px;font-weight:800;color:#E2E8F0;
+}
+.amt-tile.on{
+  background:linear-gradient(180deg,#1E3A8A 0%,#172554 100%);
+  border-color:#60A5FA;color:#fff;
+  box-shadow:0 0 0 1px rgba(96,165,250,.25);
+}
+.amt-check{
+  position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:99px;
+  background:#38BDF8;color:#050914;font-size:11px;font-weight:900;
+  display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.4);
+}
+.custom-amt-box{
+  background:var(--surface);border:1px solid var(--border-hi);border-radius:14px;
+  padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;gap:10px;
+}
+.custom-amt-box input{
+  flex:1;background:none;border:none;outline:none;font-size:15px;font-weight:800;
+}
+
+.pay-cta{
+  width:100%;height:50px;border-radius:14px;
+  background:linear-gradient(90deg,#1D4ED8 0%,#2563EB 50%,#3B82F6 100%);
+  color:#fff;font-size:15px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 8px 22px rgba(37,99,235,.35);
+  margin-bottom:18px;
+}
+
+/* History & Security Footer Card */
+.tx-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:12px 14px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.tx-amt-pos{font-size:16px;font-weight:900;color:#34D399;white-space:nowrap}
+.tx-amt-neg{font-size:16px;font-weight:900;color:#F87171;white-space:nowrap}
+.tx-meta{text-align:right}
+.tx-meta b{display:block;font-size:14px;font-weight:800}
+.tx-meta small{font-size:12px;color:var(--sub)}
+.tx-ic{
+  width:36px;height:36px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--border);display:grid;place-items:center;color:#60A5FA;flex-shrink:0
+}
+
+.security-banner{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.security-banner b{display:block;font-size:13.5px;font-weight:800}
+.security-banner small{display:block;font-size:11.5px;color:var(--sub)}
+.shield-badge{
+  width:42px;height:46px;border-radius:12px;background:var(--surface-2);
+  border:1px solid var(--border-hi);display:grid;place-items:center;color:#60A5FA;flex-shrink:0
+}
+.shield-badge svg.ic{width:22px;height:22px}
+
+/* Account Screen (Matches right panel of screenshot) */
+.acct-hero{
+  background:linear-gradient(135deg,#0F1D3B 0%,#0A1224 100%);
+  border:1px solid var(--border-hi);border-radius:18px;
+  padding:14px 16px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;
+}
+.acct-hero-left{color:var(--sub);font-size:18px}
+.acct-hero-right{display:flex;align-items:center;gap:12px;min-width:0;flex:1;justify-content:flex-end}
+.acct-hero-text{text-align:right;min-width:0}
+.acct-hero-text h2{font-size:17px;font-weight:900;line-height:1.25}
+.acct-hero-id{font-size:12px;color:var(--sub);margin:2px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vip-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(37,99,235,.22);border:1px solid rgba(96,165,250,.45);
+  color:#93C5FD;font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:99px;
+}
+.acct-avatar-wrap{position:relative;width:54px;height:54px;flex-shrink:0}
+.acct-avatar{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,#2563EB,#1E40AF);border:2px solid #60A5FA;
+  display:grid;place-items:center;color:#fff;font-size:20px;font-weight:900;overflow:hidden;
+}
+.acct-avatar img{width:100%;height:100%;object-fit:cover}
+.acct-edit-dot{
+  position:absolute;bottom:-1px;left:-1px;width:21px;height:21px;border-radius:50%;
+  background:#2563EB;border:2px solid var(--bg);color:#fff;
+  display:grid;place-items:center;
+}
+.acct-edit-dot svg.ic{width:11px;height:11px}
+
+.acct-menu-stack{display:flex;flex-direction:column;gap:8px}
+.acct-item{
+  width:100%;background:var(--surface);border:1px solid var(--border);border-radius:15px;
+  padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  text-align:right;
+}
+.acct-item-left{display:flex;align-items:center;gap:8px;color:var(--sub)}
+.acct-item-right{display:flex;align-items:center;gap:12px;min-width:0;flex:1;justify-content:flex-end}
+.acct-item-copy{text-align:right}
+.acct-item-copy b{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
+.acct-item-copy small{display:block;font-size:12px;color:var(--sub);margin-top:1px}
+.acct-ic-tile{
+  width:38px;height:38px;border-radius:11px;background:var(--surface-2);
+  border:1px solid var(--border);display:grid;place-items:center;color:#60A5FA;flex-shrink:0;
+}
+.acct-count-red{
+  min-width:20px;height:20px;padding:0 6px;border-radius:99px;
+  background:#EF4444;color:#fff;font-size:11.5px;font-weight:900;
+  display:grid;place-items:center;
+}
+.acct-item.danger-row{background:rgba(127,29,29,.18);border-color:rgba(239,68,68,.35)}
+.acct-item.danger-row b{color:#F87171}
+.acct-item.danger-row .acct-ic-tile{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.35);color:#F87171}
+
+/* Home & Catalog */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0 12px;height:44px;margin-bottom:14px}
 .search-box svg.ic{width:18px;height:18px;color:var(--sub)}
 .search-box input{flex:1;background:none;border:none;outline:none;font-size:13.5px}
-
-.cat-strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:13px}
-.cat-strip::-webkit-scrollbar{display:none}
-.cat-pill{flex-shrink:0;padding:7px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:800;color:var(--sub)}
-.cat-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
-
-.hero-box{
-  position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);
-  background:linear-gradient(135deg,#132A5E 0%,#0C162D 100%);margin-bottom:16px
-}
+.hero-box{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,#132A5E 0%,#0C162D 100%);margin-bottom:16px}
 .hero-slides{display:flex;transition:transform .45s var(--ease)}
 .hero-slide{min-width:100%;min-height:146px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background-size:cover;background-position:center;position:relative}
 .hero-slide.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(7,11,20,.92) 18%,rgba(7,11,20,.38) 80%)}
-.hero-copy{position:relative;z-index:1;max-width:74%}
+.hero-copy{position:relative;z-index:1;max-width:76%}
 .hero-copy h2{font-size:17.5px;font-weight:900;line-height:1.3}
 .hero-copy p{font-size:12.5px;color:#CBD5E1;margin:4px 0 11px}
 .hero-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;background:var(--gold);color:var(--gold-ink);font-size:12.5px;font-weight:900}
 .hero-dots{display:flex;justify-content:center;gap:5px;padding-bottom:9px}
-.hero-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.3);transition:width .25s var(--ease), background-color .25s ease}
+.hero-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.3);transition:width .25s var(--ease),background-color .25s ease}
 .hero-dots i.on{width:16px;background:var(--accent-2)}
-
-.sec-bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 11px}
-.sec-title{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:900}
-.sec-title::before{content:"";width:3.5px;height:16px;border-radius:4px;background:var(--gold)}
-.sec-bar small{font-size:12px;color:var(--sub);font-weight:700}
-
 .cat-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 @media(min-width:920px){.cat-grid-3{grid-template-columns:repeat(5,1fr)}}
-.cat-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:15px;
-  overflow:hidden;display:flex;flex-direction:column;text-align:center
-}
+.cat-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
 .cat-media{position:relative;aspect-ratio:3/4;width:100%;overflow:hidden;background:var(--surface-2)}
-.cat-portrait{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s var(--ease)}
-.cat-card:hover .cat-portrait{transform:scale(1.04)}
-.cat-ph{
-  width:100%;height:100%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;padding:10px;
-  background:linear-gradient(160deg,#16264B,#0D1528);color:var(--gold)
-}
-.cat-ph svg.ic{width:28px;height:28px}
-.cat-arc{
-  position:absolute;left:-16%;right:-16%;bottom:-24px;height:44px;
-  background:var(--gold);border-radius:50% 50% 0 0;pointer-events:none
-}
+.cat-portrait{width:100%;height:100%;object-fit:cover;display:block}
+.cat-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#16264B,#0D1528);color:var(--gold)}
+.cat-arc{position:absolute;left:-16%;right:-16%;bottom:-24px;height:44px;background:var(--gold);border-radius:50% 50% 0 0;pointer-events:none}
 .cat-card-body{padding:9px 6px 10px}
-.cat-card-body b{display:block;font-size:12.5px;font-weight:800;line-height:1.3}
+.cat-card-body b{display:block;font-size:12.5px;font-weight:800}
 .cat-card-body small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
-
 .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
 @media(min-width:920px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
-.prod-card{
-  position:relative;background:var(--surface);border:1px solid var(--border);
-  border-radius:16px;overflow:hidden;display:flex;flex-direction:column
-}
-.prod-portrait{aspect-ratio:3/4;width:100%;object-fit:cover;display:block;background:var(--surface-2);transition:transform .3s var(--ease)}
-.prod-card:hover .prod-portrait{transform:scale(1.04)}
-.prod-ph{
-  aspect-ratio:3/4;width:100%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;
-  background:linear-gradient(160deg,#1A2E5C,#0D1528);font-weight:900;font-size:14px
-}
-.prod-body{padding:10px 10px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+.prod-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prod-portrait{aspect-ratio:3/4;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
+.prod-ph{aspect-ratio:3/4;width:100%;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;background:linear-gradient(160deg,#1A2E5C,#0D1528);font-weight:900;font-size:14px}
+.prod-body{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
 .prod-name{font-size:13.5px;font-weight:900;line-height:1.3}
 .prod-sub{font-size:11.5px;color:var(--sub)}
 .prod-price{font-size:14px;font-weight:900;color:var(--gold);margin-top:auto}
-.buy-btn{
-  width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;
-  background:var(--gold);color:var(--gold-ink);
-  font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:5px
-}
+.buy-btn{width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--gold);color:var(--gold-ink);font-size:12.5px;font-weight:900}
 
-.wallet-card{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#172E66 0%,#0E1938 60%,#1B2848 100%);
-  border:1px solid var(--border-hi);border-radius:20px;padding:18px;margin-bottom:14px
-}
-.wallet-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.wallet-card-top span{font-size:12.5px;color:#CBD5E1;font-weight:700}
-.wallet-chip{
-  padding:3px 10px;border-radius:99px;background:rgba(250,204,21,.15);
-  border:1px solid rgba(250,204,21,.4);color:var(--gold);font-size:11.5px;font-weight:900
-}
-.wallet-card-bal{font-size:28px;font-weight:900;color:var(--gold);margin:10px 0 4px;line-height:1.2}
-.wallet-card-sub{font-size:12px;color:#94A3B8}
-
-.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
-.method-card{
-  background:var(--bg);border:1px solid var(--border);border-radius:14px;
-  padding:11px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px
-}
-.method-thumb{
-  width:52px;height:52px;border-radius:12px;object-fit:cover;
-  background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden
-}
-.method-thumb img{width:100%;height:100%;object-fit:cover}
-.method-card b{font-size:13px;font-weight:900}
-.fee-pill{
-  font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;
-  background:rgba(245,158,11,.15);color:var(--warn)
-}
-.fee-pill.free{background:rgba(16,185,129,.15);color:var(--ok)}
-
+.sub-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sub-top h1{flex:1;font-size:17.5px;font-weight:900;text-align:center}
+.icon-sq{width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+.cat-strip{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:13px}
+.cat-strip::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:7px 14px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:800;color:var(--sub)}
+.cat-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.filter-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-row button{padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:800;color:var(--sub);white-space:nowrap}
+.filter-row button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .panel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
 .w-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
 .w-row:last-child{border-bottom:none}
@@ -288,12 +358,6 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .w-row small{font-size:12px;color:var(--sub)}
 .mini-btn{padding:6px 10px;border-radius:9px;font-size:12px;font-weight:800;background:var(--surface-2);border:1px solid var(--border)}
 .mini-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
-
-.filter-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
-.filter-row::-webkit-scrollbar{display:none}
-.filter-row button{padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:800;color:var(--sub);white-space:nowrap}
-.filter-row button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-
 .order-row{width:100%;text-align:right;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .order-row b{display:block;font-size:14px;font-weight:800}
 .order-row small{display:block;font-size:12px;color:var(--sub)}
@@ -303,43 +367,27 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .t-done{color:var(--ok);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
 .t-bad{color:var(--bad);background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
 
-.acct-banner{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px}
-.acct-banner h2{font-size:17px;font-weight:900}
-.acct-banner small{display:block;font-size:12.5px;color:var(--sub)}
-.nav-list{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.nav-list a,.nav-list button{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:13px 15px;border-bottom:1px solid var(--border);font-weight:800;font-size:14px;text-align:right
-}
-.nav-list>*:last-child{border-bottom:none}
-.nav-item-main{display:flex;align-items:center;gap:11px;min-width:0}
-.nav-ic-box{
-  width:34px;height:34px;border-radius:10px;
-  background:var(--surface-2);border:1px solid var(--border);
-  display:grid;place-items:center;color:var(--accent-2);flex-shrink:0
-}
-.nav-ic-box svg.ic{width:17px;height:17px}
-.nav-ic-box.gold{color:var(--gold)}
-.nav-ic-box.danger{color:var(--bad);background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.28)}
-.nav-chev{color:var(--muted);font-size:17px;line-height:1}
-.nav-list .danger{color:var(--bad)}
-
+/* Bottom Dock */
 .dock{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
-  background:rgba(14,21,38,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(9,16,33,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-top:1px solid var(--border);
-  padding:6px 6px calc(7px + var(--sb));
+  padding:6px 8px calc(7px + var(--sb));
   display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;
 }
 .dock button{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;padding:6px 2px;border-radius:11px;font-size:11px;font-weight:800;color:var(--sub)
+  gap:3px;padding:6px 4px;border-radius:14px;font-size:11px;font-weight:800;color:var(--sub);
 }
 .dock button svg.ic{width:20px;height:20px;transition:transform .2s var(--ease)}
-.dock button.on{color:var(--gold)}
-.dock button.on svg.ic{transform:translateY(-1px)}
+.dock button.on{
+  color:#fff;
+  background:radial-gradient(circle at 50% 65%,rgba(37,99,235,.42),rgba(37,99,235,.08) 75%);
+  box-shadow:inset 0 -2px 0 #60A5FA;
+}
+.dock button.on svg.ic{color:#60A5FA;transform:translateY(-1px)}
 
-.backdrop{position:fixed;inset:0;background:rgba(2,6,15,.74);z-index:40;opacity:0;pointer-events:none;transition:opacity .24s var(--ease)}
+.backdrop{position:fixed;inset:0;background:rgba(2,6,15,.76);z-index:40;opacity:0;pointer-events:none;transition:opacity .24s var(--ease)}
 .backdrop.on{opacity:1;pointer-events:auto}
 .drawer{
   position:fixed;left:50%;bottom:0;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;z-index:41;
@@ -349,7 +397,7 @@ textarea.ctrl{min-height:88px;resize:vertical}
 }
 .drawer.on{transform:translate(-50%,0)}
 @media(min-width:920px){
-  .drawer{top:50%;bottom:auto;border-radius:18px;border-bottom:1px solid var(--border-hi);transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .25s var(--ease), opacity .22s ease}
+  .drawer{top:50%;bottom:auto;border-radius:18px;border-bottom:1px solid var(--border-hi);transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .25s var(--ease),opacity .22s ease}
   .drawer.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
 }
 .pkg-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
@@ -358,6 +406,12 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .pkg-btn b{display:block;font-size:13.5px}
 .pkg-btn small{color:var(--gold);font-weight:900;font-size:12.5px}
 .sum-line{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:10px;font-size:13.5px}
+.method-pick-btn{
+  width:100%;text-align:right;background:var(--bg);border:1px solid var(--border);
+  border-radius:13px;padding:11px 12px;margin-bottom:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.method-pick-btn.on{border-color:#60A5FA;background:rgba(37,99,235,.14)}
 .empty-box{text-align:center;color:var(--sub);padding:30px 12px;font-size:13.5px}
 </style>
 </head>
@@ -390,24 +444,24 @@ textarea.ctrl{min-height:88px;resize:vertical}
 
 <section id="appView" class="hidden">
   <div class="shell">
-    <main id="pageHost"><div class="page"><div class="skel" style="height:146px;margin-bottom:16px"></div><div class="cat-grid-3"><div class="skel" style="aspect-ratio:3/4"></div><div class="skel" style="aspect-ratio:3/4"></div><div class="skel" style="aspect-ratio:3/4"></div></div></div></main>
+    <main id="pageHost"></main>
   </div>
   <nav class="dock" id="dock">
-    <button type="button" data-nav="home">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-      <span>الرئيسية</span>
-    </button>
-    <button type="button" data-nav="wallet">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>
-      <span>المحفظة</span>
+    <button type="button" data-nav="account">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+      <span>حسابي</span>
     </button>
     <button type="button" data-nav="orders">
       <svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
       <span>طلباتي</span>
     </button>
-    <button type="button" data-nav="account">
-      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-      <span>حسابي</span>
+    <button type="button" data-nav="wallet">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>
+      <span>المحفظة</span>
+    </button>
+    <button type="button" data-nav="home">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>الرئيسية</span>
     </button>
   </nav>
 </section>
@@ -438,12 +492,20 @@ const toMs = t => typeof t === "number" ? t : t?.toMillis ? t.toMillis() : (t?.s
 const ICONS = {
   search: `<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
   wallet: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>`,
+  card: `<svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>`,
+  history: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>`,
+  shield: `<svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  lock: `<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+  eye: `<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  eyeOff: `<svg class="ic" viewBox="0 0 24 24"><path d="M9.9 4.2A10.7 10.7 0 0 1 12 4c6.4 0 10 8 10 8a17.5 17.5 0 0 1-3.3 4.6"/><path d="M6.6 6.6A17.7 17.7 0 0 0 2 12s3.6 8 10 8a9.9 9.9 0 0 0 4.2-.9"/><path d="m2 2 20 20"/></svg>`,
+  pencil: `<svg class="ic" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3Z"/></svg>`,
+  crown: `<svg class="ic" viewBox="0 0 24 24"><path d="m2 7 5 5 5-7 5 7 5-5-2 11H4L2 7Z"/></svg>`,
+  user: `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
   orders: `<svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>`,
-  channels: `<svg class="ic" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 8 8"/><path d="M4 4a15 15 0 0 1 15 15"/><circle cx="5" cy="19" r="1.5"/></svg>`,
-  support: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/><path d="M18 19a3 3 0 0 1-3 3h-3"/></svg>`,
-  userInfo: `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
-  logout: `<svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>`,
   bell: `<svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>`,
+  support: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/><path d="M18 19a3 3 0 0 1-3 3h-3"/></svg>`,
+  logout: `<svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>`,
+  menu: `<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
   back: `<svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>`,
   bolt: `<svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>`,
   ticket: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/></svg>`,
@@ -528,7 +590,11 @@ const STATE = {
   settings: { currency: "د.ل", paymentMethods: DEF_METHODS, channels: [], support: {} },
   search: "",
   orderFilter: "all",
-  txFilter: "all"
+  txFilter: "all",
+  hideBalance: false,
+  selectedTopupMinor: 10000,
+  customTopupMode: false,
+  customTopupVal: ""
 };
 
 const curCurrency = () => "د.ل";
@@ -549,13 +615,11 @@ function getActiveOptions(p){
   }
   return [];
 }
-
 function getDirectPrice(p){
   const active = Array.isArray(p.options) ? p.options.filter(o => o && !o.off) : [];
   if (active.length === 1) return Number(active[0].price || 0);
   return Number(p.price || 0);
 }
-
 function displayPrice(p){
   const opts = getActiveOptions(p);
   if (opts.length) {
@@ -738,6 +802,25 @@ function activeDockKey(screen){
 
 let heroTimer = null;
 
+function tkTopBarHTML(){
+  const activeOrders = STATE.orders.filter(o => ["pending", "processing"].includes(o.status)).length;
+  return `
+    <header class="tk-bar">
+      <button type="button" class="tk-bar-btn" onclick="location.hash='#orders'" aria-label="الإشعارات والطلبات">
+        ${ICONS.bell}
+        <span class="tk-bell-badge">${activeOrders || 0}</span>
+      </button>
+      <a href="#home" class="tk-logo-center">
+        <div class="mark-circle sm" data-tk-badge>to</div>
+        <span class="tk-logo-word">TOKYO</span>
+      </a>
+      <button type="button" class="tk-bar-btn" onclick="openQuickMenuDrawer()" aria-label="القائمة">
+        ${ICONS.menu}
+      </button>
+    </header>
+  `;
+}
+
 function render(){
   if (!STATE.user) return;
   if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
@@ -755,6 +838,7 @@ function render(){
     host.innerHTML = `<div class="page">${viewSubcategoryProductsScreen(r.catId, r.subId)}</div>`;
   } else if (r.screen === "wallet") {
     host.innerHTML = `<div class="page narrow">${viewWallet()}</div>`;
+    bindWallet();
   } else if (r.screen === "orders") {
     host.innerHTML = `<div class="page narrow">${viewOrders()}</div>`;
   } else {
@@ -769,36 +853,6 @@ document.querySelectorAll("#dock button").forEach(b => {
   b.onclick = () => { location.hash = "#" + b.dataset.nav; };
 });
 
-function topHeaderHTML(){
-  const cur = curCurrency();
-  const activeOrders = STATE.orders.filter(o => ["pending", "processing"].includes(o.status)).length;
-  return `
-    <div class="top-strip">
-      <div class="brand-row">
-        <div class="mark-circle sm" data-tk-badge>to</div>
-        <div><strong>TOKYO</strong><small>طوكيو للخدمات الرقمية</small></div>
-      </div>
-      <div class="top-tools">
-        <button type="button" class="wallet-pill" onclick="location.hash='#wallet'" title="المحفظة">
-          ${ICONS.wallet}
-          <b>${fmtMoney(walletBalance(), cur)}</b>
-        </button>
-        <button type="button" class="icon-sq" onclick="location.hash='#orders'" aria-label="الطلبات">
-          ${ICONS.bell}
-          ${activeOrders ? `<span class="count-dot">${activeOrders}</span>` : ""}
-        </button>
-      </div>
-    </div>
-
-    <div class="search-row">
-      <label class="search-box">
-        ${ICONS.search}
-        <input id="searchInp" placeholder="ابحث عن لعبة أو بطاقة أو خدمة..." value="${esc(STATE.search)}" autocomplete="off">
-      </label>
-    </div>
-  `;
-}
-
 function productCardHTML(p){
   const cur = curCurrency();
   const dp = displayPrice(p);
@@ -807,9 +861,7 @@ function productCardHTML(p){
     : `<div class="prod-ph">${esc(p.name)}</div>`;
   return `
     <article class="prod-card">
-      <div onclick="openProductDrawer('${p.id}')" style="cursor:pointer">
-        ${thumb}
-      </div>
+      <div onclick="openProductDrawer('${p.id}')" style="cursor:pointer">${thumb}</div>
       <div class="prod-body">
         <div class="prod-name" onclick="openProductDrawer('${p.id}')" style="cursor:pointer">${esc(p.name)}</div>
         <div class="prod-sub">${esc(p.subtitle || p.delivery || (p.needsInput ? "شحن مباشر" : "كود رقمي"))}</div>
@@ -829,21 +881,19 @@ function viewHome(){
   if (q) {
     const matchedProds = STATE.products.filter(p => String(p.name || "").toLowerCase().includes(q));
     return `
-      ${topHeaderHTML()}
-      <div class="sec-bar">
-        <h2 class="sec-title">نتائج البحث عن «${esc(STATE.search)}»</h2>
-        <button type="button" style="color:var(--accent-2);font-size:12.5px;font-weight:800" onclick="STATE.search='';render()">مسح البحث</button>
+      ${tkTopBarHTML()}
+      <div class="search-box">${ICONS.search}<input id="searchInp" placeholder="ابحث عن لعبة أو بطاقة أو خدمة..." value="${esc(STATE.search)}" autocomplete="off"></div>
+      <div class="section-heading-row">
+        <div class="section-heading-main"><h2>نتائج البحث عن «${esc(STATE.search)}»</h2></div>
+        <button type="button" class="link-action" onclick="STATE.search='';render()">مسح البحث</button>
       </div>
-      ${matchedProds.length ? `
-        <div class="prod-grid">
-          ${matchedProds.map(p => productCardHTML(p)).join("")}
-        </div>
-      ` : `<div class="empty-box">لا توجد منتجات مطابقة لبحثك</div>`}
+      ${matchedProds.length ? `<div class="prod-grid">${matchedProds.map(p => productCardHTML(p)).join("")}</div>` : `<div class="empty-box">لا توجد منتجات مطابقة لبحثك</div>`}
     `;
   }
 
   return `
-    ${topHeaderHTML()}
+    ${tkTopBarHTML()}
+    <div class="search-box">${ICONS.search}<input id="searchInp" placeholder="ابحث عن لعبة أو بطاقة أو خدمة..." value="${esc(STATE.search)}" autocomplete="off"></div>
 
     <div class="hero-box">
       <div class="hero-slides" id="heroTrack">
@@ -861,9 +911,9 @@ function viewHome(){
       <div class="hero-dots" id="heroDots">${slides.length > 1 ? slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : ""}</div>
     </div>
 
-    <div class="sec-bar">
-      <h2 class="sec-title">الأقسام الرئيسية</h2>
-      <small>${STATE.categories.length} أقسام</small>
+    <div class="section-heading-row">
+      <div class="section-heading-main"><h2>الأقسام الرئيسية</h2></div>
+      <small style="color:var(--sub);font-weight:700">${STATE.categories.length} أقسام</small>
     </div>
 
     ${STATE.categories.length ? `
@@ -876,10 +926,7 @@ function viewHome(){
               ${ci ? `<img class="cat-portrait" src="${esc(ci)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="cat-ph">${ICONS.grid}</div>`}
               <span class="cat-arc" aria-hidden="true"></span>
             </div>
-            <div class="cat-card-body">
-              <b>${esc(c.name)}</b>
-              <small>${subsCount} أقسام فرعية</small>
-            </div>
+            <div class="cat-card-body"><b>${esc(c.name)}</b><small>${subsCount} أقسام فرعية</small></div>
           </button>`;
         }).join("")}
       </div>
@@ -920,29 +967,15 @@ function bindHome(){
 function resolveSubcategoriesForCategory(cat){
   const fromDb = STATE.subcategories.filter(sc => (sc.catId || sc.categoryId) === cat.id);
   if (fromDb.length) return fromDb;
-
   const catProds = STATE.products.filter(p => p.catId === cat.id);
   const directProds = catProds.filter(p => p.subId === "direct" || p.needsInput);
   const codeProds = catProds.filter(p => p.subId === "codes" || (!p.needsInput && p.subId !== "direct"));
-
   const subs = [];
   if (directProds.length || !catProds.length) {
-    subs.push({
-      id: "direct",
-      name: "نشحنها لك",
-      subtitle: "شحن مباشر بالمعرّف",
-      icon: "bolt",
-      image: cat.directImage || cat.image || cat.imageUrl || ""
-    });
+    subs.push({ id: "direct", name: "نشحنها لك", subtitle: "شحن مباشر بالمعرّف", icon: "bolt", image: cat.directImage || cat.image || cat.imageUrl || "" });
   }
   if (codeProds.length || !catProds.length) {
-    subs.push({
-      id: "codes",
-      name: `أكواد ${cat.name}`,
-      subtitle: "قسائم وأكواد فورية",
-      icon: "ticket",
-      image: cat.codesImage || cat.image || cat.imageUrl || ""
-    });
+    subs.push({ id: "codes", name: `أكواد ${cat.name}`, subtitle: "قسائم وأكواد فورية", icon: "ticket", image: cat.codesImage || cat.image || cat.imageUrl || "" });
   }
   return subs;
 }
@@ -950,37 +983,24 @@ function resolveSubcategoriesForCategory(cat){
 function viewMainCategoryScreen(catId){
   const cat = STATE.categories.find(c => c.id === catId);
   if (!cat) return `<div class="empty-box">القسم غير موجود <br><br><button type="button" class="mini-btn active" onclick="location.hash='#home'">العودة للرئيسية</button></div>`;
-
   const subs = resolveSubcategoriesForCategory(cat);
-
   return `
     <div class="sub-top">
       <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
       <h1>${esc(cat.name)}</h1>
       <span style="width:38px"></span>
     </div>
-
-    <div class="sec-bar">
-      <h2 class="sec-title">الأقسام الفرعية</h2>
-      <small>اختر القسم المناسب</small>
-    </div>
-
     <div class="cat-grid-3">
       ${subs.map(sc => {
         const si = sc.image || sc.imageUrl || "";
         const ic = sc.icon === "ticket" ? ICONS.ticket : ICONS.bolt;
-        return `
-          <button type="button" class="cat-card" onclick="location.hash='#sub/${encodeURIComponent(cat.id)}/${encodeURIComponent(sc.id)}'">
-            <div class="cat-media">
-              ${si ? `<img class="cat-portrait" src="${esc(si)}" alt="${esc(sc.name)}" loading="lazy">` : `<div class="cat-ph">${ic}</div>`}
-              <span class="cat-arc" aria-hidden="true"></span>
-            </div>
-            <div class="cat-card-body">
-              <b>${esc(sc.name)}</b>
-              <small>${esc(sc.subtitle || "تصفح المنتجات")}</small>
-            </div>
-          </button>
-        `;
+        return `<button type="button" class="cat-card" onclick="location.hash='#sub/${encodeURIComponent(cat.id)}/${encodeURIComponent(sc.id)}'">
+          <div class="cat-media">
+            ${si ? `<img class="cat-portrait" src="${esc(si)}" alt="${esc(sc.name)}" loading="lazy">` : `<div class="cat-ph">${ic}</div>`}
+            <span class="cat-arc" aria-hidden="true"></span>
+          </div>
+          <div class="cat-card-body"><b>${esc(sc.name)}</b><small>${esc(sc.subtitle || "تصفح المنتجات")}</small></div>
+        </button>`;
       }).join("")}
     </div>
   `;
@@ -990,121 +1010,192 @@ function viewSubcategoryProductsScreen(catId, subId){
   const cat = STATE.categories.find(c => c.id === catId);
   const subs = cat ? resolveSubcategoriesForCategory(cat) : [];
   const sub = subs.find(s => s.id === subId);
-
   const list = STATE.products.filter(p => {
     if (cat && p.catId !== cat.id) return false;
     if (subId === "direct") return p.subId === "direct" || p.needsInput;
     if (subId === "codes") return p.subId === "codes" || (!p.needsInput && p.subId !== "direct");
     return p.subId === subId || p.catId === catId;
   });
-
   return `
     <div class="sub-top">
       <button type="button" class="icon-sq" onclick="location.hash='${cat ? "#cat/" + encodeURIComponent(cat.id) : "#home"}'" aria-label="رجوع">${ICONS.back}</button>
       <h1>${esc(sub?.name || cat?.name || "المنتجات")}</h1>
       <span style="width:38px"></span>
     </div>
-
-    ${subs.length > 1 ? `
-      <div class="cat-strip">
-        ${subs.map(s => `<button type="button" class="cat-pill ${s.id === subId ? "on" : ""}" onclick="location.hash='#sub/${encodeURIComponent(catId)}/${encodeURIComponent(s.id)}'">${esc(s.name)}</button>`).join("")}
-      </div>
-    ` : ""}
-
-    ${list.length ? `
-      <div class="prod-grid">
-        ${list.map(p => productCardHTML(p)).join("")}
-      </div>
-    ` : `<div class="empty-box">لا توجد منتجات منشورة في هذا القسم الفرعي حالياً</div>`}
+    ${subs.length > 1 ? `<div class="cat-strip">${subs.map(s => `<button type="button" class="cat-pill ${s.id === subId ? "on" : ""}" onclick="location.hash='#sub/${encodeURIComponent(catId)}/${encodeURIComponent(s.id)}'">${esc(s.name)}</button>`).join("")}</div>` : ""}
+    ${list.length ? `<div class="prod-grid">${list.map(p => productCardHTML(p)).join("")}</div>` : `<div class="empty-box">لا توجد منتجات منشورة في هذا القسم الفرعي حالياً</div>`}
   `;
+}
+
+function getAllTransactions(){
+  const items = [];
+  STATE.deposits.forEach(d => {
+    const credited = Number(d.creditedAmount ?? d.amount ?? 0);
+    items.push({
+      t: toMs(d.createdAt),
+      title: d.methodName ? `شحن المحفظة (${d.methodName})` : "شحن المحفظة",
+      sub: `${fdate(d.createdAt)}`,
+      amt: credited,
+      pos: true,
+      icon: "wallet"
+    });
+  });
+  STATE.orders.forEach(o => {
+    items.push({
+      t: toMs(o.createdAt),
+      title: `شراء ${o.productName || "منتج"}`,
+      sub: `${fdate(o.createdAt)}`,
+      amt: -Math.abs(Number(o.price ?? o.total ?? 0)),
+      pos: false,
+      icon: "card"
+    });
+  });
+  return items.sort((a, b) => b.t - a.t);
 }
 
 function viewWallet(){
   const cur = "د.ل";
-  const methods = activeMethods();
-  const txItems = [];
-
-  STATE.deposits.forEach(d => {
-    const credited = Number(d.creditedAmount ?? d.amount ?? 0);
-    const fee = Number(d.feeAmount || 0);
-    txItems.push({
-      t: toMs(d.createdAt),
-      title: `شحن عبر ${d.methodName || "طريقة دفع"}`,
-      sub: `${d.status === "approved" ? "معتمد" : d.status === "rejected" ? "مرفوض" : "قيد المراجعة"}${fee > 0 ? ` · عمولة ${fmtMoney(fee, cur)}` : ""} · ${fdate(d.createdAt)}`,
-      amt: credited,
-      pos: true
-    });
-  });
-
-  STATE.orders.forEach(o => {
-    txItems.push({
-      t: toMs(o.createdAt),
-      title: `شراء ${o.productName || "منتج"}`,
-      sub: `${o.optionLabel ? o.optionLabel + " · " : ""}${fdate(o.createdAt)}`,
-      amt: -Math.abs(Number(o.price ?? o.total ?? 0)),
-      pos: false
-    });
-  });
-
-  txItems.sort((a, b) => b.t - a.t);
-  const filteredTx = txItems.filter(x => STATE.txFilter === "all" || (STATE.txFilter === "in" ? x.pos : !x.pos));
+  const balFormatted = ((walletBalance()) / 100).toFixed(2);
+  const presets = [
+    [2500, "25"],
+    [5000, "50"],
+    [10000, "100"],
+    [20000, "200"],
+    [50000, "500"]
+  ];
+  const txs = getAllTransactions();
 
   return `
-    <div class="sub-top">
-      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
-      <h1>المحفظة</h1>
-      <span style="width:38px"></span>
-    </div>
+    ${tkTopBarHTML()}
 
-    <div class="wallet-card">
-      <div class="wallet-card-top">
-        <span>الرصيد المتاح في المحفظة</span>
-        <span class="wallet-chip">العملة: د.ل</span>
+    <div class="section-heading-row">
+      <div class="section-heading-main">
+        <h1>المحفظة</h1>
+        ${ICONS.wallet}
       </div>
-      <div class="wallet-card-bal">${fmtMoney(walletBalance(), cur)}</div>
-      <div class="wallet-card-sub">محفظة موحدة لشحن الألعاب والبطاقات والخدمات</div>
     </div>
 
-    <div class="sec-bar">
-      <h2 class="sec-title">شحن المحفظة</h2>
-      <small>اختر طريقة الدفع</small>
-    </div>
-
-    <div class="panel-card">
-      <div class="method-grid">
-        ${methods.map(m => `
-          <button type="button" class="method-card" onclick="openTopupDrawer('${encodeURIComponent(m.id)}')">
-            <div class="method-thumb">
-              ${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.name)}" loading="lazy">` : ICONS.wallet}
-            </div>
-            <b>${esc(m.name)}</b>
-            <span class="fee-pill ${m.feePercent > 0 ? "" : "free"}">
-              ${m.feePercent > 0 ? `عمولة ${esc(m.feePercent)}%` : "بدون عمولة"}
-            </span>
+    <div class="w-balance-card">
+      <div class="w-balance-art">
+        ${ICONS.wallet}
+        <span class="w-coin-tag num">د.ل</span>
+      </div>
+      <div class="w-balance-info">
+        <div class="w-balance-top">
+          <button type="button" class="eye-btn" id="toggleBalBtn" aria-label="إظهار أو إخفاء الرصيد">
+            ${STATE.hideBalance ? ICONS.eyeOff : ICONS.eye}
           </button>
-        `).join("")}
+          <span>رصيد المحفظة</span>
+        </div>
+        <div class="w-balance-val num">
+          ${STATE.hideBalance ? `•••••` : `${balFormatted}<span class="cur-lbl">${cur}</span>`}
+        </div>
+        <div class="w-safe-pill">
+          ${ICONS.shield}
+          <span>محفظتك آمنة ومحمية</span>
+        </div>
       </div>
     </div>
 
-    <div class="sec-bar">
-      <h2 class="sec-title">سجل العمليات</h2>
-      <small>${filteredTx.length} عملية</small>
-    </div>
-
-    <div class="filter-row">
-      ${[["all", "الكل"], ["in", "إيداع"], ["out", "مشتريات"]].map(([k, lbl]) =>
-        `<button type="button" class="${STATE.txFilter === k ? "on" : ""}" onclick="setTxFilter('${k}')">${lbl}</button>`
-      ).join("")}
-    </div>
-
-    ${filteredTx.length ? `<div class="panel-card">${filteredTx.map(x => `
-      <div class="w-row">
-        <div><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></div>
-        <strong style="color:${x.pos ? "var(--ok)" : "var(--bad)"}">${x.pos ? "+" : "−"} ${fmtMoney(Math.abs(x.amt), cur)}</strong>
+    <div class="section-heading-row" style="margin-bottom:4px">
+      <div class="section-heading-main">
+        <h2>شحن المحفظة</h2>
+        ${ICONS.card}
       </div>
-    `).join("")}</div>` : `<div class="empty-box">لا توجد عمليات مسجلة في السجل</div>`}
+    </div>
+    <p class="section-heading-sub" style="margin-bottom:12px">اختر المبلغ المناسب لشحن رصيدك</p>
+
+    <div class="amt-grid">
+      ${presets.map(([minor, lbl]) => {
+        const isSel = !STATE.customTopupMode && STATE.selectedTopupMinor === minor;
+        return `<button type="button" class="amt-tile ${isSel ? "on" : ""}" onclick="pickPresetAmount(${minor})">
+          ${isSel ? `<span class="amt-check">✓</span>` : ""}
+          <span class="num">${lbl}</span>
+          <span>${cur}</span>
+        </button>`;
+      }).join("")}
+      <button type="button" class="amt-tile ${STATE.customTopupMode ? "on" : ""}" onclick="pickCustomAmount()">
+        ${STATE.customTopupMode ? `<span class="amt-check">✓</span>` : ""}
+        ${ICONS.pencil}
+        <span>مبلغ مخصص</span>
+      </button>
+    </div>
+
+    ${STATE.customTopupMode ? `
+      <div class="custom-amt-box">
+        <input id="customTopupInp" type="number" step="0.01" min="1" placeholder="أدخل المبلغ بالـ ${cur}" value="${esc(STATE.customTopupVal)}">
+        <span style="color:var(--sub);font-weight:800">${cur}</span>
+      </div>
+    ` : ""}
+
+    <button type="button" class="pay-cta" id="proceedPayBtn">
+      <span>←</span>
+      <span>متابعة الدفع</span>
+      ${ICONS.card}
+    </button>
+
+    <div class="section-heading-row">
+      <div class="section-heading-main">
+        <h2>سجل العمليات</h2>
+        ${ICONS.history}
+      </div>
+      <button type="button" class="link-action" onclick="openAllTxDrawer()">عرض الكل ←</button>
+    </div>
+
+    ${txs.length ? txs.slice(0, 2).map(x => `
+      <div class="tx-card">
+        <div class="${x.pos ? "tx-amt-pos" : "tx-amt-neg"} num">
+          ${x.pos ? "+" : "−"}${((Math.abs(x.amt)) / 100).toFixed(2)} ${cur}
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="tx-meta">
+            <b>${esc(x.title)}</b>
+            <small class="num">${esc(x.sub)}</small>
+          </div>
+          <div class="tx-ic">${x.pos ? ICONS.wallet : ICONS.card}</div>
+        </div>
+      </div>
+    `).join("") : `<div class="tx-card"><div class="tx-amt-pos num">+0.00 ${cur}</div><div class="tx-meta"><b>لا توجد عمليات بعد</b><small>ابدأ بشحن محفظتك</small></div><div class="tx-ic">${ICONS.wallet}</div></div>`}
+
+    <div class="security-banner">
+      <div>
+        <b>جميع معاملاتك محمية ومشفرة</b>
+        <small>بأعلى معايير الأمان والخصوصية</small>
+      </div>
+      <div class="shield-badge">${ICONS.lock}</div>
+    </div>
   `;
 }
+
+function bindWallet(){
+  const eyeBtn = $("#toggleBalBtn");
+  if (eyeBtn) eyeBtn.onclick = () => { STATE.hideBalance = !STATE.hideBalance; render(); };
+
+  const cInp = $("#customTopupInp");
+  if (cInp) {
+    cInp.oninput = () => { STATE.customTopupVal = cInp.value; };
+  }
+
+  const payBtn = $("#proceedPayBtn");
+  if (payBtn) {
+    payBtn.onclick = () => {
+      const minor = STATE.customTopupMode ? toMinor(STATE.customTopupVal) : STATE.selectedTopupMinor;
+      if (!(minor > 0)) return toast("اختر مبلغاً أو أدخل مبلغاً صحيحاً أولاً", "e");
+      openMethodPickerDrawer(minor);
+    };
+  }
+}
+
+window.pickPresetAmount = minor => {
+  STATE.customTopupMode = false;
+  STATE.selectedTopupMinor = minor;
+  render();
+};
+window.pickCustomAmount = () => {
+  STATE.customTopupMode = true;
+  render();
+  setTimeout(() => document.getElementById("customTopupInp")?.focus(), 40);
+};
 
 function viewOrders(){
   const cur = curCurrency();
@@ -1121,18 +1212,15 @@ function viewOrders(){
   };
 
   return `
-    <div class="sub-top">
-      <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
-      <h1>طلباتي</h1>
-      <span style="width:38px"></span>
+    ${tkTopBarHTML()}
+    <div class="section-heading-row">
+      <div class="section-heading-main"><h1>طلباتي</h1>${ICONS.orders}</div>
     </div>
-
     <div class="filter-row">
       ${[["all", "الكل"], ["active", "قيد التنفيذ"], ["done", "مكتمل"], ["cancelled", "ملغي"]].map(([k, lbl]) =>
         `<button type="button" class="${STATE.orderFilter === k ? "on" : ""}" onclick="setOrderFilter('${k}')">${lbl}</button>`
       ).join("")}
     </div>
-
     ${list.length ? list.map(o => {
       const [txt, cls] = stMap[o.status] || stMap.pending;
       const amt = Number(o.price ?? o.total ?? 0);
@@ -1151,65 +1239,118 @@ function viewOrders(){
 function viewAccountSub(sub){
   const m = STATE.me || {};
   const initial = (m.name || m.email || "T").trim()[0].toUpperCase();
-  const cur = curCurrency();
+  const activeOrders = STATE.orders.filter(o => ["pending", "processing"].includes(o.status)).length;
+  const unreadNotif = STATE.deposits.filter(d => d.status === "pending").length + activeOrders;
 
   if (!sub) {
     return `
-      <div class="sub-top">
-        <button type="button" class="icon-sq" onclick="location.hash='#home'" aria-label="رجوع">${ICONS.back}</button>
-        <h1>حسابي</h1>
-        <span style="width:38px"></span>
-      </div>
-      <div class="acct-banner">
-        <div class="mark-circle sm">${esc(initial)}</div>
-        <div>
-          <h2>${esc(m.name || "مستخدم")}</h2>
-          <small>ID: <span class="num">${esc(m.short || "")}</span> · الرصيد: ${fmtMoney(walletBalance(), cur)}</small>
+      ${tkTopBarHTML()}
+
+      <div class="section-heading-row">
+        <div class="section-heading-main">
+          <h1>حسابي</h1>
+          ${ICONS.user}
         </div>
       </div>
-      <div class="nav-list">
-        <button type="button" onclick="location.hash='#wallet'">
-          <span class="nav-item-main"><span class="nav-ic-box gold">${ICONS.wallet}</span><span>المحفظة وسجل العمليات</span></span>
-          <span class="nav-chev">‹</span>
+
+      <div class="acct-hero" onclick="location.hash='#account/info'">
+        <div class="acct-hero-left">‹</div>
+        <div class="acct-hero-right">
+          <div class="acct-hero-text">
+            <h2>${esc(m.name || "مستخدم")}</h2>
+            <div class="acct-hero-id num">${esc(m.email || m.short || "")}</div>
+            <span class="vip-pill">${ICONS.crown} <span>مستخدم مميز</span></span>
+          </div>
+          <div class="acct-avatar-wrap">
+            <div class="acct-avatar">${esc(initial)}</div>
+            <span class="acct-edit-dot">${ICONS.pencil}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="acct-menu-stack">
+        <button type="button" class="acct-item" onclick="location.hash='#account/info'">
+          <div class="acct-item-left"><span>‹</span></div>
+          <div class="acct-item-right">
+            <div class="acct-item-copy"><b>معلومات الحساب</b><small>عرض وتعديل بياناتك الشخصية</small></div>
+            <div class="acct-ic-tile">${ICONS.user}</div>
+          </div>
         </button>
-        <button type="button" onclick="location.hash='#orders'">
-          <span class="nav-item-main"><span class="nav-ic-box">${ICONS.orders}</span><span>طلباتي</span></span>
-          <span class="nav-chev">‹</span>
+
+        <button type="button" class="acct-item" onclick="location.hash='#wallet'">
+          <div class="acct-item-left"><span>‹</span></div>
+          <div class="acct-item-right">
+            <div class="acct-item-copy"><b>المحفظة</b><small>إدارة رصيدك وعملياتك المالية</small></div>
+            <div class="acct-ic-tile">${ICONS.wallet}</div>
+          </div>
         </button>
-        <button type="button" onclick="location.hash='#account/channels'">
-          <span class="nav-item-main"><span class="nav-ic-box">${ICONS.channels}</span><span>قنواتي</span></span>
-          <span class="nav-chev">‹</span>
+
+        <button type="button" class="acct-item" onclick="location.hash='#orders'">
+          <div class="acct-item-left"><span>‹</span></div>
+          <div class="acct-item-right">
+            <div class="acct-item-copy"><b>طلباتي</b><small>متابعة جميع طلباتك</small></div>
+            <div class="acct-ic-tile">${ICONS.orders}</div>
+          </div>
         </button>
-        <button type="button" onclick="location.hash='#account/support'">
-          <span class="nav-item-main"><span class="nav-ic-box">${ICONS.support}</span><span>الدعم والتذاكر</span></span>
-          <span class="nav-chev">‹</span>
+
+        <button type="button" class="acct-item" onclick="location.hash='#wallet'">
+          <div class="acct-item-left"><span>‹</span></div>
+          <div class="acct-item-right">
+            <div class="acct-item-copy"><b>طرق الدفع</b><small>إدارة طرق الدفع الخاصة بك</small></div>
+            <div class="acct-ic-tile">${ICONS.card}</div>
+          </div>
         </button>
-        <button type="button" onclick="location.hash='#account/info'">
-          <span class="nav-item-main"><span class="nav-ic-box">${ICONS.userInfo}</span><span>معلومات الحساب</span></span>
-          <span class="nav-chev">‹</span>
+
+        <button type="button" class="acct-item" onclick="location.hash='#orders'">
+          <div class="acct-item-left">
+            ${unreadNotif > 0 ? `<span class="acct-count-red">${unreadNotif}</span>` : ""}
+            <span>‹</span>
+          </div>
+          <div class="acct-item-right">
+            <div class="acct-item-copy"><b>الإشعارات</b><small>إعدادات الإشعارات والتنبيهات</small></div>
+            <div class="acct-ic-tile">${ICONS.bell}</div>
+          </div>
         </button>
-        <button type="button" class="danger" onclick="doLogout()">
-          <span class="nav-item-main"><span class="nav-ic-box danger">${ICONS.logout}</span><span>تسجيل الخروج</span></span>
-          <span class="nav-chev">‹</span>
+
+        <button type="button" class="acct-item" onclick="location.hash='#account/security'">
+          <div class="acct-item-left"><span>‹</span></div>
+          <div class="acct-item-right">
+            <div class="acct-item-copy"><b>الأمان والخصوصية</b><small>حماية حسابك وبياناتك</small></div>
+            <div class="acct-ic-tile">${ICONS.shield}</div>
+          </div>
+        </button>
+
+        <button type="button" class="acct-item" onclick="location.hash='#account/support'">
+          <div class="acct-item-left"><span>‹</span></div>
+          <div class="acct-item-right">
+            <div class="acct-item-copy"><b>الدعم والمساعدة</b><small>تواصل معنا في أي وقت</small></div>
+            <div class="acct-ic-tile">${ICONS.support}</div>
+          </div>
+        </button>
+
+        <button type="button" class="acct-item danger-row" onclick="doLogout()">
+          <div class="acct-item-left"><span>‹</span></div>
+          <div class="acct-item-right">
+            <div class="acct-item-copy"><b>تسجيل الخروج</b></div>
+            <div class="acct-ic-tile">${ICONS.logout}</div>
+          </div>
         </button>
       </div>
     `;
   }
 
-  if (sub === "channels") {
-    const ch = STATE.settings.channels || [];
+  if (sub === "security") {
     return `
       <div class="sub-top">
         <button type="button" class="icon-sq" onclick="location.hash='#account'" aria-label="رجوع">${ICONS.back}</button>
-        <h1>قنواتي</h1>
+        <h1>الأمان والخصوصية</h1>
         <span style="width:38px"></span>
       </div>
-      ${ch.length ? `<div class="panel-card">${ch.map(c => `
-        <div class="w-row">
-          <div><b>${esc(c.title || "قناة")}</b><small>${esc(c.handle || "")}</small></div>
-          <a class="mini-btn active" href="${esc(c.url || "#")}" target="_blank" rel="noopener">${esc(c.btn || "فتح")}</a>
-        </div>
-      `).join("")}</div>` : `<div class="empty-box">لا توجد قنوات مضافة حالياً</div>`}
+      <div class="panel-card">
+        <div class="w-row"><div><b>حالة الحساب</b><small>حساب مفعّل ومرتبط بمعرّف ${esc(m.short || "")}</small></div><span class="tag t-done">نشط</span></div>
+        <div class="w-row"><div><b>تشفير الجلسة والبيانات</b><small>جميع الاتصالات والعمليات مشفرة</small></div><span class="tag t-proc">مفعّل</span></div>
+      </div>
+      <button type="button" class="act-btn primary" onclick="location.hash='#account/info'">تغيير كلمة المرور أو البيانات</button>
     `;
   }
 
@@ -1220,7 +1361,7 @@ function viewAccountSub(sub){
     return `
       <div class="sub-top">
         <button type="button" class="icon-sq" onclick="location.hash='#account'" aria-label="رجوع">${ICONS.back}</button>
-        <h1>الدعم والتذاكر</h1>
+        <h1>الدعم والمساعدة</h1>
         <span style="width:38px"></span>
       </div>
       ${(wa || tg) ? `<div class="panel-card" style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1228,8 +1369,7 @@ function viewAccountSub(sub){
         ${tg ? `<a class="mini-btn" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">تيليجرام الدعم</a>` : ""}
       </div>` : ""}
       <form class="panel-card" id="ticketForm">
-        <div class="field">
-          <label for="tkKind">نوع التذكرة</label>
+        <div class="field"><label for="tkKind">نوع التذكرة</label>
           <select class="ctrl" id="tkKind">
             <option value="استفسار عام">استفسار عام</option>
             <option value="مشكلة في طلب">مشكلة في طلب</option>
@@ -1237,10 +1377,7 @@ function viewAccountSub(sub){
             <option value="اقتراح">اقتراح</option>
           </select>
         </div>
-        <div class="field">
-          <label for="tkBody">الرسالة</label>
-          <textarea class="ctrl" id="tkBody" placeholder="اكتب تفاصيل رسالتك..." maxlength="1500" required></textarea>
-        </div>
+        <div class="field"><label for="tkBody">الرسالة</label><textarea class="ctrl" id="tkBody" placeholder="اكتب تفاصيل رسالتك..." maxlength="1500" required></textarea></div>
         <button class="act-btn primary" id="tkSubmit" type="submit">إرسال التذكرة</button>
       </form>
       ${STATE.tickets.length ? `<div class="panel-card">${STATE.tickets.map(t => `
@@ -1275,14 +1412,11 @@ function bindAccountSub(){
     tkF.onsubmit = async e => {
       e.preventDefault();
       if (!STATE.user) return toast("يرجى تسجيل الدخول أولاً", "e");
-      const kindEl = document.getElementById("tkKind");
-      const bodyEl = document.getElementById("tkBody");
-      const btnEl = document.getElementById("tkSubmit");
-      const msg = (bodyEl?.value || "").trim();
-      const kind = (kindEl?.value || "استفسار عام").trim();
+      const msg = ($("#tkBody")?.value || "").trim();
+      const kind = ($("#tkKind")?.value || "استفسار عام").trim();
       if (msg.length < 3) return toast("اكتب رسالة واضحة (3 أحرف على الأقل)", "e");
-
-      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "جاري الإرسال..."; }
+      const btn = $("#tkSubmit");
+      if (btn) { btn.disabled = true; btn.textContent = "جاري الإرسال..."; }
       try {
         await addDoc(collection(db, "tickets"), {
           userId: STATE.user.uid,
@@ -1299,7 +1433,7 @@ function bindAccountSub(){
         render();
       } catch (err) {
         toast(errMsg(err) || "تعذر إرسال التذكرة", "e");
-        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "إرسال التذكرة"; }
+        if (btn) { btn.disabled = false; btn.textContent = "إرسال التذكرة"; }
       }
     };
   }
@@ -1346,8 +1480,173 @@ $("#backdrop").onclick = closeDrawer;
 window.closeDrawer = closeDrawer;
 
 window.setOrderFilter = k => { STATE.orderFilter = k; render(); };
-window.setTxFilter = k => { STATE.txFilter = k; render(); };
 window.doLogout = async () => { await signOut(auth); location.hash = ""; };
+
+window.openQuickMenuDrawer = () => {
+  openDrawer(`
+    <h3 style="margin-bottom:10px">قائمة TOKYO</h3>
+    <button type="button" class="method-pick-btn" onclick="closeDrawer();location.hash='#home'"><b>الرئيسية والأقسام</b><span>←</span></button>
+    <button type="button" class="method-pick-btn" onclick="closeDrawer();location.hash='#wallet'"><b>المحفظة وشحن الرصيد</b><span>←</span></button>
+    <button type="button" class="method-pick-btn" onclick="closeDrawer();location.hash='#orders'"><b>طلباتي</b><span>←</span></button>
+    <button type="button" class="method-pick-btn" onclick="closeDrawer();location.hash='#account/support'"><b>الدعم والمساعدة</b><span>←</span></button>
+  `);
+};
+
+window.openAllTxDrawer = () => {
+  const cur = curCurrency();
+  const txs = getAllTransactions();
+  openDrawer(`
+    <h3 style="margin-bottom:10px">سجل العمليات الكامل</h3>
+    ${txs.length ? txs.map(x => `
+      <div class="tx-card">
+        <div class="${x.pos ? "tx-amt-pos" : "tx-amt-neg"} num">${x.pos ? "+" : "−"}${((Math.abs(x.amt)) / 100).toFixed(2)} ${cur}</div>
+        <div class="tx-meta"><b>${esc(x.title)}</b><small class="num">${esc(x.sub)}</small></div>
+      </div>
+    `).join("") : `<div class="empty-box">لا توجد عمليات مسجلة</div>`}
+  `);
+};
+
+window.openMethodPickerDrawer = amountMinor => {
+  const cur = curCurrency();
+  const methods = activeMethods();
+  let chosenId = methods[0]?.id || "";
+
+  const drawPicker = () => {
+    const mObj = getMethod(chosenId);
+    const feePct = Number(mObj.feePercent || 0);
+    const feeAmt = Math.round(amountMinor * (feePct / 100));
+    const netAmt = Math.max(0, amountMinor - feeAmt);
+
+    openDrawer(`
+      <h3 style="margin-bottom:4px">اختر طريقة الدفع</h3>
+      <p style="font-size:12.5px;color:var(--sub);margin-bottom:10px">المبلغ المختار: <b style="color:var(--gold)">${fmtMoney(amountMinor, cur)}</b></p>
+      <div id="methodListBox">
+        ${methods.map(m => `
+          <button type="button" class="method-pick-btn ${m.id === chosenId ? "on" : ""}" data-mid="${esc(m.id)}">
+            <div>
+              <b>${esc(m.name)}</b>
+              <div style="font-size:11.5px;color:var(--sub)">${m.feePercent > 0 ? `عمولة ${esc(m.feePercent)}%` : "بدون عمولة"}</div>
+            </div>
+            <span style="color:var(--accent-2);font-weight:800">${m.id === chosenId ? "✓" : ""}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="sum-line"><span>العمولة</span><b style="color:var(--warn)">${fmtMoney(feeAmt, cur)}</b></div>
+      <div class="sum-line"><span>الصافي المضاف للمحفظة</span><b style="color:var(--ok)">${fmtMoney(netAmt, cur)}</b></div>
+      <button type="button" class="pay-cta" style="margin-bottom:0" id="goTopupFormBtn">متابعة إرسال الطلب</button>
+    `);
+
+    document.querySelectorAll("#methodListBox .method-pick-btn").forEach(b => {
+      b.onclick = () => { chosenId = b.dataset.mid; drawPicker(); };
+    });
+    $("#goTopupFormBtn").onclick = () => openTopupDrawer(encodeURIComponent(chosenId), amountMinor);
+  };
+
+  drawPicker();
+};
+
+window.openTopupDrawer = (encodedId, presetMinor = 0) => {
+  const mid = decodeURIComponent(encodedId || "");
+  const mObj = getMethod(mid);
+  const cur = curCurrency();
+  const feePct = Number(mObj.feePercent || 0);
+  const initialVal = presetMinor > 0 ? (presetMinor / 100).toFixed(2) : "";
+  let receiptData = "";
+
+  openDrawer(`
+    <h3 style="margin-bottom:4px">شحن عبر ${esc(mObj.name)}</h3>
+    <p style="font-size:12px;color:var(--sub);margin-bottom:10px">${feePct > 0 ? `عمولة ${esc(feePct)}%` : "بدون عمولة"}</p>
+
+    ${(mObj.account || mObj.note) ? `
+      <div class="panel-card">
+        ${mObj.account ? `<small style="color:var(--sub)">بيانات التحويل</small><div><b class="num">${esc(mObj.account)}</b></div>` : ""}
+        ${mObj.note ? `<small style="display:block;color:var(--sub);margin-top:4px">${esc(mObj.note)}</small>` : ""}
+      </div>
+    ` : ""}
+
+    <form id="depForm">
+      <div class="field">
+        <label>المبلغ المحوّل (${esc(cur)})</label>
+        <input class="ctrl num" id="depAmt" type="number" step="0.01" min="0.01" value="${esc(initialVal)}" placeholder="مثال: 100" style="text-align:right" required>
+      </div>
+      <div class="sum-line"><span>العمولة (${esc(feePct)}%)</span><b id="depFee" style="color:var(--warn)">${fmtMoney(0, cur)}</b></div>
+      <div class="sum-line"><span>الرصيد الذي سيضاف للمحفظة</span><b id="depNet" style="color:var(--ok)">${fmtMoney(0, cur)}</b></div>
+      <div class="field">
+        <label>${esc(mObj.inputLabel)}</label>
+        <input class="ctrl" id="depRef" type="text" maxlength="120" required>
+      </div>
+      ${mObj.requiresReceipt ? `
+        <div class="field">
+          <label>صورة الإيصال</label>
+          <input class="ctrl" type="file" accept="image/*" id="depShot" required>
+          <div id="depPrev" style="margin-top:6px"></div>
+        </div>
+      ` : ""}
+      <button class="act-btn gold" id="depSubmit" type="submit">إرسال طلب الشحن</button>
+    </form>
+  `);
+
+  const amtInp = $("#depAmt");
+  const updateCalc = () => {
+    const gross = toMinor(amtInp.value);
+    const fee = Math.round(gross * (feePct / 100));
+    const net = Math.max(0, gross - fee);
+    $("#depFee").innerHTML = fmtMoney(fee, cur);
+    $("#depNet").innerHTML = fmtMoney(net, cur);
+  };
+  amtInp.oninput = updateCalc;
+  updateCalc();
+
+  const shotInp = $("#depShot");
+  if (shotInp) {
+    shotInp.onchange = async () => {
+      const f = shotInp.files[0];
+      if (!f) return;
+      try {
+        receiptData = await compressReceipt(f);
+        $("#depPrev").innerHTML = `<img src="${receiptData}" style="max-height:140px;border-radius:10px">`;
+      } catch (err) { toast(err.message, "e"); }
+    };
+  }
+
+  $("#depForm").onsubmit = async e => {
+    e.preventDefault();
+    const amount = toMinor(amtInp.value);
+    if (!(amount > 0)) return toast("اكتب مبلغاً صحيحاً", "e");
+    if (mObj.requiresReceipt && !receiptData) return toast("يرجى إرفاق صورة الإيصال", "e");
+    const refVal = $("#depRef").value.trim();
+    if (!refVal) return toast("يرجى إدخال مرجع التحويل", "e");
+
+    const feeAmount = Math.round(amount * (feePct / 100));
+    const creditedAmount = Math.max(0, amount - feeAmount);
+    const btn = $("#depSubmit");
+    if (btn) { btn.disabled = true; btn.textContent = "جاري الإرسال..."; }
+
+    try {
+      await addDoc(collection(db, "deposits"), {
+        userId: STATE.user.uid,
+        methodId: mObj.id,
+        methodName: mObj.name,
+        amount,
+        feePercent: feePct,
+        feeAmount,
+        creditedAmount,
+        cur,
+        reference: refVal,
+        shot: receiptData,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+      closeDrawer();
+      toast(`تم إرسال طلب الشحن (الصافي المقدر: ${(creditedAmount / 100).toFixed(2)} ${cur}) ✓`, "s");
+      await loadProfileAndAccount(STATE.user);
+      render();
+    } catch (err) {
+      toast(errMsg(err), "e");
+      if (btn) { btn.disabled = false; btn.textContent = "إرسال طلب الشحن"; }
+    }
+  };
+};
 
 window.openProductDrawer = pid => {
   const p = STATE.products.find(x => x.id === pid);
@@ -1448,121 +1747,6 @@ window.openOrderDrawer = oid => {
     <div class="sum-line"><span>المبلغ</span><b style="color:var(--gold)">${fmtMoney(amt, curCurrency())}</b></div>
     ${deliv ? `<div class="panel-card" style="white-space:pre-line"><b>بيانات التسليم:</b>\n${esc(deliv)}</div>` : ""}
   `);
-};
-
-window.openTopupDrawer = encodedId => {
-  const mid = decodeURIComponent(encodedId || "");
-  const mObj = getMethod(mid);
-  const cur = curCurrency();
-  const feePct = Number(mObj.feePercent || 0);
-  let receiptData = "";
-
-  openDrawer(`
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-      <div class="method-thumb">
-        ${mObj.image ? `<img src="${esc(mObj.image)}" alt="${esc(mObj.name)}">` : ICONS.wallet}
-      </div>
-      <div>
-        <h3>شحن عبر ${esc(mObj.name)}</h3>
-        <small class="${feePct > 0 ? "fee-pill" : "fee-pill free"}">${feePct > 0 ? `عمولة ${esc(feePct)}%` : "بدون عمولة"}</small>
-      </div>
-    </div>
-
-    ${(mObj.account || mObj.note) ? `
-      <div class="panel-card">
-        ${mObj.account ? `<small style="color:var(--sub)">بيانات التحويل</small><div><b class="num">${esc(mObj.account)}</b></div>` : ""}
-        ${mObj.note ? `<small style="display:block;color:var(--sub);margin-top:4px">${esc(mObj.note)}</small>` : ""}
-      </div>
-    ` : ""}
-
-    <form id="depForm">
-      <div class="field">
-        <label>المبلغ المحوّل (${esc(cur)})</label>
-        <input class="ctrl num" id="depAmt" type="number" step="0.01" min="0.01" placeholder="مثال: 100" style="text-align:right" required>
-      </div>
-      <div class="sum-line">
-        <span>العمولة (${esc(feePct)}%)</span>
-        <b id="depFee" style="color:var(--warn)">${fmtMoney(0, cur)}</b>
-      </div>
-      <div class="sum-line">
-        <span>الرصيد الذي سيضاف للمحفظة</span>
-        <b id="depNet" style="color:var(--ok)">${fmtMoney(0, cur)}</b>
-      </div>
-      <div class="field">
-        <label>${esc(mObj.inputLabel)}</label>
-        <input class="ctrl" id="depRef" type="text" maxlength="120" required>
-      </div>
-      ${mObj.requiresReceipt ? `
-        <div class="field">
-          <label>صورة الإيصال</label>
-          <input class="ctrl" type="file" accept="image/*" id="depShot" required>
-          <div id="depPrev" style="margin-top:6px"></div>
-        </div>
-      ` : ""}
-      <button class="act-btn gold" id="depSubmit" type="submit">إرسال طلب الشحن</button>
-    </form>
-  `);
-
-  const amtInp = $("#depAmt");
-  const updateCalc = () => {
-    const gross = toMinor(amtInp.value);
-    const fee = Math.round(gross * (feePct / 100));
-    const net = Math.max(0, gross - fee);
-    $("#depFee").innerHTML = fmtMoney(fee, cur);
-    $("#depNet").innerHTML = fmtMoney(net, cur);
-  };
-  amtInp.oninput = updateCalc;
-
-  const shotInp = $("#depShot");
-  if (shotInp) {
-    shotInp.onchange = async () => {
-      const f = shotInp.files[0];
-      if (!f) return;
-      try {
-        receiptData = await compressReceipt(f);
-        $("#depPrev").innerHTML = `<img src="${receiptData}" style="max-height:140px;border-radius:10px">`;
-      } catch (err) { toast(err.message, "e"); }
-    };
-  }
-
-  $("#depForm").onsubmit = async e => {
-    e.preventDefault();
-    const amount = toMinor(amtInp.value);
-    if (!(amount > 0)) return toast("اكتب مبلغاً صحيحاً", "e");
-    if (mObj.requiresReceipt && !receiptData) return toast("يرجى إرفاق صورة الإيصال", "e");
-
-    const refVal = $("#depRef").value.trim();
-    if (!refVal) return toast("يرجى إدخال مرجع التحويل", "e");
-
-    const feeAmount = Math.round(amount * (feePct / 100));
-    const creditedAmount = Math.max(0, amount - feeAmount);
-    const btn = $("#depSubmit");
-    if (btn) { btn.disabled = true; btn.textContent = "جاري الإرسال..."; }
-
-    try {
-      await addDoc(collection(db, "deposits"), {
-        userId: STATE.user.uid,
-        methodId: mObj.id,
-        methodName: mObj.name,
-        amount,
-        feePercent: feePct,
-        feeAmount,
-        creditedAmount,
-        cur,
-        reference: refVal,
-        shot: receiptData,
-        status: "pending",
-        createdAt: serverTimestamp()
-      });
-      closeDrawer();
-      toast(`تم إرسال طلب الشحن (الصافي المقدر: ${(creditedAmount / 100).toFixed(2)} ${cur}) ✓`, "s");
-      await loadProfileAndAccount(STATE.user);
-      render();
-    } catch (err) {
-      toast(errMsg(err), "e");
-      if (btn) { btn.disabled = false; btn.textContent = "إرسال طلب الشحن"; }
-    }
-  };
 };
 
 await authReady;
