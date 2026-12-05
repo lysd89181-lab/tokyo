@@ -83,6 +83,17 @@ button, .cat-card, .prod-card, .method-card, .order-row, .pkg-btn, .wallet-pill,
   100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 28px rgba(37,99,235,0); }
 }
 
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skel{
+  background:linear-gradient(90deg,var(--surface) 25%,var(--surface-2) 50%,var(--surface) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.3s infinite linear;
+  border-radius:14px;
+}
+
 .shell{max-width:520px;margin:0 auto;min-height:100vh}
 @media(min-width:920px){
   .shell{max-width:1120px}
@@ -365,8 +376,8 @@ textarea.ctrl{min-height:88px;resize:vertical}
       <button type="button" data-mode="reg">تسجيل جديد</button>
     </div>
     <form id="authForm">
-      <div class="field reg-fld hidden"><label>الاسم</label><input class="ctrl" id="fName" placeholder="اسمك"></div>
-      <div class="field reg-fld hidden"><label>رقم الهاتف</label><input class="ctrl num" id="fPhone" type="tel" placeholder="09XXXXXXXX" style="text-align:right"></div>
+      <div class="field reg-fld hidden"><label>الاسم</label><input class="ctrl" id="fName" placeholder="اسمك" maxlength="60"></div>
+      <div class="field reg-fld hidden"><label>رقم الهاتف</label><input class="ctrl num" id="fPhone" type="tel" placeholder="09XXXXXXXX" maxlength="20" style="text-align:right"></div>
       <div class="field"><label>البريد الإلكتروني</label><input class="ctrl" id="fEmail" type="email" dir="ltr" placeholder="name@example.com" style="text-align:right" required></div>
       <div class="field"><label>كلمة المرور</label><div class="pw-wrap"><input class="ctrl" id="fPass" type="password" minlength="6" placeholder="••••••" required><button type="button" data-toggle-pw="fPass">إظهار</button></div></div>
       <div class="err-txt" id="fErr"></div>
@@ -379,7 +390,7 @@ textarea.ctrl{min-height:88px;resize:vertical}
 
 <section id="appView" class="hidden">
   <div class="shell">
-    <main id="pageHost"></main>
+    <main id="pageHost"><div class="page"><div class="skel" style="height:146px;margin-bottom:16px"></div><div class="cat-grid-3"><div class="skel" style="aspect-ratio:3/4"></div><div class="skel" style="aspect-ratio:3/4"></div><div class="skel" style="aspect-ratio:3/4"></div></div></div></main>
   </div>
   <nav class="dock" id="dock">
     <button type="button" data-nav="home">
@@ -417,7 +428,10 @@ import {
 import { addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const $ = s => document.querySelector(s);
-const toMinor = v => Math.round(parseFloat(String(v || "0").replace(",", ".")) * 100);
+const toMinor = v => {
+  const n = parseFloat(String(v || "0").replace(",", "."));
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
+};
 const fmtMoney = (minor, cur = "د.ل") => `<span class="num">${((Number(minor) || 0) / 100).toFixed(2)}</span> ${esc(cur)}`;
 const toMs = t => typeof t === "number" ? t : t?.toMillis ? t.toMillis() : (t?.seconds ? t.seconds * 1000 : 0);
 
@@ -446,8 +460,17 @@ function applyBrandMark(){
 }
 applyBrandMark();
 
+document.addEventListener("error", e => {
+  if (e.target && e.target.tagName === "IMG" && !e.target.dataset.fb) {
+    e.target.dataset.fb = "1";
+    e.target.style.display = "none";
+  }
+}, true);
+
 function compressReceipt(file){
   return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith("image/")) return reject(new Error("يرجى اختيار ملف صورة صالح"));
+    if (file.size > 10 * 1024 * 1024) return reject(new Error("حجم الصورة كبير جداً"));
     const img = new Image(), u = URL.createObjectURL(file);
     img.onload = () => {
       const r = Math.min(1, 900 / Math.max(img.width, img.height));
@@ -514,7 +537,7 @@ const activeMethods = () => {
   return m.length ? m : DEF_METHODS;
 };
 const getMethod = id => activeMethods().find(m => m.id === id) || activeMethods()[0];
-const walletBalance = () => Number(STATE.me?.walletBalance ?? STATE.me?.balance ?? 0);
+const walletBalance = () => Math.max(0, Number(STATE.me?.walletBalance ?? STATE.me?.balance ?? 0));
 
 function getActiveOptions(p){
   const raw = Array.isArray(p.options) ? p.options.filter(o => o && !o.off) : [];
@@ -568,6 +591,7 @@ $("#authForm").onsubmit = async e => {
     return;
   }
   $("#fSubmit").disabled = true;
+  $("#fSubmit").textContent = "جاري المعالجة...";
   try {
     if (authMode === "reg") {
       pendingReg = { name: $("#fName").value.trim(), phone: $("#fPhone").value.trim(), email };
@@ -579,6 +603,7 @@ $("#authForm").onsubmit = async e => {
   } catch (err) {
     $("#fErr").textContent = errMsg(err);
     $("#fSubmit").disabled = false;
+    $("#fSubmit").textContent = authMode === "reg" ? "تسجيل جديد" : "دخول";
   }
 };
 $("#fReset").onclick = async () => {
@@ -632,7 +657,7 @@ async function loadProfileAndAccount(u){
       phone: d.phone || "",
       email: d.email || u.email || "",
       role: d.role || "user",
-      walletBalance: bal
+      walletBalance: Math.max(0, bal)
     };
   }
 
@@ -1214,7 +1239,7 @@ function viewAccountSub(sub){
         </div>
         <div class="field">
           <label for="tkBody">الرسالة</label>
-          <textarea class="ctrl" id="tkBody" placeholder="اكتب تفاصيل رسالتك..." required></textarea>
+          <textarea class="ctrl" id="tkBody" placeholder="اكتب تفاصيل رسالتك..." maxlength="1500" required></textarea>
         </div>
         <button class="act-btn primary" id="tkSubmit" type="submit">إرسال التذكرة</button>
       </form>
@@ -1235,11 +1260,11 @@ function viewAccountSub(sub){
       <span style="width:38px"></span>
     </div>
     <form class="panel-card" id="infoForm">
-      <div class="field"><label>الاسم</label><input class="ctrl" id="infName" value="${esc(m.name || "")}" required></div>
-      <div class="field"><label>رقم الهاتف</label><input class="ctrl num" id="infPhone" type="tel" value="${esc(m.phone || "")}" style="text-align:right"></div>
+      <div class="field"><label>الاسم</label><input class="ctrl" id="infName" value="${esc(m.name || "")}" maxlength="60" required></div>
+      <div class="field"><label>رقم الهاتف</label><input class="ctrl num" id="infPhone" type="tel" value="${esc(m.phone || "")}" maxlength="20" style="text-align:right"></div>
       <div class="field"><label>البريد الإلكتروني</label><input class="ctrl" value="${esc(m.email || "")}" readonly dir="ltr" style="text-align:right"></div>
       <div class="field"><label>كلمة مرور جديدة (اختياري)</label><input class="ctrl" id="infPass" type="password" placeholder="اتركها فارغة لعدم التغيير"></div>
-      <button class="act-btn primary" type="submit">حفظ التعديلات</button>
+      <button class="act-btn primary" id="infSubmit" type="submit">حفظ التعديلات</button>
     </form>
   `;
 }
@@ -1255,9 +1280,9 @@ function bindAccountSub(){
       const btnEl = document.getElementById("tkSubmit");
       const msg = (bodyEl?.value || "").trim();
       const kind = (kindEl?.value || "استفسار عام").trim();
-      if (msg.length < 2) return toast("اكتب تفاصيل التذكرة أولاً", "e");
+      if (msg.length < 3) return toast("اكتب رسالة واضحة (3 أحرف على الأقل)", "e");
 
-      if (btnEl) btnEl.disabled = true;
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "جاري الإرسال..."; }
       try {
         await addDoc(collection(db, "tickets"), {
           userId: STATE.user.uid,
@@ -1274,7 +1299,7 @@ function bindAccountSub(){
         render();
       } catch (err) {
         toast(errMsg(err) || "تعذر إرسال التذكرة", "e");
-        if (btnEl) btnEl.disabled = false;
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = "إرسال التذكرة"; }
       }
     };
   }
@@ -1285,10 +1310,15 @@ function bindAccountSub(){
       e.preventDefault();
       const name = $("#infName").value.trim(), phone = $("#infPhone").value.trim(), pass = $("#infPass").value;
       if (name.length < 2) return toast("اكتب الاسم", "e");
+      const btn = $("#infSubmit");
+      if (btn) { btn.disabled = true; btn.textContent = "جاري الحفظ..."; }
       try {
         await setDoc(doc(db, "users", STATE.user.uid), { name, phone }, { merge: true });
         if (pass) {
-          if (pass.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", "e");
+          if (pass.length < 6) {
+            if (btn) { btn.disabled = false; btn.textContent = "حفظ التعديلات"; }
+            return toast("كلمة المرور 6 أحرف على الأقل", "e");
+          }
           await updatePassword(STATE.user, pass);
         }
         toast("تم حفظ التعديلات ✓", "s");
@@ -1296,6 +1326,7 @@ function bindAccountSub(){
         location.hash = "#account";
       } catch (err) {
         toast(errMsg(err), "e");
+        if (btn) { btn.disabled = false; btn.textContent = "حفظ التعديلات"; }
       }
     };
   }
@@ -1338,7 +1369,7 @@ window.openProductDrawer = pid => {
         </button>`).join("")}
       </div>
     ` : ""}
-    ${p.needsInput ? `<div class="field"><label>${esc(p.inputLabel)}</label><input class="ctrl" id="ordInp" placeholder="أدخل البيانات المطلوبة"></div>` : ""}
+    ${p.needsInput ? `<div class="field"><label>${esc(p.inputLabel)}</label><input class="ctrl" id="ordInp" placeholder="أدخل البيانات المطلوبة" maxlength="120"></div>` : ""}
     <div class="sum-line">
       <span>رصيد المحفظة: ${fmtMoney(walletBalance(), cur)}</span>
       <b id="ordTotal" style="color:var(--gold)">${!hasMultiplePackages && initialPrice > 0 ? fmtMoney(initialPrice, cur) : "—"}</b>
@@ -1361,14 +1392,18 @@ window.openProductDrawer = pid => {
 
     const chosenOpt = hasMultiplePackages ? opts[chosenIdx] : null;
     const price = chosenOpt ? Number(chosenOpt.price || 0) : getDirectPrice(p);
-    const bal = walletBalance();
+    if (!(price > 0)) return toast("سعر الباقة غير متاح حالياً", "e");
 
+    const bal = walletBalance();
     if (bal < price) {
       closeDrawer();
       toast("رصيد المحفظة غير كافٍ، يرجى شحن المحفظة أولاً", "e");
       location.hash = "#wallet";
       return;
     }
+
+    const btn = $("#ordConfirm");
+    if (btn) { btn.disabled = true; btn.textContent = "جاري تنفيذ الطلب..."; }
 
     const nextBal = Math.max(0, bal - price);
     try {
@@ -1395,6 +1430,7 @@ window.openProductDrawer = pid => {
       render();
     } catch (err) {
       toast(errMsg(err), "e");
+      if (btn) { btn.disabled = false; btn.textContent = "تأكيد الشراء"; }
     }
   };
 };
@@ -1454,7 +1490,7 @@ window.openTopupDrawer = encodedId => {
       </div>
       <div class="field">
         <label>${esc(mObj.inputLabel)}</label>
-        <input class="ctrl" id="depRef" type="text" required>
+        <input class="ctrl" id="depRef" type="text" maxlength="120" required>
       </div>
       ${mObj.requiresReceipt ? `
         <div class="field">
@@ -1469,7 +1505,7 @@ window.openTopupDrawer = encodedId => {
 
   const amtInp = $("#depAmt");
   const updateCalc = () => {
-    const gross = Math.max(0, toMinor(amtInp.value));
+    const gross = toMinor(amtInp.value);
     const fee = Math.round(gross * (feePct / 100));
     const net = Math.max(0, gross - fee);
     $("#depFee").innerHTML = fmtMoney(fee, cur);
@@ -1495,11 +1531,13 @@ window.openTopupDrawer = encodedId => {
     if (!(amount > 0)) return toast("اكتب مبلغاً صحيحاً", "e");
     if (mObj.requiresReceipt && !receiptData) return toast("يرجى إرفاق صورة الإيصال", "e");
 
+    const refVal = $("#depRef").value.trim();
+    if (!refVal) return toast("يرجى إدخال مرجع التحويل", "e");
+
     const feeAmount = Math.round(amount * (feePct / 100));
     const creditedAmount = Math.max(0, amount - feeAmount);
-    const refVal = $("#depRef").value.trim();
     const btn = $("#depSubmit");
-    if (btn) btn.disabled = true;
+    if (btn) { btn.disabled = true; btn.textContent = "جاري الإرسال..."; }
 
     try {
       await addDoc(collection(db, "deposits"), {
@@ -1522,7 +1560,7 @@ window.openTopupDrawer = encodedId => {
       render();
     } catch (err) {
       toast(errMsg(err), "e");
-      if (btn) btn.disabled = false;
+      if (btn) { btn.disabled = false; btn.textContent = "إرسال طلب الشحن"; }
     }
   };
 };
