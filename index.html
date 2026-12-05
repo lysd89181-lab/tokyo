@@ -16,28 +16,26 @@
   --bg:#050914;
   --surface:#0B1428;
   --surface-2:#101D38;
-  --surface-3:#16274A;
   --border:#1C2F54;
   --border-hi:#2C4D87;
   --accent:#2563EB;
   --accent-2:#60A5FA;
-  --gold:#FACC15;
+  --gold:#EAB308;
+  --gold-soft:#FACC15;
   --gold-ink:#090D16;
   --ink:#F1F5FF;
   --sub:#94A3B8;
-  --muted:#64748B;
   --ok:#10B981;
   --warn:#F59E0B;
   --bad:#EF4444;
   --nav-h:74px;
   --sb:env(safe-area-inset-bottom,0px);
-  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
 body{
   font-family:'Cairo',system-ui,sans-serif;
-  background:radial-gradient(circle at 50% 0%,#0E1D3F 0%,var(--bg) 55%);
+  background:#050914;
   color:var(--ink);
   font-size:15px;
   line-height:1.5;
@@ -50,30 +48,6 @@ svg.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;strok
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .hidden,[hidden]{display:none!important}
 
-button, .cat-card, .prod-card, .amt-tile, .acct-item, .acct-hero, .order-row, .pkg-btn, .icon-sq, .wallet-pill {
-  transition: transform .18s var(--ease), background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .18s ease, opacity .18s ease;
-}
-button:active, .cat-card:active, .prod-card:active, .amt-tile:active, .acct-item:active, .acct-hero:active, .order-row:active, .pkg-btn:active {
-  transform: scale(.97);
-}
-.dock button:active{transform:scale(.91)}
-@media(hover:hover){
-  .amt-tile:hover{border-color:var(--border-hi);background:var(--surface-2)}
-  .acct-item:hover, .acct-hero:hover{border-color:var(--border-hi);background:var(--surface-2)}
-  .prod-card:hover, .cat-card:hover{border-color:var(--border-hi);transform:translateY(-2px)}
-  .pay-cta:hover{filter:brightness(1.06)}
-}
-
-@keyframes pageEnter{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes logoReveal{
-  0%{opacity:0;transform:scale(.78);box-shadow:0 0 0 0 rgba(37,99,235,0)}
-  65%{opacity:1;transform:scale(1.04);box-shadow:0 0 0 18px rgba(37,99,235,.15)}
-  100%{opacity:1;transform:scale(1);box-shadow:0 0 0 28px rgba(37,99,235,0)}
-}
-
 .shell{max-width:520px;margin:0 auto;min-height:100vh}
 @media(min-width:920px){
   .shell{max-width:1120px}
@@ -83,18 +57,16 @@ button:active, .cat-card:active, .prod-card:active, .amt-tile:active, .acct-item
   .dock button{flex-direction:row;gap:8px;padding:9px 20px!important;border-radius:12px}
 }
 
-#splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .35s var(--ease),transform .35s var(--ease)}
-#splash .mark-circle{animation:logoReveal .75s var(--ease) forwards}
+#splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .3s ease}
 .mark-circle{
   width:84px;height:84px;border-radius:50%;
   background:#1D4ED8;border:2px solid #3B82F6;
   display:grid;place-items:center;color:#fff;font-weight:900;font-size:34px;overflow:hidden;flex-shrink:0
 }
 .mark-circle img{width:100%;height:100%;object-fit:cover;display:block}
-.mark-circle.sm{width:36px;height:36px;font-size:15px}
+.mark-circle.sm{width:34px;height:34px;font-size:14px}
 
-/* Auth */
-.auth-box{min-height:100vh;padding:36px 20px calc(28px + var(--sb));display:flex;flex-direction:column;justify-content:center;animation:pageEnter .3s var(--ease)}
+.auth-box{min-height:100vh;padding:36px 20px calc(28px + var(--sb));display:flex;flex-direction:column;justify-content:center}
 .auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;max-width:420px;width:100%;margin:0 auto}
 .auth-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
 .auth-head h1{font-size:22px;font-weight:900;margin-top:10px;letter-spacing:1px}
@@ -112,16 +84,15 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .pw-wrap button{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:12px;font-weight:800;padding:4px 6px}
 .act-btn{width:100%;padding:12px 15px;border-radius:12px;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px}
 .act-btn.primary{background:var(--accent);color:#fff}
-.act-btn.gold{background:var(--gold);color:var(--gold-ink)}
+.act-btn.gold{background:var(--gold-soft);color:var(--gold-ink)}
 .act-btn.ghost{background:var(--surface-2);border:1px solid var(--border);color:var(--ink)}
 .act-btn.google{background:#fff;color:#111827;margin-top:10px}
 .act-btn[disabled]{opacity:.55;pointer-events:none}
 .err-txt{color:var(--bad);font-size:12.5px;font-weight:700;min-height:18px;margin-bottom:8px}
 .link-txt{color:var(--accent-2);font-size:13px;font-weight:700;margin-top:10px}
 
-.page{padding:12px 15px calc(var(--nav-h) + var(--sb) + 22px);animation:pageEnter .24s var(--ease)}
+.page{padding:12px 15px calc(var(--nav-h) + var(--sb) + 22px)}
 
-/* Top App Bar (Matches screenshot header) */
 .tk-bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:4px 0 12px;margin-bottom:6px;
@@ -134,13 +105,11 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .tk-bell-badge{
   position:absolute;top:2px;right:2px;min-width:17px;height:17px;padding:0 4px;
   border-radius:99px;background:#EF4444;color:#fff;font-size:10.5px;font-weight:900;
-  display:grid;place-items:center;line-height:1;box-shadow:0 0 0 2px var(--bg);
+  display:grid;place-items:center;line-height:1;
 }
 .tk-logo-center{display:flex;align-items:center;gap:8px;user-select:none}
 .tk-logo-word{
-  font-size:21px;font-weight:900;letter-spacing:1.2px;
-  background:linear-gradient(180deg,#93C5FD 0%,#2563EB 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-size:21px;font-weight:900;letter-spacing:1.2px;color:#60A5FA;
 }
 
 .section-heading-row{
@@ -153,40 +122,27 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .section-heading-sub{font-size:12px;color:var(--sub);margin-top:2px}
 .link-action{font-size:13px;font-weight:800;color:var(--accent-2);display:inline-flex;align-items:center;gap:4px}
 
-/* Wallet Balance Card */
 .w-balance-card{
   position:relative;overflow:hidden;border-radius:20px;
-  background:linear-gradient(120deg,#1D4ED8 0%,#1E40AF 45%,#0F2254 100%);
+  background:linear-gradient(120deg,#1D4ED8 0%,#1E40AF 52%,#0F2254 100%);
   border:1px solid #3B82F6;
-  padding:16px;min-height:142px;
+  padding:15px 16px;min-height:142px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  box-shadow:0 12px 30px rgba(29,78,216,.26);
   margin-bottom:16px;
 }
-.w-balance-art{
-  width:104px;height:96px;border-radius:16px;
-  background:radial-gradient(circle at 30% 30%,rgba(250,204,21,.28),rgba(11,20,40,.55));
-  border:1px solid rgba(255,255,255,.16);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex-shrink:0;
-}
-.w-balance-art svg.ic{width:34px;height:34px;color:var(--gold)}
-.w-coin-tag{
-  background:linear-gradient(180deg,#FDE047,#EAB308);color:#1E1B06;
-  font-size:11px;font-weight:900;padding:2px 9px;border-radius:99px;
-}
-.w-balance-info{flex:1;text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.w-wallet-svg{width:112px;height:96px;flex-shrink:0}
+.w-balance-info{flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}
 .w-balance-top{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#DBEAFE}
 .eye-btn{color:#DBEAFE;display:grid;place-items:center;padding:2px}
 .w-balance-val{font-size:28px;font-weight:900;color:#fff;line-height:1.15;letter-spacing:.3px}
 .w-balance-val span.cur-lbl{font-size:16px;font-weight:800;color:#E2E8F0;margin-right:4px}
 .w-safe-pill{
   margin-top:4px;display:inline-flex;align-items:center;gap:6px;
-  background:rgba(6,15,38,.55);border:1px solid rgba(147,197,253,.28);
+  background:#07122B;border:1px solid #2B4C85;
   color:#E2E8F0;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:10px;
 }
 .w-safe-pill svg.ic{width:14px;height:14px;color:#34D399}
 
-/* Amount Presets Grid */
 .amt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .amt-tile{
   position:relative;height:52px;border-radius:14px;
@@ -195,43 +151,38 @@ textarea.ctrl{min-height:88px;resize:vertical}
   font-size:15px;font-weight:800;color:#E2E8F0;
 }
 .amt-tile.on{
-  background:linear-gradient(180deg,#1E3A8A 0%,#172554 100%);
+  background:#172554;
   border-color:#60A5FA;color:#fff;
-  box-shadow:0 0 0 1px rgba(96,165,250,.25);
 }
 .amt-check{
   position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:99px;
   background:#38BDF8;color:#050914;font-size:11px;font-weight:900;
-  display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.4);
+  display:grid;place-items:center;
 }
 .custom-amt-box{
   background:var(--surface);border:1px solid var(--border-hi);border-radius:14px;
   padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;gap:10px;
 }
-.custom-amt-box input{
-  flex:1;background:none;border:none;outline:none;font-size:15px;font-weight:800;
-}
+.custom-amt-box input{flex:1;background:none;border:none;outline:none;font-size:15px;font-weight:800;text-align:right}
 
 .pay-cta{
   width:100%;height:50px;border-radius:14px;
-  background:linear-gradient(90deg,#1D4ED8 0%,#2563EB 50%,#3B82F6 100%);
+  background:#2563EB;
   color:#fff;font-size:15px;font-weight:900;
   display:flex;align-items:center;justify-content:center;gap:9px;
-  box-shadow:0 8px 22px rgba(37,99,235,.35);
   margin-bottom:18px;
 }
 
-/* History & Security Footer Card */
 .tx-card{
   background:var(--surface);border:1px solid var(--border);border-radius:16px;
   padding:12px 14px;margin-bottom:12px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.tx-amt-pos{font-size:16px;font-weight:900;color:#34D399;white-space:nowrap}
-.tx-amt-neg{font-size:16px;font-weight:900;color:#F87171;white-space:nowrap}
-.tx-meta{text-align:right}
-.tx-meta b{display:block;font-size:14px;font-weight:800}
-.tx-meta small{font-size:12px;color:var(--sub)}
+.tx-amt-pos{font-size:15.5px;font-weight:900;color:#34D399;white-space:nowrap}
+.tx-amt-neg{font-size:15.5px;font-weight:900;color:#F87171;white-space:nowrap}
+.tx-meta{text-align:right;min-width:0}
+.tx-meta b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-meta small{display:block;font-size:12px;color:var(--sub)}
 .tx-ic{
   width:36px;height:36px;border-radius:10px;background:var(--surface-2);
   border:1px solid var(--border);display:grid;place-items:center;color:#60A5FA;flex-shrink:0
@@ -240,6 +191,7 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .security-banner{
   background:var(--surface);border:1px solid var(--border);border-radius:16px;
   padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  text-align:right;
 }
 .security-banner b{display:block;font-size:13.5px;font-weight:800}
 .security-banner small{display:block;font-size:11.5px;color:var(--sub)}
@@ -249,36 +201,29 @@ textarea.ctrl{min-height:88px;resize:vertical}
 }
 .shield-badge svg.ic{width:22px;height:22px}
 
-/* Account Screen (Matches right panel of screenshot) */
 .acct-hero{
-  background:linear-gradient(135deg,#0F1D3B 0%,#0A1224 100%);
+  background:var(--surface);
   border:1px solid var(--border-hi);border-radius:18px;
   padding:14px 16px;margin-bottom:12px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;
 }
-.acct-hero-left{color:var(--sub);font-size:18px}
-.acct-hero-right{display:flex;align-items:center;gap:12px;min-width:0;flex:1;justify-content:flex-end}
+.acct-hero-main{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .acct-hero-text{text-align:right;min-width:0}
 .acct-hero-text h2{font-size:17px;font-weight:900;line-height:1.25}
-.acct-hero-id{font-size:12px;color:var(--sub);margin:2px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vip-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  background:rgba(37,99,235,.22);border:1px solid rgba(96,165,250,.45);
-  color:#93C5FD;font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:99px;
-}
+.acct-hero-id{font-size:12px;color:var(--sub);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 .acct-avatar-wrap{position:relative;width:54px;height:54px;flex-shrink:0}
 .acct-avatar{
   width:54px;height:54px;border-radius:50%;
-  background:linear-gradient(135deg,#2563EB,#1E40AF);border:2px solid #60A5FA;
+  background:#2563EB;border:2px solid #60A5FA;
   display:grid;place-items:center;color:#fff;font-size:20px;font-weight:900;overflow:hidden;
 }
-.acct-avatar img{width:100%;height:100%;object-fit:cover}
 .acct-edit-dot{
   position:absolute;bottom:-1px;left:-1px;width:21px;height:21px;border-radius:50%;
-  background:#2563EB;border:2px solid var(--bg);color:#fff;
+  background:#2563EB;border:2px solid var(--surface);color:#fff;
   display:grid;place-items:center;
 }
 .acct-edit-dot svg.ic{width:11px;height:11px}
+.acct-chevron{color:var(--sub);font-size:18px;font-weight:700;flex-shrink:0}
 
 .acct-menu-stack{display:flex;flex-direction:column;gap:8px}
 .acct-item{
@@ -286,59 +231,58 @@ textarea.ctrl{min-height:88px;resize:vertical}
   padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;
   text-align:right;
 }
-.acct-item-left{display:flex;align-items:center;gap:8px;color:var(--sub)}
-.acct-item-right{display:flex;align-items:center;gap:12px;min-width:0;flex:1;justify-content:flex-end}
-.acct-item-copy{text-align:right}
+.acct-item-main{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.acct-item-copy{text-align:right;min-width:0}
 .acct-item-copy b{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
 .acct-item-copy small{display:block;font-size:12px;color:var(--sub);margin-top:1px}
 .acct-ic-tile{
   width:38px;height:38px;border-radius:11px;background:var(--surface-2);
   border:1px solid var(--border);display:grid;place-items:center;color:#60A5FA;flex-shrink:0;
 }
+.acct-item-trail{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .acct-count-red{
   min-width:20px;height:20px;padding:0 6px;border-radius:99px;
   background:#EF4444;color:#fff;font-size:11.5px;font-weight:900;
   display:grid;place-items:center;
 }
-.acct-item.danger-row{background:rgba(127,29,29,.18);border-color:rgba(239,68,68,.35)}
+.acct-item.danger-row{background:#240D12;border-color:#7F1D1D}
 .acct-item.danger-row b{color:#F87171}
-.acct-item.danger-row .acct-ic-tile{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.35);color:#F87171}
+.acct-item.danger-row .acct-ic-tile{background:#3B1219;border-color:#991B1B;color:#F87171}
 
-/* Home & Catalog */
 .search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0 12px;height:44px;margin-bottom:14px}
 .search-box svg.ic{width:18px;height:18px;color:var(--sub)}
 .search-box input{flex:1;background:none;border:none;outline:none;font-size:13.5px}
-.hero-box{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,#132A5E 0%,#0C162D 100%);margin-bottom:16px}
-.hero-slides{display:flex;transition:transform .45s var(--ease)}
+.hero-box{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#0F1E42;margin-bottom:16px}
+.hero-slides{display:flex;transition:transform .4s ease}
 .hero-slide{min-width:100%;min-height:146px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background-size:cover;background-position:center;position:relative}
 .hero-slide.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(7,11,20,.92) 18%,rgba(7,11,20,.38) 80%)}
-.hero-copy{position:relative;z-index:1;max-width:76%}
+.hero-copy{position:relative;z-index:1;max-width:76%;text-align:right}
 .hero-copy h2{font-size:17.5px;font-weight:900;line-height:1.3}
 .hero-copy p{font-size:12.5px;color:#CBD5E1;margin:4px 0 11px}
-.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;background:var(--gold);color:var(--gold-ink);font-size:12.5px;font-weight:900}
+.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;background:var(--gold-soft);color:var(--gold-ink);font-size:12.5px;font-weight:900}
 .hero-dots{display:flex;justify-content:center;gap:5px;padding-bottom:9px}
-.hero-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.3);transition:width .25s var(--ease),background-color .25s ease}
+.hero-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.3)}
 .hero-dots i.on{width:16px;background:var(--accent-2)}
 .cat-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 @media(min-width:920px){.cat-grid-3{grid-template-columns:repeat(5,1fr)}}
 .cat-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
 .cat-media{position:relative;aspect-ratio:3/4;width:100%;overflow:hidden;background:var(--surface-2)}
 .cat-portrait{width:100%;height:100%;object-fit:cover;display:block}
-.cat-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#16264B,#0D1528);color:var(--gold)}
-.cat-arc{position:absolute;left:-16%;right:-16%;bottom:-24px;height:44px;background:var(--gold);border-radius:50% 50% 0 0;pointer-events:none}
+.cat-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#132347;color:var(--gold-soft)}
+.cat-arc{position:absolute;left:-16%;right:-16%;bottom:-24px;height:44px;background:var(--gold-soft);border-radius:50% 50% 0 0;pointer-events:none}
 .cat-card-body{padding:9px 6px 10px}
 .cat-card-body b{display:block;font-size:12.5px;font-weight:800}
 .cat-card-body small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
 .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
 @media(min-width:920px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
-.prod-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prod-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:right}
 .prod-portrait{aspect-ratio:3/4;width:100%;object-fit:cover;display:block;background:var(--surface-2)}
-.prod-ph{aspect-ratio:3/4;width:100%;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;background:linear-gradient(160deg,#1A2E5C,#0D1528);font-weight:900;font-size:14px}
+.prod-ph{aspect-ratio:3/4;width:100%;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;background:#162954;font-weight:900;font-size:14px}
 .prod-body{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
 .prod-name{font-size:13.5px;font-weight:900;line-height:1.3}
 .prod-sub{font-size:11.5px;color:var(--sub)}
-.prod-price{font-size:14px;font-weight:900;color:var(--gold);margin-top:auto}
-.buy-btn{width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--gold);color:var(--gold-ink);font-size:12.5px;font-weight:900}
+.prod-price{font-size:14px;font-weight:900;color:var(--gold-soft);margin-top:auto}
+.buy-btn{width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--gold-soft);color:var(--gold-ink);font-size:12.5px;font-weight:900}
 
 .sub-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .sub-top h1{flex:1;font-size:17.5px;font-weight:900;text-align:center}
@@ -351,7 +295,7 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .filter-row::-webkit-scrollbar{display:none}
 .filter-row button{padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:800;color:var(--sub);white-space:nowrap}
 .filter-row button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.panel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+.panel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px;text-align:right}
 .w-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
 .w-row:last-child{border-bottom:none}
 .w-row b{display:block;font-size:14px;font-weight:800}
@@ -362,15 +306,14 @@ textarea.ctrl{min-height:88px;resize:vertical}
 .order-row b{display:block;font-size:14px;font-weight:800}
 .order-row small{display:block;font-size:12px;color:var(--sub)}
 .tag{padding:3px 9px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid;white-space:nowrap}
-.t-pend{color:var(--warn);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
-.t-proc{color:var(--accent-2);background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.35)}
-.t-done{color:var(--ok);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
-.t-bad{color:var(--bad);background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+.t-pend{color:var(--warn);background:#261C07;border-color:#78520E}
+.t-proc{color:var(--accent-2);background:#0E2144;border-color:#264F96}
+.t-done{color:var(--ok);background:#09261D;border-color:#13664C}
+.t-bad{color:var(--bad);background:#2B0F14;border-color:#881D2B}
 
-/* Bottom Dock */
 .dock{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
-  background:rgba(9,16,33,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:#081022;
   border-top:1px solid var(--border);
   padding:6px 8px calc(7px + var(--sb));
   display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;
@@ -379,39 +322,39 @@ textarea.ctrl{min-height:88px;resize:vertical}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:3px;padding:6px 4px;border-radius:14px;font-size:11px;font-weight:800;color:var(--sub);
 }
-.dock button svg.ic{width:20px;height:20px;transition:transform .2s var(--ease)}
+.dock button svg.ic{width:20px;height:20px}
 .dock button.on{
   color:#fff;
-  background:radial-gradient(circle at 50% 65%,rgba(37,99,235,.42),rgba(37,99,235,.08) 75%);
+  background:#172B59;
   box-shadow:inset 0 -2px 0 #60A5FA;
 }
-.dock button.on svg.ic{color:#60A5FA;transform:translateY(-1px)}
+.dock button.on svg.ic{color:#60A5FA}
 
-.backdrop{position:fixed;inset:0;background:rgba(2,6,15,.76);z-index:40;opacity:0;pointer-events:none;transition:opacity .24s var(--ease)}
+.backdrop{position:fixed;inset:0;background:rgba(2,6,15,.78);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .backdrop.on{opacity:1;pointer-events:auto}
 .drawer{
   position:fixed;left:50%;bottom:0;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;z-index:41;
-  transform:translate(-50%,102%);transition:transform .3s var(--ease);
+  transform:translate(-50%,102%);transition:transform .24s ease;
   background:var(--surface);border:1px solid var(--border-hi);border-bottom:none;border-radius:20px 20px 0 0;
-  padding:16px 16px calc(22px + var(--sb));
+  padding:16px 16px calc(22px + var(--sb));text-align:right;
 }
 .drawer.on{transform:translate(-50%,0)}
 @media(min-width:920px){
-  .drawer{top:50%;bottom:auto;border-radius:18px;border-bottom:1px solid var(--border-hi);transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .25s var(--ease),opacity .22s ease}
-  .drawer.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+  .drawer{top:50%;bottom:auto;border-radius:18px;border-bottom:1px solid var(--border-hi);transform:translate(-50%,-46%);opacity:0;pointer-events:none}
+  .drawer.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
 }
 .pkg-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
 .pkg-btn{padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);text-align:center}
-.pkg-btn.on{border-color:var(--gold);background:rgba(250,204,21,.1)}
+.pkg-btn.on{border-color:var(--gold-soft);background:#211C09}
 .pkg-btn b{display:block;font-size:13.5px}
-.pkg-btn small{color:var(--gold);font-weight:900;font-size:12.5px}
+.pkg-btn small{color:var(--gold-soft);font-weight:900;font-size:12.5px}
 .sum-line{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:10px;font-size:13.5px}
 .method-pick-btn{
   width:100%;text-align:right;background:var(--bg);border:1px solid var(--border);
   border-radius:13px;padding:11px 12px;margin-bottom:8px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.method-pick-btn.on{border-color:#60A5FA;background:rgba(37,99,235,.14)}
+.method-pick-btn.on{border-color:#60A5FA;background:#12244A}
 .empty-box{text-align:center;color:var(--sub);padding:30px 12px;font-size:13.5px}
 </style>
 </head>
@@ -447,21 +390,21 @@ textarea.ctrl{min-height:88px;resize:vertical}
     <main id="pageHost"></main>
   </div>
   <nav class="dock" id="dock">
-    <button type="button" data-nav="account">
-      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-      <span>حسابي</span>
-    </button>
-    <button type="button" data-nav="orders">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
-      <span>طلباتي</span>
+    <button type="button" data-nav="home">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>الرئيسية</span>
     </button>
     <button type="button" data-nav="wallet">
       <svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>
       <span>المحفظة</span>
     </button>
-    <button type="button" data-nav="home">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-      <span>الرئيسية</span>
+    <button type="button" data-nav="orders">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>طلباتي</span>
+    </button>
+    <button type="button" data-nav="account">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+      <span>حسابي</span>
     </button>
   </nav>
 </section>
@@ -489,6 +432,26 @@ const toMinor = v => {
 const fmtMoney = (minor, cur = "د.ل") => `<span class="num">${((Number(minor) || 0) / 100).toFixed(2)}</span> ${esc(cur)}`;
 const toMs = t => typeof t === "number" ? t : t?.toMillis ? t.toMillis() : (t?.seconds ? t.seconds * 1000 : 0);
 
+function fmtDateSafe(t){
+  const ms = toMs(t);
+  if (!ms) return fdate(t);
+  const d = new Date(ms);
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+const WALLET_CARD_ART = `
+<svg class="w-wallet-svg" viewBox="0 0 132 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="34" y="14" width="64" height="40" rx="8" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="42" y="21" width="22" height="6" rx="3" fill="#93C5FD"/>
+  <rect x="18" y="34" width="88" height="58" rx="14" fill="#0B1938" stroke="#60A5FA" stroke-width="1.5"/>
+  <rect x="74" y="53" width="32" height="22" rx="7" fill="#152A59" stroke="#60A5FA" stroke-width="1.4"/>
+  <circle cx="83" cy="64" r="4" fill="#FACC15"/>
+  <circle cx="101" cy="84" r="15" fill="#EAB308" stroke="#FEF08A" stroke-width="1.3"/>
+  <text x="101" y="88" text-anchor="middle" fill="#1C1905" font-family="Cairo,sans-serif" font-size="10" font-weight="900">د.ل</text>
+</svg>
+`;
+
 const ICONS = {
   search: `<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
   wallet: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h5"/></svg>`,
@@ -499,7 +462,6 @@ const ICONS = {
   eye: `<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
   eyeOff: `<svg class="ic" viewBox="0 0 24 24"><path d="M9.9 4.2A10.7 10.7 0 0 1 12 4c6.4 0 10 8 10 8a17.5 17.5 0 0 1-3.3 4.6"/><path d="M6.6 6.6A17.7 17.7 0 0 0 2 12s3.6 8 10 8a9.9 9.9 0 0 0 4.2-.9"/><path d="m2 2 20 20"/></svg>`,
   pencil: `<svg class="ic" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3Z"/></svg>`,
-  crown: `<svg class="ic" viewBox="0 0 24 24"><path d="m2 7 5 5 5-7 5 7 5-5-2 11H4L2 7Z"/></svg>`,
   user: `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
   orders: `<svg class="ic" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>`,
   bell: `<svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>`,
@@ -590,7 +552,6 @@ const STATE = {
   settings: { currency: "د.ل", paymentMethods: DEF_METHODS, channels: [], support: {} },
   search: "",
   orderFilter: "all",
-  txFilter: "all",
   hideBalance: false,
   selectedTopupMinor: 10000,
   customTopupMode: false,
@@ -1034,7 +995,7 @@ function getAllTransactions(){
     items.push({
       t: toMs(d.createdAt),
       title: d.methodName ? `شحن المحفظة (${d.methodName})` : "شحن المحفظة",
-      sub: `${fdate(d.createdAt)}`,
+      sub: fmtDateSafe(d.createdAt),
       amt: credited,
       pos: true,
       icon: "wallet"
@@ -1044,13 +1005,52 @@ function getAllTransactions(){
     items.push({
       t: toMs(o.createdAt),
       title: `شراء ${o.productName || "منتج"}`,
-      sub: `${fdate(o.createdAt)}`,
+      sub: fmtDateSafe(o.createdAt),
       amt: -Math.abs(Number(o.price ?? o.total ?? 0)),
       pos: false,
       icon: "card"
     });
   });
   return items.sort((a, b) => b.t - a.t);
+}
+
+function syncAmountSelectionUI(){
+  const presets = [2500, 5000, 10000, 20000, 50000];
+  document.querySelectorAll(".amt-tile[data-preset]").forEach(btn => {
+    const m = Number(btn.dataset.preset);
+    const active = !STATE.customTopupMode && STATE.selectedTopupMinor === m;
+    btn.classList.toggle("on", active);
+    const chk = btn.querySelector(".amt-check");
+    if (active && !chk) {
+      const sp = document.createElement("span");
+      sp.className = "amt-check";
+      sp.textContent = "✓";
+      btn.prepend(sp);
+    } else if (!active && chk) {
+      chk.remove();
+    }
+  });
+  const customBtn = document.querySelector(".amt-tile[data-custom]");
+  if (customBtn) {
+    customBtn.classList.toggle("on", STATE.customTopupMode);
+    const chk = customBtn.querySelector(".amt-check");
+    if (STATE.customTopupMode && !chk) {
+      const sp = document.createElement("span");
+      sp.className = "amt-check";
+      sp.textContent = "✓";
+      customBtn.prepend(sp);
+    } else if (!STATE.customTopupMode && chk) {
+      chk.remove();
+    }
+  }
+  const box = $("#customAmtWrap");
+  if (box) {
+    box.classList.toggle("hidden", !STATE.customTopupMode);
+    if (STATE.customTopupMode) {
+      const inp = $("#customTopupInp");
+      if (inp && document.activeElement !== inp) inp.value = STATE.customTopupVal;
+    }
+  }
 }
 
 function viewWallet(){
@@ -1076,10 +1076,7 @@ function viewWallet(){
     </div>
 
     <div class="w-balance-card">
-      <div class="w-balance-art">
-        ${ICONS.wallet}
-        <span class="w-coin-tag num">د.ل</span>
-      </div>
+      ${WALLET_CARD_ART}
       <div class="w-balance-info">
         <div class="w-balance-top">
           <button type="button" class="eye-btn" id="toggleBalBtn" aria-label="إظهار أو إخفاء الرصيد">
@@ -1108,25 +1105,23 @@ function viewWallet(){
     <div class="amt-grid">
       ${presets.map(([minor, lbl]) => {
         const isSel = !STATE.customTopupMode && STATE.selectedTopupMinor === minor;
-        return `<button type="button" class="amt-tile ${isSel ? "on" : ""}" onclick="pickPresetAmount(${minor})">
+        return `<button type="button" class="amt-tile ${isSel ? "on" : ""}" data-preset="${minor}">
           ${isSel ? `<span class="amt-check">✓</span>` : ""}
           <span class="num">${lbl}</span>
           <span>${cur}</span>
         </button>`;
       }).join("")}
-      <button type="button" class="amt-tile ${STATE.customTopupMode ? "on" : ""}" onclick="pickCustomAmount()">
+      <button type="button" class="amt-tile ${STATE.customTopupMode ? "on" : ""}" data-custom="1">
         ${STATE.customTopupMode ? `<span class="amt-check">✓</span>` : ""}
         ${ICONS.pencil}
         <span>مبلغ مخصص</span>
       </button>
     </div>
 
-    ${STATE.customTopupMode ? `
-      <div class="custom-amt-box">
-        <input id="customTopupInp" type="number" step="0.01" min="1" placeholder="أدخل المبلغ بالـ ${cur}" value="${esc(STATE.customTopupVal)}">
-        <span style="color:var(--sub);font-weight:800">${cur}</span>
-      </div>
-    ` : ""}
+    <div id="customAmtWrap" class="custom-amt-box ${STATE.customTopupMode ? "" : "hidden"}">
+      <input id="customTopupInp" type="number" step="0.01" min="1" placeholder="أدخل المبلغ بالـ ${cur}" value="${esc(STATE.customTopupVal)}">
+      <span style="color:var(--sub);font-weight:800">${cur}</span>
+    </div>
 
     <button type="button" class="pay-cta" id="proceedPayBtn">
       <span>←</span>
@@ -1147,7 +1142,7 @@ function viewWallet(){
         <div class="${x.pos ? "tx-amt-pos" : "tx-amt-neg"} num">
           ${x.pos ? "+" : "−"}${((Math.abs(x.amt)) / 100).toFixed(2)} ${cur}
         </div>
-        <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
           <div class="tx-meta">
             <b>${esc(x.title)}</b>
             <small class="num">${esc(x.sub)}</small>
@@ -1171,6 +1166,23 @@ function bindWallet(){
   const eyeBtn = $("#toggleBalBtn");
   if (eyeBtn) eyeBtn.onclick = () => { STATE.hideBalance = !STATE.hideBalance; render(); };
 
+  document.querySelectorAll(".amt-tile[data-preset]").forEach(btn => {
+    btn.onclick = () => {
+      STATE.customTopupMode = false;
+      STATE.selectedTopupMinor = Number(btn.dataset.preset);
+      syncAmountSelectionUI();
+    };
+  });
+
+  const customBtn = document.querySelector(".amt-tile[data-custom]");
+  if (customBtn) {
+    customBtn.onclick = () => {
+      STATE.customTopupMode = true;
+      syncAmountSelectionUI();
+      setTimeout(() => document.getElementById("customTopupInp")?.focus(), 20);
+    };
+  }
+
   const cInp = $("#customTopupInp");
   if (cInp) {
     cInp.oninput = () => { STATE.customTopupVal = cInp.value; };
@@ -1185,17 +1197,6 @@ function bindWallet(){
     };
   }
 }
-
-window.pickPresetAmount = minor => {
-  STATE.customTopupMode = false;
-  STATE.selectedTopupMinor = minor;
-  render();
-};
-window.pickCustomAmount = () => {
-  STATE.customTopupMode = true;
-  render();
-  setTimeout(() => document.getElementById("customTopupInp")?.focus(), 40);
-};
 
 function viewOrders(){
   const cur = curCurrency();
@@ -1227,8 +1228,8 @@ function viewOrders(){
       return `<button type="button" class="order-row" onclick="openOrderDrawer('${o.id}')">
         <div>
           <b>${esc(o.productName || "طلب")}</b>
-          <small>${o.optionLabel ? esc(o.optionLabel) + " · " : ""}#${esc(o.no || o.id.slice(0, 6))}</small>
-          <small>${fdate(o.createdAt)} · ${fmtMoney(amt, cur)}</small>
+          <small>${o.optionLabel ? esc(o.optionLabel) + " · " : ""}#<span class="num">${esc(o.no || o.id.slice(0, 6))}</span></small>
+          <small><span class="num">${esc(fmtDateSafe(o.createdAt))}</span> · ${fmtMoney(amt, cur)}</small>
         </div>
         <span class="tag ${cls}">${txt}</span>
       </button>`;
@@ -1254,86 +1255,85 @@ function viewAccountSub(sub){
       </div>
 
       <div class="acct-hero" onclick="location.hash='#account/info'">
-        <div class="acct-hero-left">‹</div>
-        <div class="acct-hero-right">
-          <div class="acct-hero-text">
-            <h2>${esc(m.name || "مستخدم")}</h2>
-            <div class="acct-hero-id num">${esc(m.email || m.short || "")}</div>
-            <span class="vip-pill">${ICONS.crown} <span>مستخدم مميز</span></span>
-          </div>
+        <div class="acct-hero-main">
           <div class="acct-avatar-wrap">
             <div class="acct-avatar">${esc(initial)}</div>
             <span class="acct-edit-dot">${ICONS.pencil}</span>
           </div>
+          <div class="acct-hero-text">
+            <h2>${esc(m.name || "مستخدم")}</h2>
+            <div class="acct-hero-id num">${esc(m.email || m.short || "")}</div>
+          </div>
         </div>
+        <div class="acct-chevron">‹</div>
       </div>
 
       <div class="acct-menu-stack">
         <button type="button" class="acct-item" onclick="location.hash='#account/info'">
-          <div class="acct-item-left"><span>‹</span></div>
-          <div class="acct-item-right">
-            <div class="acct-item-copy"><b>معلومات الحساب</b><small>عرض وتعديل بياناتك الشخصية</small></div>
+          <div class="acct-item-main">
             <div class="acct-ic-tile">${ICONS.user}</div>
+            <div class="acct-item-copy"><b>معلومات الحساب</b><small>عرض وتعديل بياناتك الشخصية</small></div>
           </div>
+          <div class="acct-item-trail"><span class="acct-chevron">‹</span></div>
         </button>
 
         <button type="button" class="acct-item" onclick="location.hash='#wallet'">
-          <div class="acct-item-left"><span>‹</span></div>
-          <div class="acct-item-right">
-            <div class="acct-item-copy"><b>المحفظة</b><small>إدارة رصيدك وعملياتك المالية</small></div>
+          <div class="acct-item-main">
             <div class="acct-ic-tile">${ICONS.wallet}</div>
+            <div class="acct-item-copy"><b>المحفظة</b><small>إدارة رصيدك وعملياتك المالية</small></div>
           </div>
+          <div class="acct-item-trail"><span class="acct-chevron">‹</span></div>
         </button>
 
         <button type="button" class="acct-item" onclick="location.hash='#orders'">
-          <div class="acct-item-left"><span>‹</span></div>
-          <div class="acct-item-right">
-            <div class="acct-item-copy"><b>طلباتي</b><small>متابعة جميع طلباتك</small></div>
+          <div class="acct-item-main">
             <div class="acct-ic-tile">${ICONS.orders}</div>
+            <div class="acct-item-copy"><b>طلباتي</b><small>متابعة جميع طلباتك</small></div>
           </div>
+          <div class="acct-item-trail"><span class="acct-chevron">‹</span></div>
         </button>
 
         <button type="button" class="acct-item" onclick="location.hash='#wallet'">
-          <div class="acct-item-left"><span>‹</span></div>
-          <div class="acct-item-right">
-            <div class="acct-item-copy"><b>طرق الدفع</b><small>إدارة طرق الدفع الخاصة بك</small></div>
+          <div class="acct-item-main">
             <div class="acct-ic-tile">${ICONS.card}</div>
+            <div class="acct-item-copy"><b>طرق الدفع</b><small>إدارة طرق الدفع الخاصة بك</small></div>
           </div>
+          <div class="acct-item-trail"><span class="acct-chevron">‹</span></div>
         </button>
 
         <button type="button" class="acct-item" onclick="location.hash='#orders'">
-          <div class="acct-item-left">
-            ${unreadNotif > 0 ? `<span class="acct-count-red">${unreadNotif}</span>` : ""}
-            <span>‹</span>
-          </div>
-          <div class="acct-item-right">
-            <div class="acct-item-copy"><b>الإشعارات</b><small>إعدادات الإشعارات والتنبيهات</small></div>
+          <div class="acct-item-main">
             <div class="acct-ic-tile">${ICONS.bell}</div>
+            <div class="acct-item-copy"><b>الإشعارات</b><small>إعدادات الإشعارات والتنبيهات</small></div>
+          </div>
+          <div class="acct-item-trail">
+            ${unreadNotif > 0 ? `<span class="acct-count-red">${unreadNotif}</span>` : ""}
+            <span class="acct-chevron">‹</span>
           </div>
         </button>
 
         <button type="button" class="acct-item" onclick="location.hash='#account/security'">
-          <div class="acct-item-left"><span>‹</span></div>
-          <div class="acct-item-right">
-            <div class="acct-item-copy"><b>الأمان والخصوصية</b><small>حماية حسابك وبياناتك</small></div>
+          <div class="acct-item-main">
             <div class="acct-ic-tile">${ICONS.shield}</div>
+            <div class="acct-item-copy"><b>الأمان والخصوصية</b><small>حماية حسابك وبياناتك</small></div>
           </div>
+          <div class="acct-item-trail"><span class="acct-chevron">‹</span></div>
         </button>
 
         <button type="button" class="acct-item" onclick="location.hash='#account/support'">
-          <div class="acct-item-left"><span>‹</span></div>
-          <div class="acct-item-right">
-            <div class="acct-item-copy"><b>الدعم والمساعدة</b><small>تواصل معنا في أي وقت</small></div>
+          <div class="acct-item-main">
             <div class="acct-ic-tile">${ICONS.support}</div>
+            <div class="acct-item-copy"><b>الدعم والمساعدة</b><small>تواصل معنا في أي وقت</small></div>
           </div>
+          <div class="acct-item-trail"><span class="acct-chevron">‹</span></div>
         </button>
 
         <button type="button" class="acct-item danger-row" onclick="doLogout()">
-          <div class="acct-item-left"><span>‹</span></div>
-          <div class="acct-item-right">
-            <div class="acct-item-copy"><b>تسجيل الخروج</b></div>
+          <div class="acct-item-main">
             <div class="acct-ic-tile">${ICONS.logout}</div>
+            <div class="acct-item-copy"><b>تسجيل الخروج</b></div>
           </div>
+          <div class="acct-item-trail"><span class="acct-chevron">‹</span></div>
         </button>
       </div>
     `;
@@ -1519,7 +1519,7 @@ window.openMethodPickerDrawer = amountMinor => {
 
     openDrawer(`
       <h3 style="margin-bottom:4px">اختر طريقة الدفع</h3>
-      <p style="font-size:12.5px;color:var(--sub);margin-bottom:10px">المبلغ المختار: <b style="color:var(--gold)">${fmtMoney(amountMinor, cur)}</b></p>
+      <p style="font-size:12.5px;color:var(--sub);margin-bottom:10px">المبلغ المختار: <b style="color:var(--accent-2)">${fmtMoney(amountMinor, cur)}</b></p>
       <div id="methodListBox">
         ${methods.map(m => `
           <button type="button" class="method-pick-btn ${m.id === chosenId ? "on" : ""}" data-mid="${esc(m.id)}">
@@ -1582,7 +1582,7 @@ window.openTopupDrawer = (encodedId, presetMinor = 0) => {
           <div id="depPrev" style="margin-top:6px"></div>
         </div>
       ` : ""}
-      <button class="act-btn gold" id="depSubmit" type="submit">إرسال طلب الشحن</button>
+      <button class="pay-cta" style="margin-bottom:0" id="depSubmit" type="submit">إرسال طلب الشحن</button>
     </form>
   `);
 
@@ -1671,9 +1671,9 @@ window.openProductDrawer = pid => {
     ${p.needsInput ? `<div class="field"><label>${esc(p.inputLabel)}</label><input class="ctrl" id="ordInp" placeholder="أدخل البيانات المطلوبة" maxlength="120"></div>` : ""}
     <div class="sum-line">
       <span>رصيد المحفظة: ${fmtMoney(walletBalance(), cur)}</span>
-      <b id="ordTotal" style="color:var(--gold)">${!hasMultiplePackages && initialPrice > 0 ? fmtMoney(initialPrice, cur) : "—"}</b>
+      <b id="ordTotal" style="color:var(--accent-2)">${!hasMultiplePackages && initialPrice > 0 ? fmtMoney(initialPrice, cur) : "—"}</b>
     </div>
-    <button type="button" class="act-btn gold" id="ordConfirm">تأكيد الشراء</button>
+    <button type="button" class="pay-cta" style="margin-bottom:0" id="ordConfirm">تأكيد الشراء</button>
   `);
 
   document.querySelectorAll("#pkgBox .pkg-btn").forEach(btn => {
@@ -1744,7 +1744,7 @@ window.openOrderDrawer = oid => {
     <div class="sum-line"><span>رقم الطلب</span><b class="num">#${esc(o.no || o.id.slice(0, 6))}</b></div>
     ${o.optionLabel ? `<div class="sum-line"><span>الباقة</span><b>${esc(o.optionLabel)}</b></div>` : ""}
     ${o.input ? `<div class="sum-line"><span>البيانات</span><b>${esc(o.input)}</b></div>` : ""}
-    <div class="sum-line"><span>المبلغ</span><b style="color:var(--gold)">${fmtMoney(amt, curCurrency())}</b></div>
+    <div class="sum-line"><span>المبلغ</span><b style="color:var(--accent-2)">${fmtMoney(amt, curCurrency())}</b></div>
     ${deliv ? `<div class="panel-card" style="white-space:pre-line"><b>بيانات التسليم:</b>\n${esc(deliv)}</div>` : ""}
   `);
 };
@@ -1756,8 +1756,7 @@ onAuthStateChanged(auth, async u => {
   const sp = $("#splash");
   if (sp) {
     sp.style.opacity = 0;
-    sp.style.transform = "scale(1.03)";
-    setTimeout(() => sp.remove(), 380);
+    setTimeout(() => sp.remove(), 320);
   }
   if (!u) {
     $("#authView").classList.remove("hidden");
