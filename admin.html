@@ -3,26 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#080B12">
+<meta name="theme-color" content="#070B14">
 <meta name="robots" content="noindex">
 <title>مركز إدارة TOKYO</title>
+<link rel="icon" type="image/png" href="tokyo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap">
 <style>
 :root{
-  --bg:#080B12;
-  --panel:#101522;
-  --panel-2:#161D2F;
-  --panel-3:#1E273E;
-  --border:#232E47;
-  --border-hi:#3B4E78;
-  --emerald:#10B981;
-  --emerald-2:#34D399;
-  --amber:#F59E0B;
-  --indigo:#6366F1;
-  --rose:#F43F5E;
-  --ink:#F8FAFC;
+  --bg:#070B14;
+  --panel:#0E1526;
+  --panel-2:#141E36;
+  --panel-3:#1A2744;
+  --border:#1F2D4A;
+  --border-hi:#2F4D85;
+  --accent:#2563EB;
+  --accent-2:#60A5FA;
+  --gold:#FACC15;
+  --gold-ink:#090D16;
+  --ok:#10B981;
+  --warn:#F59E0B;
+  --bad:#EF4444;
+  --ink:#F1F5FF;
   --sub:#94A3B8;
   --muted:#64748B;
   --safe-b:env(safe-area-inset-bottom,0px)
@@ -50,12 +53,13 @@ a{color:inherit;text-decoration:none}
   padding:12px 16px;margin-bottom:14px
 }
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.logo-hex{
-  width:42px;height:42px;border-radius:13px;
-  background:linear-gradient(135deg,#10B981,#059669);
-  color:#04130D;font-weight:900;font-size:17px;
-  display:grid;place-items:center;flex-shrink:0
+.logo-mark{
+  width:42px;height:42px;border-radius:50%;
+  background:#1D4ED8;border:2px solid #3B82F6;
+  color:#fff;font-weight:900;font-size:17px;
+  display:grid;place-items:center;flex-shrink:0;overflow:hidden
 }
+.logo-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h1{font-size:17px;font-weight:900;line-height:1.2}
 .brand small{display:block;font-size:11.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
@@ -69,9 +73,9 @@ a{color:inherit;text-decoration:none}
 }
 .kpi span{font-size:12px;color:var(--sub);font-weight:700}
 .kpi b{font-size:20px;font-weight:900}
-.kpi.k-em b{color:var(--emerald-2)}
-.kpi.k-am b{color:var(--amber)}
-.kpi.k-in b{color:#818CF8}
+.kpi.k-gold b{color:var(--gold)}
+.kpi.k-warn b{color:var(--warn)}
+.kpi.k-blue b{color:var(--accent-2)}
 
 /* Navigation Pills */
 .nav-bar{
@@ -85,9 +89,9 @@ a{color:inherit;text-decoration:none}
   font-size:13.5px;font-weight:800;color:var(--sub);
   display:inline-flex;align-items:center;gap:7px;transition:.15s
 }
-.nav-bar button.on{background:var(--emerald);color:#04130D}
+.nav-bar button.on{background:var(--accent);color:#fff}
 .nav-bar .dot-cnt{
-  background:rgba(0,0,0,.22);padding:1px 7px;border-radius:99px;font-size:11px;font-weight:900
+  background:rgba(0,0,0,.28);color:var(--gold);padding:1px 7px;border-radius:99px;font-size:11px;font-weight:900
 }
 
 /* Grid & Cards */
@@ -121,24 +125,25 @@ a{color:inherit;text-decoration:none}
   padding:6px 13px;border-radius:10px;font-size:12.5px;font-weight:800;
   background:var(--panel);border:1px solid var(--border);color:var(--sub)
 }
-.filter-pills button.on{background:var(--panel-3);border-color:var(--emerald);color:var(--emerald-2)}
+.filter-pills button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* Badges & Buttons */
-.pill{padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid;white-space:nowrap}
-.p-ok{color:var(--emerald-2);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
-.p-warn{color:var(--amber);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
-.p-info{color:#A5B4FC;background:rgba(99,102,241,.14);border-color:rgba(99,102,241,.38)}
-.p-bad{color:#FDA4AF;background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.35)}
+.pill,.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid;white-space:nowrap}
+.p-ok,.b-done{color:#34D399;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
+.p-warn,.b-pend{color:var(--gold);background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.35)}
+.p-info,.b-proc{color:var(--accent-2);background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.38)}
+.p-bad,.b-canc{color:#FCA5A5;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   padding:8px 14px;border-radius:11px;font-size:13px;font-weight:800;transition:.15s
 }
 .btn.full{width:100%;padding:12px}
-.btn-em{background:var(--emerald);color:#04130D}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-gold{background:var(--gold);color:var(--gold-ink)}
 .btn-sec{background:var(--panel-2);border:1px solid var(--border-hi);color:var(--ink)}
-.btn-warn{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);color:var(--amber)}
-.btn-bad{background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.4);color:#FDA4AF}
+.btn-warn{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);color:var(--warn)}
+.btn-bad{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.4);color:#FCA5A5}
 .btn[disabled]{opacity:.5;pointer-events:none}
 
 /* Forms & Modal */
@@ -148,13 +153,13 @@ a{color:inherit;text-decoration:none}
   width:100%;background:var(--bg);border:1px solid var(--border);
   border-radius:11px;padding:10px 12px;font-size:14px;outline:none
 }
-.inp:focus{border-color:var(--emerald)}
+.inp:focus{border-color:var(--accent-2)}
 textarea.inp{min-height:82px;resize:vertical}
 .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chk-line{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;margin-bottom:11px;cursor:pointer}
-.chk-line input{width:19px;height:19px;accent-color:var(--emerald)}
+.chk-line input{width:19px;height:19px;accent-color:var(--accent)}
 
-.modal-bg{position:fixed;inset:0;background:rgba(3,5,10,.78);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.modal-bg{position:fixed;inset:0;background:rgba(2,6,15,.76);z-index:40;opacity:0;pointer-events:none;transition:.2s}
 .modal-bg.on{opacity:1;pointer-events:auto}
 .modal{
   position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:94%;max-width:560px;
@@ -172,11 +177,11 @@ textarea.inp{min-height:82px;resize:vertical}
   font-weight:800;font-size:13.5px;transition:.25s;max-width:92%;text-align:center
 }
 #toast.on{transform:translate(-50%,0)}
-#toast.e{background:#2A0D16;border-color:var(--rose);color:#FECDD3}
-#toast.s{background:#09291E;border-color:var(--emerald);color:#A7F3D0}
+#toast.e{background:#2A0D16;border-color:var(--bad);color:#FECDD3}
+#toast.s{background:#09291E;border-color:var(--ok);color:#A7F3D0}
 
 .auth-wrap{max-width:410px;margin:64px auto;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center}
-.auth-wrap .logo-hex{width:58px;height:58px;font-size:22px;margin:0 auto 12px}
+.auth-wrap .logo-mark{width:64px;height:64px;font-size:24px;margin:0 auto 12px}
 .empty{text-align:center;color:var(--sub);padding:34px 12px;background:var(--panel);border:1px dashed var(--border);border-radius:16px}
 .kv-line{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .kv-line:last-child{border-bottom:none}
@@ -188,19 +193,19 @@ textarea.inp{min-height:82px;resize:vertical}
 
 <div class="app-frame">
   <section id="login" class="auth-wrap hidden">
-    <div class="logo-hex">TK</div>
+    <div class="logo-mark" data-tk-badge>to</div>
     <h2 style="margin-bottom:6px">مركز إدارة TOKYO</h2>
     <p style="font-size:13px;color:var(--sub);margin-bottom:16px">سجّل الدخول بحساب الإدارة</p>
     <form id="lf">
       <div class="fld"><input class="inp" id="lE" type="email" placeholder="البريد الإلكتروني" dir="ltr" required></div>
       <div class="fld"><input class="inp" id="lP" type="password" placeholder="كلمة المرور" required></div>
-      <button class="btn btn-em full" id="lB">دخول لوحة التحكم</button>
+      <button class="btn btn-primary full" id="lB">دخول لوحة التحكم</button>
     </form>
-    <p id="lErr" style="color:#FDA4AF;margin-top:10px;font-size:13px;font-weight:700"></p>
+    <p id="lErr" style="color:#FCA5A5;margin-top:10px;font-size:13px;font-weight:700"></p>
   </section>
 
   <section id="noadmin" class="auth-wrap hidden">
-    <div class="logo-hex">TK</div>
+    <div class="logo-mark" data-tk-badge>to</div>
     <h2 style="margin-bottom:8px">لا توجد صلاحية إدارة</h2>
     <p style="color:var(--sub);font-size:13.5px;margin-bottom:16px">حسابك لا يملك رتبة <b>admin</b> في قاعدة البيانات.</p>
     <button class="btn btn-sec full" id="out2">تسجيل الخروج</button>
@@ -209,7 +214,7 @@ textarea.inp{min-height:82px;resize:vertical}
   <section id="panel" class="hidden">
     <header class="topbar">
       <div class="brand">
-        <div class="logo-hex">TK</div>
+        <div class="logo-mark" data-tk-badge>to</div>
         <div style="min-width:0">
           <h1>مركز إدارة TOKYO</h1>
           <small id="who"></small>
@@ -217,7 +222,7 @@ textarea.inp{min-height:82px;resize:vertical}
       </div>
       <div class="top-actions">
         <button class="btn btn-sec" id="refreshBtn" title="تحديث البيانات">تحديث</button>
-        <a class="btn btn-em" href="index.html">المتجر</a>
+        <a class="btn btn-gold" href="index.html">المتجر</a>
         <button class="btn btn-bad" id="out">خروج</button>
       </div>
     </header>
@@ -245,6 +250,16 @@ const $ = s => document.querySelector(s);
 const scr = id => document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== id));
 const fmtMoney = (minor, cur = "د.ل") => `<span class="num">${((Number(minor) || 0) / 100).toFixed(2)}</span> ${esc(cur)}`;
 const toMinor = v => Math.round(parseFloat(String(v || "0").replace(",", ".")) * 100);
+
+function applyBrandMark() {
+  document.querySelectorAll("[data-tk-badge]").forEach(box => {
+    const img = new Image();
+    img.src = "tokyo-mark.png";
+    img.alt = "TOKYO";
+    img.onload = () => { box.innerHTML = ""; box.appendChild(img); };
+  });
+}
+applyBrandMark();
 
 function openModal(html) {
   $("#sh").innerHTML = html;
@@ -280,7 +295,6 @@ async function runAction(btn, fn) {
   }
 }
 
-/* ضغط ذكي للصورة لضمان حجم صغير أقل من 180KB يقبل الحفظ في Firestore فوراً */
 function toSafeDataUrl(file, maxW = 900, maxH = 520, quality = 0.68) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -295,7 +309,7 @@ function toSafeDataUrl(file, maxW = 900, maxH = 520, quality = 0.68) {
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#0B1220";
+      ctx.fillStyle = "#070B14";
       ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
 
@@ -436,7 +450,6 @@ async function savePaymentMethodsToDb() {
 const catName = id => D.cats.find(c => c.id === id)?.name || "بدون قسم";
 
 const V = {
-  /* 1. إدارة طرق الدفع والشحن */
   payments() {
     return `
       <div class="toolbar">
@@ -444,7 +457,7 @@ const V = {
           <b style="font-size:15px">طرق شحن المحفظة الموحدة</b>
           <div style="font-size:12.5px;color:var(--sub)">أضف صوراً وأرقام تحويل، فعّل أو أوقف أي طريقة، وحدد نسبة العمولة %</div>
         </div>
-        <button class="btn btn-em" onclick="pmEdit()">+ إضافة طريقة دفع</button>
+        <button class="btn btn-gold" onclick="pmEdit()">+ إضافة طريقة دفع</button>
       </div>
 
       ${D.paymentMethods.length ? `<div class="grid-cards">${D.paymentMethods.map((m, idx) => `
@@ -458,7 +471,7 @@ const V = {
                 <h3>${esc(m.name)}</h3>
                 <div class="item-meta">الرقم/الحساب: <b class="num">${esc(m.account || "غير محدد")}</b></div>
                 <div class="item-meta">
-                  العمولة: <b class="num" style="color:${m.feePercent > 0 ? "var(--amber)" : "var(--emerald-2)"}">${m.feePercent}%</b>
+                  العمولة: <b class="num" style="color:${m.feePercent > 0 ? "var(--gold)" : "var(--accent-2)"}">${m.feePercent}%</b>
                   · ${m.requiresReceipt ? "يتطلب صورة إيصال" : "بدون صورة إيصال"}
                 </div>
               </div>
@@ -468,7 +481,7 @@ const V = {
           </div>
           <div class="item-actions">
             <button class="btn btn-sec" onclick="pmEdit(${idx})">تعديل</button>
-            <button class="btn ${m.active ? "btn-warn" : "btn-em"}" onclick="pmToggle(${idx})">${m.active ? "إقفال" : "تفعيل"}</button>
+            <button class="btn ${m.active ? "btn-warn" : "btn-primary"}" onclick="pmToggle(${idx})">${m.active ? "إقفال" : "تفعيل"}</button>
             <button class="btn btn-bad" onclick="pmDel(${idx})">حذف</button>
           </div>
         </div>
@@ -476,7 +489,6 @@ const V = {
     `;
   },
 
-  /* 2. الإيداعات */
   deposits() {
     const list = D.deposits.filter(d => dfil === "all" || (d.status || "pending") === dfil);
     return `
@@ -503,14 +515,14 @@ const V = {
               </div>
               <div style="margin-top:10px;background:var(--bg);padding:10px;border-radius:12px">
                 <div class="kv-line"><span>المبلغ المحوّل:</span><b>${fmtMoney(gross)}</b></div>
-                ${fee > 0 ? `<div class="kv-line"><span>العمولة (${d.feePercent || 0}%):</span><b style="color:var(--amber)">− ${fmtMoney(fee)}</b></div>` : ""}
-                <div class="kv-line"><span>الصافي للمحفظة:</span><b style="color:var(--emerald-2)">${fmtMoney(net)}</b></div>
+                ${fee > 0 ? `<div class="kv-line"><span>العمولة (${d.feePercent || 0}%):</span><b style="color:var(--warn)">− ${fmtMoney(fee)}</b></div>` : ""}
+                <div class="kv-line"><span>الصافي للمحفظة:</span><b style="color:var(--gold)">${fmtMoney(net)}</b></div>
                 ${d.reference ? `<div class="kv-line"><span>المرجع/الرقم:</span><b class="num">${esc(d.reference)}</b></div>` : ""}
               </div>
               ${receipt && receipt.startsWith("data:") ? `<img class="prev-img" src="${esc(receipt)}" alt="إيصال">` : ""}
             </div>
             <div class="item-actions">
-              ${st !== "approved" ? `<button class="btn btn-em" onclick="depApprove('${d.id}','${esc(d.userId || "")}',${net})">اعتماد وإضافة ${fmtMoney(net)}</button>` : ""}
+              ${st !== "approved" ? `<button class="btn btn-primary" onclick="depApprove('${d.id}','${esc(d.userId || "")}',${net})">اعتماد وإضافة ${fmtMoney(net)}</button>` : ""}
               ${st !== "rejected" ? `<button class="btn btn-bad" onclick="depReject('${d.id}')">رفض</button>` : ""}
             </div>
           </div>
@@ -519,7 +531,6 @@ const V = {
     `;
   },
 
-  /* 3. الطلبات */
   orders() {
     const list = D.orders.filter(o => ofil === "all" || (o.status || o.payment?.status || "pending") === ofil);
     return `
@@ -542,13 +553,13 @@ const V = {
                 <span class="pill ${st === "done" ? "p-ok" : st === "cancelled" ? "p-bad" : "p-warn"}">${st === "done" ? "مكتمل" : st === "cancelled" ? "ملغي" : "قيد التنفيذ"}</span>
               </div>
               <div style="margin-top:10px;background:var(--bg);padding:10px;border-radius:12px">
-                <div class="kv-line"><span>المبلغ:</span><b style="color:var(--emerald-2)">${fmtMoney(amt)}</b></div>
+                <div class="kv-line"><span>المبلغ:</span><b style="color:var(--gold)">${fmtMoney(amt)}</b></div>
                 ${o.input ? `<div class="kv-line"><span>بيانات الحساب:</span><b class="num">${esc(o.input)}</b></div>` : ""}
                 ${(o.delivery || o.deliveryText) ? `<div class="kv-line"><span>التسليم:</span><b>${esc(o.delivery || o.deliveryText)}</b></div>` : ""}
               </div>
             </div>
             <div class="item-actions">
-              <button class="btn btn-em" onclick="oDeliver('${o.id}')">تسليم وإكمال</button>
+              <button class="btn btn-primary" onclick="oDeliver('${o.id}')">تسليم وإكمال</button>
               ${st !== "cancelled" ? `<button class="btn btn-bad" onclick="oCancel('${o.id}')">إلغاء</button>` : ""}
             </div>
           </div>
@@ -557,7 +568,6 @@ const V = {
     `;
   },
 
-  /* 4. المنتجات */
   products() {
     const q = pq.trim().toLowerCase();
     const list = D.products.filter(p =>
@@ -573,7 +583,7 @@ const V = {
             ${D.cats.map(c => `<option value="${esc(c.id)}" ${pcf === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
           </select>
         </div>
-        <button class="btn btn-em" onclick="pEdit()">+ منتج جديد</button>
+        <button class="btn btn-gold" onclick="pEdit()">+ منتج جديد</button>
       </div>
 
       ${list.length ? `<div class="grid-cards">${list.map(p => `
@@ -584,7 +594,7 @@ const V = {
             </div>
             <div class="item-info">
               <h3>${esc(p.name)}</h3>
-              <div class="item-meta">القسم: ${esc(catName(p.categoryId))} · السعر: <b>${fmtMoney(p.price)}</b></div>
+              <div class="item-meta">القسم: ${esc(catName(p.categoryId))} · السعر: <b style="color:var(--gold)">${fmtMoney(p.price)}</b></div>
               <div class="item-meta">${p.published !== false ? "منشور" : "مخفي"} · ${p.available !== false ? "متوفر" : "غير متوفر"}</div>
             </div>
             <span class="pill ${p.published !== false ? "p-ok" : "p-bad"}">${p.published !== false ? "ظاهر" : "مخفي"}</span>
@@ -599,12 +609,11 @@ const V = {
     `;
   },
 
-  /* 5. الأقسام */
   cats() {
     return `
       <div class="toolbar">
         <b>الأقسام الرئيسية في المتجر</b>
-        <button class="btn btn-em" onclick="cEdit()">+ قسم جديد</button>
+        <button class="btn btn-gold" onclick="cEdit()">+ قسم جديد</button>
       </div>
       ${D.cats.length ? `<div class="grid-cards">${D.cats.map(c => {
         const count = D.products.filter(p => p.categoryId === c.id).length;
@@ -628,12 +637,11 @@ const V = {
     `;
   },
 
-  /* 6. البنرات */
   banners() {
     return `
       <div class="toolbar">
         <b>البنرات الإعلانية</b>
-        <button class="btn btn-em" onclick="bEdit()">+ بنر جديد</button>
+        <button class="btn btn-gold" onclick="bEdit()">+ بنر جديد</button>
       </div>
       ${D.banners.length ? `<div class="grid-cards">${D.banners.map(b => `
         <div class="item-card">
@@ -658,7 +666,6 @@ const V = {
     `;
   },
 
-  /* 7. التذاكر */
   tickets() {
     const list = D.tickets.filter(t => kfil === "all" || (t.status || "open") === kfil);
     return `
@@ -680,10 +687,10 @@ const V = {
                 <span class="pill ${st === "closed" ? "p-ok" : "p-warn"}">${st === "closed" ? "مغلقة" : "مفتوحة"}</span>
               </div>
               <div style="margin-top:8px;background:var(--bg);padding:9px;border-radius:11px;font-size:13px">${esc(t.message || "")}</div>
-              ${t.reply ? `<div style="margin-top:6px;background:rgba(16,185,129,.1);padding:8px 10px;border-radius:10px;font-size:13px"><b>الرد:</b> ${esc(t.reply)}</div>` : ""}
+              ${t.reply ? `<div style="margin-top:6px;background:rgba(37,99,235,.15);padding:8px 10px;border-radius:10px;font-size:13px"><b>الرد:</b> ${esc(t.reply)}</div>` : ""}
             </div>
             <div class="item-actions">
-              <button class="btn btn-em" onclick="tReply('${t.id}')">${t.reply ? "تعديل الرد" : "رد على التذكرة"}</button>
+              <button class="btn btn-primary" onclick="tReply('${t.id}')">${t.reply ? "تعديل الرد" : "رد على التذكرة"}</button>
               ${st !== "closed" ? `<button class="btn btn-sec" onclick="tClose('${t.id}')">إغلاق</button>` : ""}
             </div>
           </div>
@@ -692,7 +699,6 @@ const V = {
     `;
   },
 
-  /* 8. المستخدمون */
   users() {
     const q = uq.trim().toLowerCase();
     const list = D.users.filter(u =>
@@ -709,12 +715,12 @@ const V = {
               <div class="item-info">
                 <h3>${esc(u.name || "بدون اسم")}</h3>
                 <div class="item-meta" dir="ltr" style="text-align:right">${esc(u.email || "")}</div>
-                <div class="item-meta">الرصيد: <b style="color:var(--emerald-2)">${fmtMoney(bal)}</b></div>
+                <div class="item-meta">الرصيد: <b style="color:var(--gold)">${fmtMoney(bal)}</b></div>
               </div>
               <span class="pill ${u.role === "admin" ? "p-ok" : "p-info"}">${esc(u.role || "user")}</span>
             </div>
             <div class="item-actions">
-              <button class="btn btn-em" onclick="uAdjustWallet('${esc(uid)}','${esc(u.name || "")}',${bal})">تعديل الرصيد</button>
+              <button class="btn btn-gold" onclick="uAdjustWallet('${esc(uid)}','${esc(u.name || "")}',${bal})">تعديل الرصيد</button>
               <button class="btn btn-sec" onclick="uRole('${esc(uid)}','${u.role === "admin" ? "user" : "admin"}')">
                 ${u.role === "admin" ? "تحويل إلى user" : "ترقية إلى admin"}
               </button>
@@ -725,7 +731,6 @@ const V = {
     `;
   },
 
-  /* 9. الإعدادات */
   settings() {
     return `
       <form class="item-card" id="sf" style="max-width:640px">
@@ -744,7 +749,7 @@ const V = {
           <label for="sSup">رسالة الدعم الفني</label>
           <textarea class="inp" id="sSup">${esc(D.settings.supportText || "")}</textarea>
         </div>
-        <button class="btn btn-em full" id="sB" type="submit">حفظ الإعدادات</button>
+        <button class="btn btn-primary full" id="sB" type="submit">حفظ الإعدادات</button>
       </form>
     `;
   }
@@ -757,9 +762,9 @@ function renderKpis() {
   const activeMethods = D.paymentMethods.filter(m => m.active).length;
 
   $("#kpis").innerHTML = `
-    <div class="kpi k-em"><span>طرق الدفع المفعّلة</span><b class="num">${activeMethods} / ${D.paymentMethods.length}</b></div>
-    <div class="kpi k-am"><span>إيداعات بانتظار المراجعة</span><b class="num">${pendDeps}</b></div>
-    <div class="kpi k-in"><span>طلبات قيد التنفيذ</span><b class="num">${pendOrds}</b></div>
+    <div class="kpi k-gold"><span>طرق الدفع المفعّلة</span><b class="num">${activeMethods} / ${D.paymentMethods.length}</b></div>
+    <div class="kpi k-warn"><span>إيداعات بانتظار المراجعة</span><b class="num">${pendDeps}</b></div>
+    <div class="kpi k-blue"><span>طلبات قيد التنفيذ</span><b class="num">${pendOrds}</b></div>
     <div class="kpi"><span>تذاكر مفتوحة</span><b class="num">${openTks}</b></div>
   `;
 }
@@ -808,7 +813,7 @@ window.setOfil = k => { ofil = k; draw(); };
 window.setDfil = k => { dfil = k; draw(); };
 window.setKfil = k => { kfil = k; draw(); };
 
-/* إجراءات طرق الدفع */
+/* طرق الدفع */
 window.pmEdit = (idx = null) => {
   const isEdit = idx !== null && D.paymentMethods[idx];
   const m = isEdit ? D.paymentMethods[idx] : {
@@ -844,7 +849,7 @@ window.pmEdit = (idx = null) => {
     <div class="fld"><label>ملاحظات / تعليمات التحويل</label><textarea class="inp" id="pmNote" placeholder="مثال: يتم خصم عمولة 5% تلقائياً">${esc(m.note)}</textarea></div>
     <label class="chk-line"><input type="checkbox" id="pmRec" ${m.requiresReceipt ? "checked" : ""}> إلزام العميل بإرفاق صورة إيصال</label>
     <label class="chk-line"><input type="checkbox" id="pmAct" ${m.active ? "checked" : ""}> الطريقة مفعّلة وتظهر في المتجر</label>
-    <button class="btn btn-em full" id="pmSave">حفظ طريقة الدفع</button>
+    <button class="btn btn-primary full" id="pmSave">حفظ طريقة الدفع</button>
   `);
 
   $("#pmFile").onchange = async () => {
@@ -928,7 +933,7 @@ window.cEdit = id => {
     </div>
     <div class="fld"><label>الترتيب</label><input class="inp num" id="co" type="number" value="${esc(c.order ?? 1)}"></div>
     <label class="chk-line"><input type="checkbox" id="cp" ${c.published !== false ? "checked" : ""}> منشور في المتجر</label>
-    <button class="btn btn-em full" id="cb">حفظ القسم</button>
+    <button class="btn btn-primary full" id="cb">حفظ القسم</button>
   `);
   $("#cfile").onchange = async () => {
     const f = $("#cfile").files[0];
@@ -1004,7 +1009,7 @@ window.pEdit = id => {
     </div>
     <label class="chk-line"><input type="checkbox" id="ppub" ${p.published !== false ? "checked" : ""}> منشور في المتجر</label>
     <label class="chk-line"><input type="checkbox" id="pavl" ${p.available !== false ? "checked" : ""}> متوفر للشراء</label>
-    <button class="btn btn-em full" id="pb">حفظ المنتج</button>
+    <button class="btn btn-primary full" id="pb">حفظ المنتج</button>
   `);
   $("#pfile").onchange = async () => {
     const f = $("#pfile").files[0];
@@ -1068,7 +1073,7 @@ window.pDel = id => {
   });
 };
 
-/* البنرات (مع ضغط خفيف لحل خطأ الحفظ نهائياً) */
+/* البنرات */
 window.bEdit = id => {
   const b = id ? D.banners.find(x => x.id === id) : {
     title: "", subtitle: "", imageUrl: "", link: "", order: D.banners.length + 1, published: true
@@ -1089,7 +1094,7 @@ window.bEdit = id => {
       <div class="fld"><label>الترتيب</label><input class="inp num" id="bo" type="number" value="${esc(b.order ?? 1)}"></div>
     </div>
     <label class="chk-line"><input type="checkbox" id="bp" ${b.published !== false ? "checked" : ""}> منشور في المتجر</label>
-    <button class="btn btn-em full" id="bb">حفظ البنر</button>
+    <button class="btn btn-primary full" id="bb">حفظ البنر</button>
   `);
   $("#bfile").onchange = async () => {
     const f = $("#bfile").files[0];
@@ -1160,7 +1165,7 @@ window.oDeliver = id => {
   openModal(`
     <div class="modal-head"><h3>تسليم الطلب</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
     <div class="fld"><label>بيانات التسليم / الكود للعميل</label><textarea class="inp" id="odt">${esc(o.delivery || o.deliveryText || "")}</textarea></div>
-    <button class="btn btn-em full" id="ods">حفظ وإكمال الطلب</button>
+    <button class="btn btn-primary full" id="ods">حفظ وإكمال الطلب</button>
   `);
   $("#ods").onclick = () => runAction($("#ods"), async () => {
     const txt = $("#odt").value.trim();
@@ -1209,7 +1214,7 @@ window.tReply = id => {
     <div class="modal-head"><h3>الرد على التذكرة</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
     <div class="fld"><label>نص الرد</label><textarea class="inp" id="trep">${esc(t.reply || "")}</textarea></div>
     <label class="chk-line"><input type="checkbox" id="tclose" ${t.status === "closed" ? "checked" : ""}> إغلاق التذكرة بعد الرد</label>
-    <button class="btn btn-em full" id="tsave">إرسال الرد</button>
+    <button class="btn btn-primary full" id="tsave">إرسال الرد</button>
   `);
   $("#tsave").onclick = () => runAction($("#tsave"), async () => {
     await updateDoc(doc(db, "tickets", id), {
@@ -1234,7 +1239,7 @@ window.uAdjustWallet = (uid, name, curBal) => {
   openModal(`
     <div class="modal-head"><h3>تعديل رصيد ${esc(name || "المستخدم")}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
     <div class="fld"><label>الرصيد الجديد بالدينار الليبي (د.ل)</label><input class="inp num" id="uNewBal" type="number" step="0.01" value="${(curBal / 100).toFixed(2)}"></div>
-    <button class="btn btn-em full" id="uSaveBal">حفظ الرصيد</button>
+    <button class="btn btn-gold full" id="uSaveBal">حفظ الرصيد</button>
   `);
   $("#uSaveBal").onclick = () => runAction($("#uSaveBal"), async () => {
     const minor = Math.max(0, toMinor($("#uNewBal").value));
@@ -1269,6 +1274,7 @@ onAuthStateChanged(auth, async u => {
     scr("panel");
     await loadAll();
     draw();
+    applyBrandMark();
   } catch (err) {
     console.error(err);
     $("#lErr").textContent = "تعذر التحقق من صلاحية المستخدم في Firestore.";
