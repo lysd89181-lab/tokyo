@@ -222,6 +222,7 @@ textarea.inp{min-height:82px;resize:vertical}
       </div>
       <div class="top-actions">
         <button class="btn btn-primary" id="pushBtn" type="button">تفعيل الإشعارات</button>
+        <button class="btn btn-gold" id="testPushBtn" type="button">إرسال إشعار تجريبي</button>
         <button class="btn btn-sec" id="refreshBtn" type="button" title="تحديث البيانات">تحديث</button>
         <a class="btn btn-gold" href="index.html">المتجر</a>
         <button class="btn btn-bad" id="out" type="button">خروج</button>
@@ -372,8 +373,39 @@ async function enablePushForAdmin(user, interactive = true) {
   }
 }
 
+async function sendTestPushNotification() {
+  const u = auth.currentUser;
+  if (!u) {
+    showToast("سجّل الدخول كأدمن أولاً", "e");
+    return;
+  }
+  await enablePushForAdmin(u, true);
+  const idToken = await u.getIdToken();
+  const res = await fetch(`${PUSH_WORKER_URL}/push/notify`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${idToken}`
+    },
+    body: JSON.stringify({
+      title: "إشعار تجريبي — TOKYO",
+      body: "لو وصلك هذا الإشعار فنظام الإشعارات شغال ✓",
+      url: "/admin.html"
+    })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.ok === false) {
+    throw new Error(data.error || `فشل الإرسال (${res.status})`);
+  }
+  showToast("تم إرسال الإشعار التجريبي ✓", "s");
+}
+
 $("#pushBtn")?.addEventListener("click", () => {
   runAction($("#pushBtn"), () => enablePushForAdmin(auth.currentUser, true));
+});
+
+$("#testPushBtn")?.addEventListener("click", () => {
+  runAction($("#testPushBtn"), sendTestPushNotification);
 });
 
 function toSafeDataUrl(file, maxW = 900, maxH = 520, quality = 0.68) {
