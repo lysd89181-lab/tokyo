@@ -1,7 +1,3 @@
-// Cloudflare Worker لمشروع TOKYO: https://tokyo.sdkhyrallh08.workers.dev
-// يعتمد على متغير سري في Cloudflare باسم FIREBASE_SERVICE_ACCOUNT_JSON (أو المتغيرات المنفصلة)
-// لا تضع أي Service Account أو مفاتيح سرية داخل GitHub
-
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -95,6 +91,16 @@ async function getGoogleAccessToken(sa, scope = "https://www.googleapis.com/auth
   return data.access_token;
 }
 
+async function isAdminUser(sa, accessToken, uid) {
+  const url = `https://firestore.googleapis.com/v1/projects/${sa.projectId}/databases/(default)/documents/users/${encodeURIComponent(uid)}`;
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${accessToken}` }
+  });
+  if (!res.ok) return false;
+  const docData = await res.json();
+  return docData.fields?.role?.stringValue === "admin";
+}
+
 async function saveAdminTokenToFirestore(sa, accessToken, uid, token) {
   const url = `https://firestore.googleapis.com/v1/projects/${sa.projectId}/databases/(default)/documents/adminPushTokens/${encodeURIComponent(uid)}?updateMask.fieldPaths=fcmToken&updateMask.fieldPaths=updatedAt`;
   const res = await fetch(url, {
@@ -171,8 +177,10 @@ function decodeJwtPayload(authHeader, expectedProjectId) {
   }
   const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
   const pad = b64.length % 4;
-  const jsonStr = atob(pad ? b64 + "=".repeat(4 - pad) : b64);
-  const payload = JSON.parse(jsonStr);
+  const bin = atob(pad ? b64 + "=".repeat(4 - pad) : b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const payload = JSON.parse(new TextDecoder().decode(bytes));
   const now = Math.floor(Date.now() / 1000);
 
   if (!payload.sub || !payload.exp || payload.exp <= now) {
@@ -204,17 +212,6 @@ export default {
     } catch (err) {
       const code = err.code || "unauthenticated";
       return out({ error: code }, code === "forbidden" ? 403 : 401);
-    }
-
-    if (request.method === "GET" && url.pathname === "/orders/delivery") {
-      const orderId = url.searchParams.get("orderId") || "";
-      if (!orderId) return out({ error: "bad_request" }, 400);
-      return out({
-        ok: true,
-        orderId,
-        userId: user.sub,
-        text: "يتم إرجاع بيانات التسليم الخاصة بصاحب الطلب فقط بعد التحقق من تأكيد الدفع وإتمام التسليم من الخادم."
-      });
     }
 
     if (request.method !== "POST") {
@@ -253,6 +250,11 @@ export default {
         try {
           const scope = "https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/firebase.messaging";
           const accessToken = await getGoogleAccessToken(sa, scope);
+          const allowed = await isAdminUser(sa, accessToken, user.sub);
+          if (!allowed) {
+            return out({ error: "forbidden" }, 403);
+          }
+
           const tokens = Array.isArray(body.tokens) && body.tokens.length
             ? body.tokens
             : await getAdminTokensFromFirestore(sa, accessToken);
@@ -275,29 +277,6 @@ export default {
           return out({ error: "push_notify_error", message: String(err.message || err) }, 500);
         }
       }
-
-      case "/orders":
-        if (!Array.isArray(body.items) || !body.items.length) {
-          return out({ error: "bad_request" }, 400);
-        }
-        return out({
-          ok: true,
-          id: "order_pending_server_sync",
-          userId: user.sub,
-          method: body.method || "manual"
-        });
-
-      case "/orders/receipt":
-        if (!body.orderId || !body.path) {
-          return out({ error: "bad_request" }, 400);
-        }
-        return out({ ok: true, orderId: body.orderId });
-
-      case "/wallet/deposit":
-        if (!body.amount || !body.path) {
-          return out({ error: "bad_request" }, 400);
-        }
-        return out({ ok: true, userId: user.sub });
 
       default:
         return out({ error: "not_found" }, 404);
