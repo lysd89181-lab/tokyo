@@ -199,7 +199,7 @@ textarea.inp{min-height:82px;resize:vertical}
     <form id="lf">
       <div class="fld"><input class="inp" id="lE" type="email" placeholder="البريد الإلكتروني" dir="ltr" required></div>
       <div class="fld"><input class="inp" id="lP" type="password" placeholder="كلمة المرور" required></div>
-      <button class="btn btn-primary full" id="lB">دخول لوحة التحكم</button>
+      <button class="btn btn-primary full" id="lB" type="submit">دخول لوحة التحكم</button>
     </form>
     <p id="lErr" style="color:#FCA5A5;margin-top:10px;font-size:13px;font-weight:700"></p>
   </section>
@@ -207,8 +207,8 @@ textarea.inp{min-height:82px;resize:vertical}
   <section id="noadmin" class="auth-wrap hidden">
     <div class="logo-mark" data-tk-badge>to</div>
     <h2 style="margin-bottom:8px">لا توجد صلاحية إدارة</h2>
-    <p style="color:var(--sub);font-size:13.5px;margin-bottom:16px">حسابك لا يملك رتبة <b>admin</b> في قاعدة البيانات.</p>
-    <button class="btn btn-sec full" id="out2">تسجيل الخروج</button>
+    <p id="noAdminReason" style="color:var(--sub);font-size:13.5px;margin-bottom:16px">حسابك لا يملك رتبة <b>admin</b> في قاعدة البيانات.</p>
+    <button class="btn btn-sec full" id="out2" type="button">تسجيل الخروج</button>
   </section>
 
   <section id="panel" class="hidden">
@@ -447,19 +447,34 @@ function toSafeDataUrl(file, maxW = 900, maxH = 520, quality = 0.68) {
   });
 }
 
-async function hasAdminRole(u) {
-  if (!u || !u.uid) return false;
-  const snap = await getDoc(doc(db, "users", u.uid));
-  return snap.exists() && snap.data()?.role === "admin";
+async function checkAdminStatus(u) {
+  if (!u || !u.uid) return { ok: false, reason: "لا يوجد مستخدم مسجل." };
+  try {
+    const snap = await getDoc(doc(db, "users", u.uid));
+    if (!snap.exists()) {
+      return { ok: false, reason: `المستند users/${u.uid} غير موجود في Firestore.` };
+    }
+    const role = snap.data()?.role;
+    if (role !== "admin") {
+      return { ok: false, reason: `رتبة الحساب الحالية هي (${role || "غير محددة"}) وليست admin.` };
+    }
+    return { ok: true, reason: "" };
+  } catch (err) {
+    return { ok: false, reason: `فشل قراءة صلاحية الأدمن: ${err?.code || err?.message || "خطأ في Firestore"}` };
+  }
 }
 
 $("#lf").onsubmit = async e => {
   e.preventDefault();
-  $("#lErr").textContent = "";
+  $("#lErr").textContent = "جاري التحقق من الحساب...";
+  if ($("#lB")) $("#lB").disabled = true;
   try {
     await signInWithEmailAndPassword(auth, $("#lE").value.trim(), $("#lP").value);
+    $("#lErr").textContent = "";
   } catch (err) {
-    $("#lErr").textContent = errMsg(err);
+    $("#lErr").textContent = errMsg(err) || "بيانات الدخول غير صحيحة.";
+  } finally {
+    if ($("#lB")) $("#lB").disabled = false;
   }
 };
 $("#out").onclick = $("#out2").onclick = () => signOut(auth);
@@ -1377,12 +1392,23 @@ $("#refreshBtn").onclick = () => runAction($("#refreshBtn"), async () => {
   showToast("تم تحديث البيانات ✓", "s");
 });
 
-await authReady;
+try {
+  await authReady;
+} catch (err) {
+  console.error("authReady error:", err);
+}
+
 onAuthStateChanged(auth, async u => {
-  if (!u) return scr("login");
+  if (!u) {
+    $("#lErr").textContent = "";
+    return scr("login");
+  }
   try {
-    const ok = await hasAdminRole(u);
-    if (!ok) return scr("noadmin");
+    const status = await checkAdminStatus(u);
+    if (!status.ok) {
+      $("#noAdminReason").textContent = status.reason || "حسابك لا يملك رتبة admin في قاعدة البيانات.";
+      return scr("noadmin");
+    }
     $("#who").textContent = u.email || "";
     scr("panel");
     await loadAll();
@@ -1391,7 +1417,7 @@ onAuthStateChanged(auth, async u => {
     await enablePushForAdmin(u, false);
   } catch (err) {
     console.error(err);
-    $("#lErr").textContent = "تعذر التحقق من صلاحية المستخدم في Firestore.";
+    $("#lErr").textContent = `تعذر فتح اللوحة: ${err?.code || err?.message || "خطأ غير معروف"}`;
     scr("login");
   }
 });
