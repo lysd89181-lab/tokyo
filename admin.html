@@ -237,7 +237,7 @@ textarea.inp{min-height:82px;resize:vertical}
 
 <script type="module">
 import {
-  auth, db, esc, errMsg, authReady, PAY, FUL, badge, fdate,
+  auth, db, esc, errMsg, fmt, parseLyd, authReady, PAY, FUL, badge, fdate,
   onAuthStateChanged, signInWithEmailAndPassword, signOut,
   collection, doc, getDoc, setDoc, getDocs, query, limit
 } from "./lib.js";
@@ -248,16 +248,16 @@ import {
 const PUSH_WORKER_URL = "https://tokyo.sdkhyrallh08.workers.dev";
 const FCM_VAPID_KEY = "";
 
-const $ = s => document.querySelector(s);
-const scr = id => ["login", "noadmin", "panel"].forEach(s => {
+const $ = (s) => document.querySelector(s);
+const scr = (id) => ["login", "noadmin", "panel"].forEach((s) => {
   const el = document.getElementById(s);
   if (el) el.classList.toggle("hidden", s !== id);
 });
-const fmtMoney = (minor, cur = "د.ل") => `<span class="num">${((Number(minor) || 0) / 100).toFixed(2)}</span> ${esc(cur)}`;
-const toMinor = v => Math.round(parseFloat(String(v || "0").replace(",", ".")) * 100);
+const fmtMoney = (minor, cur = "د.ل") => `<span class="num">${((Number(minor) || 0) / 1000).toLocaleString("en-US", { maximumFractionDigits: 3 })}</span> ${esc(cur)}`;
+const toMinor = (v) => parseLyd(v) ?? 0;
 
 function applyBrandMark() {
-  document.querySelectorAll("[data-tk-badge]").forEach(box => {
+  document.querySelectorAll("[data-tk-badge]").forEach((box) => {
     const img = new Image();
     img.src = "tokyo-mark.png";
     img.alt = "TOKYO";
@@ -271,13 +271,14 @@ function openModal(html) {
   $("#sh").classList.add("on");
   $("#sbg").classList.add("on");
   $("#sh").scrollTop = 0;
+  const closeBtn = $("#sh .modal-head button");
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
 }
 function closeModal() {
   $("#sh").classList.remove("on");
   $("#sbg").classList.remove("on");
 }
-window.closeModal = closeModal;
-$("#sbg").onclick = closeModal;
+$("#sbg").addEventListener("click", closeModal);
 
 function showToast(msg, type = "") {
   const el = $("#toast");
@@ -461,7 +462,7 @@ async function checkAdminStatus(u) {
   }
 }
 
-$("#lf").onsubmit = async e => {
+$("#lf").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("#lErr").textContent = "جاري التحقق من الحساب...";
   if ($("#lB")) $("#lB").disabled = true;
@@ -473,12 +474,14 @@ $("#lf").onsubmit = async e => {
   } finally {
     if ($("#lB")) $("#lB").disabled = false;
   }
-};
+});
 
-$("#out").onclick = $("#out2").onclick = async () => {
+const handleSignOut = async () => {
   await signOut(auth);
   scr("login");
 };
+$("#out").addEventListener("click", handleSignOut);
+$("#out2").addEventListener("click", handleSignOut);
 
 const DEF_METHODS = [
   { id: "libyana", name: "ليبيانا", image: "", account: "", note: "حوّل الرصيد ثم أدخل الرقم المحوّل منه", feePercent: 0, requiresReceipt: false, inputLabel: "الرقم المحوّل منه", active: true },
@@ -517,7 +520,7 @@ async function loadAll() {
   const safeGet = async (colName, max = 120) => {
     try {
       const snap = await getDocs(query(collection(db, colName), limit(max)));
-      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
     } catch (e) {
       console.warn("Read warning on", colName, e);
       return [];
@@ -576,7 +579,7 @@ async function savePaymentMethodsToDb() {
   }, { merge: true });
 }
 
-const catName = id => D.cats.find(c => c.id === id)?.name || "بدون قسم";
+const catName = (id) => D.cats.find((c) => c.id === id)?.name || "بدون قسم";
 
 const V = {
   payments() {
@@ -586,7 +589,7 @@ const V = {
           <b style="font-size:15px">طرق شحن المحفظة الموحدة</b>
           <div style="font-size:12.5px;color:var(--sub)">أضف صوراً وأرقام تحويل، فعّل أو أوقف أي طريقة، وحدد نسبة العمولة %</div>
         </div>
-        <button class="btn btn-gold" onclick="pmEdit()">+ إضافة طريقة دفع</button>
+        <button class="btn btn-gold" data-act="pm-add">+ إضافة طريقة دفع</button>
       </div>
 
       ${D.paymentMethods.length ? `<div class="grid-cards">${D.paymentMethods.map((m, idx) => `
@@ -609,9 +612,9 @@ const V = {
             ${m.note ? `<div style="font-size:12.5px;color:var(--sub);margin-top:8px;background:var(--bg);padding:8px 10px;border-radius:10px">${esc(m.note)}</div>` : ""}
           </div>
           <div class="item-actions">
-            <button class="btn btn-sec" onclick="pmEdit(${idx})">تعديل</button>
-            <button class="btn ${m.active ? "btn-warn" : "btn-primary"}" onclick="pmToggle(${idx})">${m.active ? "إقفال" : "تفعيل"}</button>
-            <button class="btn btn-bad" onclick="pmDel(${idx})">حذف</button>
+            <button class="btn btn-sec" data-act="pm-edit" data-idx="${idx}">تعديل</button>
+            <button class="btn ${m.active ? "btn-warn" : "btn-primary"}" data-act="pm-toggle" data-idx="${idx}">${m.active ? "إقفال" : "تفعيل"}</button>
+            <button class="btn btn-bad" data-act="pm-del" data-idx="${idx}">حذف</button>
           </div>
         </div>
       `).join("")}</div>` : `<div class="empty">لا توجد طرق دفع مضافة. اضغط «+ إضافة طريقة دفع».</div>`}
@@ -619,14 +622,14 @@ const V = {
   },
 
   deposits() {
-    const list = D.deposits.filter(d => dfil === "all" || (d.status || "pending") === dfil);
+    const list = D.deposits.filter((d) => dfil === "all" || (d.status || "pending") === dfil);
     return `
       <div class="filter-pills">
         ${[["all", "الكل"], ["pending", "قيد المراجعة"], ["approved", "معتمد"], ["rejected", "مرفوض"]].map(([k, t]) =>
-          `<button class="${dfil === k ? "on" : ""}" onclick="setDfil('${k}')">${t}</button>`
+          `<button class="${dfil === k ? "on" : ""}" data-dfil="${k}">${t}</button>`
         ).join("")}
       </div>
-      ${list.length ? `<div class="grid-cards">${list.map(d => {
+      ${list.length ? `<div class="grid-cards">${list.map((d) => {
         const st = d.status || "pending";
         const gross = Number(d.amount || 0);
         const fee = Number(d.feeAmount || 0);
@@ -651,8 +654,8 @@ const V = {
               ${receipt && receipt.startsWith("data:") ? `<img class="prev-img" src="${esc(receipt)}" alt="إيصال">` : ""}
             </div>
             <div class="item-actions">
-              ${st !== "approved" ? `<button class="btn btn-primary" onclick="depApprove('${d.id}','${esc(d.userId || "")}',${net})">اعتماد وإضافة ${fmtMoney(net)}</button>` : ""}
-              ${st !== "rejected" ? `<button class="btn btn-bad" onclick="depReject('${d.id}')">رفض</button>` : ""}
+              ${st !== "approved" ? `<button class="btn btn-primary" data-act="dep-app" data-id="${esc(d.id)}" data-uid="${esc(d.userId || "")}" data-net="${net}">اعتماد وإضافة ${fmtMoney(net)}</button>` : ""}
+              ${st !== "rejected" ? `<button class="btn btn-bad" data-act="dep-rej" data-id="${esc(d.id)}">رفض</button>` : ""}
             </div>
           </div>
         `;
@@ -661,14 +664,14 @@ const V = {
   },
 
   orders() {
-    const list = D.orders.filter(o => ofil === "all" || (o.status || o.payment?.status || "pending") === ofil);
+    const list = D.orders.filter((o) => ofil === "all" || (o.status || o.payment?.status || "pending") === ofil);
     return `
       <div class="filter-pills">
         ${[["all", "الكل"], ["pending", "قيد التنفيذ"], ["done", "مكتمل"], ["cancelled", "ملغي"]].map(([k, t]) =>
-          `<button class="${ofil === k ? "on" : ""}" onclick="setOfil('${k}')">${t}</button>`
+          `<button class="${ofil === k ? "on" : ""}" data-ofil="${k}">${t}</button>`
         ).join("")}
       </div>
-      ${list.length ? `<div class="grid-cards">${list.map(o => {
+      ${list.length ? `<div class="grid-cards">${list.map((o) => {
         const st = o.status || "pending";
         const amt = Number(o.price ?? o.total ?? 0);
         return `
@@ -688,8 +691,8 @@ const V = {
               </div>
             </div>
             <div class="item-actions">
-              <button class="btn btn-primary" onclick="oDeliver('${o.id}')">تسليم وإكمال</button>
-              ${st !== "cancelled" ? `<button class="btn btn-bad" onclick="oCancel('${o.id}')">إلغاء</button>` : ""}
+              <button class="btn btn-primary" data-act="ord-deliv" data-id="${esc(o.id)}">تسليم وإكمال</button>
+              ${st !== "cancelled" ? `<button class="btn btn-bad" data-act="ord-canc" data-id="${esc(o.id)}">إلغاء</button>` : ""}
             </div>
           </div>
         `;
@@ -699,7 +702,7 @@ const V = {
 
   products() {
     const q = pq.trim().toLowerCase();
-    const list = D.products.filter(p =>
+    const list = D.products.filter((p) =>
       (!pcf || p.categoryId === pcf) &&
       (!q || String(p.name || "").toLowerCase().includes(q))
     );
@@ -709,13 +712,13 @@ const V = {
           <input class="inp" id="pq" placeholder="بحث باسم المنتج..." value="${esc(pq)}">
           <select class="inp" id="pcf" style="max-width:160px">
             <option value="">كل الأقسام</option>
-            ${D.cats.map(c => `<option value="${esc(c.id)}" ${pcf === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
+            ${D.cats.map((c) => `<option value="${esc(c.id)}" ${pcf === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
           </select>
         </div>
-        <button class="btn btn-gold" onclick="pEdit()">+ منتج جديد</button>
+        <button class="btn btn-gold" data-act="p-add">+ منتج جديد</button>
       </div>
 
-      ${list.length ? `<div class="grid-cards">${list.map(p => `
+      ${list.length ? `<div class="grid-cards">${list.map((p) => `
         <div class="item-card">
           <div class="item-head">
             <div class="media-box">
@@ -729,9 +732,9 @@ const V = {
             <span class="pill ${p.published !== false ? "p-ok" : "p-bad"}">${p.published !== false ? "ظاهر" : "مخفي"}</span>
           </div>
           <div class="item-actions">
-            <button class="btn btn-sec" onclick="pEdit('${p.id}')">تعديل</button>
-            <button class="btn btn-warn" onclick="pToggle('${p.id}')">${p.available !== false ? "تعطيل" : "تفعيل"}</button>
-            <button class="btn btn-bad" onclick="pDel('${p.id}')">حذف</button>
+            <button class="btn btn-sec" data-act="p-edit" data-id="${esc(p.id)}">تعديل</button>
+            <button class="btn btn-warn" data-act="p-toggle" data-id="${esc(p.id)}">${p.available !== false ? "تعطيل" : "تفعيل"}</button>
+            <button class="btn btn-bad" data-act="p-del" data-id="${esc(p.id)}">حذف</button>
           </div>
         </div>
       `).join("")}</div>` : `<div class="empty">لا توجد منتجات. اضغط «+ منتج جديد».</div>`}
@@ -742,10 +745,10 @@ const V = {
     return `
       <div class="toolbar">
         <b>الأقسام الرئيسية في المتجر</b>
-        <button class="btn btn-gold" onclick="cEdit()">+ قسم جديد</button>
+        <button class="btn btn-gold" data-act="c-add">+ قسم جديد</button>
       </div>
-      ${D.cats.length ? `<div class="grid-cards">${D.cats.map(c => {
-        const count = D.products.filter(p => p.categoryId === c.id).length;
+      ${D.cats.length ? `<div class="grid-cards">${D.cats.map((c) => {
+        const count = D.products.filter((p) => p.categoryId === c.id).length;
         return `
           <div class="item-card">
             <div class="item-head">
@@ -757,8 +760,8 @@ const V = {
               <span class="pill ${c.published !== false ? "p-ok" : "p-bad"}">${c.published !== false ? "ظاهر" : "مخفي"}</span>
             </div>
             <div class="item-actions">
-              <button class="btn btn-sec" onclick="cEdit('${c.id}')">تعديل</button>
-              <button class="btn btn-bad" onclick="cDel('${c.id}')">حذف</button>
+              <button class="btn btn-sec" data-act="c-edit" data-id="${esc(c.id)}">تعديل</button>
+              <button class="btn btn-bad" data-act="c-del" data-id="${esc(c.id)}">حذف</button>
             </div>
           </div>
         `;
@@ -770,9 +773,9 @@ const V = {
     return `
       <div class="toolbar">
         <b>البنرات الإعلانية</b>
-        <button class="btn btn-gold" onclick="bEdit()">+ بنر جديد</button>
+        <button class="btn btn-gold" data-act="b-add">+ بنر جديد</button>
       </div>
-      ${D.banners.length ? `<div class="grid-cards">${D.banners.map(b => `
+      ${D.banners.length ? `<div class="grid-cards">${D.banners.map((b) => `
         <div class="item-card">
           <div>
             ${b.imageUrl ? `<img class="banner-img" src="${esc(b.imageUrl)}" alt="">` : ""}
@@ -786,9 +789,9 @@ const V = {
             </div>
           </div>
           <div class="item-actions">
-            <button class="btn btn-sec" onclick="bEdit('${b.id}')">تعديل</button>
-            <button class="btn btn-warn" onclick="bToggle('${b.id}')">${b.published !== false ? "إخفاء" : "إظهار"}</button>
-            <button class="btn btn-bad" onclick="bDel('${b.id}')">حذف</button>
+            <button class="btn btn-sec" data-act="b-edit" data-id="${esc(b.id)}">تعديل</button>
+            <button class="btn btn-warn" data-act="b-toggle" data-id="${esc(b.id)}">${b.published !== false ? "إخفاء" : "إظهار"}</button>
+            <button class="btn btn-bad" data-act="b-del" data-id="${esc(b.id)}">حذف</button>
           </div>
         </div>
       `).join("")}</div>` : `<div class="empty">لا توجد بنرات حالياً.</div>`}
@@ -796,14 +799,14 @@ const V = {
   },
 
   tickets() {
-    const list = D.tickets.filter(t => kfil === "all" || (t.status || "open") === kfil);
+    const list = D.tickets.filter((t) => kfil === "all" || (t.status || "open") === kfil);
     return `
       <div class="filter-pills">
         ${[["all", "الكل"], ["open", "مفتوحة"], ["closed", "مغلقة"]].map(([k, t]) =>
-          `<button class="${kfil === k ? "on" : ""}" onclick="setKfil('${k}')">${t}</button>`
+          `<button class="${kfil === k ? "on" : ""}" data-kfil="${k}">${t}</button>`
         ).join("")}
       </div>
-      ${list.length ? `<div class="grid-cards">${list.map(t => {
+      ${list.length ? `<div class="grid-cards">${list.map((t) => {
         const st = t.status || "open";
         return `
           <div class="item-card">
@@ -819,8 +822,8 @@ const V = {
               ${t.reply ? `<div style="margin-top:6px;background:rgba(37,99,235,.15);padding:8px 10px;border-radius:10px;font-size:13px"><b>الرد:</b> ${esc(t.reply)}</div>` : ""}
             </div>
             <div class="item-actions">
-              <button class="btn btn-primary" onclick="tReply('${t.id}')">${t.reply ? "تعديل الرد" : "رد على التذكرة"}</button>
-              ${st !== "closed" ? `<button class="btn btn-sec" onclick="tClose('${t.id}')">إغلاق</button>` : ""}
+              <button class="btn btn-primary" data-act="t-reply" data-id="${esc(t.id)}">${t.reply ? "تعديل الرد" : "رد على التذكرة"}</button>
+              ${st !== "closed" ? `<button class="btn btn-sec" data-act="t-close" data-id="${esc(t.id)}">إغلاق</button>` : ""}
             </div>
           </div>
         `;
@@ -830,12 +833,12 @@ const V = {
 
   users() {
     const q = uq.trim().toLowerCase();
-    const list = D.users.filter(u =>
-      !q || [u.name, u.email, u.uid, u.role].some(x => String(x || "").toLowerCase().includes(q))
+    const list = D.users.filter((u) =>
+      !q || [u.name, u.email, u.uid, u.role].some((x) => String(x || "").toLowerCase().includes(q))
     );
     return `
       <div class="fld"><input class="inp" id="uq" placeholder="بحث بالاسم أو الإيميل..." value="${esc(uq)}"></div>
-      ${list.length ? `<div class="grid-cards">${list.map(u => {
+      ${list.length ? `<div class="grid-cards">${list.map((u) => {
         const uid = u.uid || u.id;
         const bal = Number(u.walletBalance ?? u.balance ?? 0);
         return `
@@ -849,8 +852,8 @@ const V = {
               <span class="pill ${u.role === "admin" ? "p-ok" : "p-info"}">${esc(u.role || "user")}</span>
             </div>
             <div class="item-actions">
-              <button class="btn btn-gold" onclick="uAdjustWallet('${esc(uid)}','${esc(u.name || "")}',${bal})">تعديل الرصيد</button>
-              <button class="btn btn-sec" onclick="uRole('${esc(uid)}','${u.role === "admin" ? "user" : "admin"}')">
+              <button class="btn btn-gold" data-act="u-bal" data-uid="${esc(uid)}" data-name="${esc(u.name || "")}" data-bal="${bal}">تعديل الرصيد</button>
+              <button class="btn btn-sec" data-act="u-role" data-uid="${esc(uid)}" data-role="${u.role === "admin" ? "user" : "admin"}">
                 ${u.role === "admin" ? "تحويل إلى user" : "ترقية إلى admin"}
               </button>
             </div>
@@ -884,65 +887,7 @@ const V = {
   }
 };
 
-function renderKpis() {
-  const pendDeps = D.deposits.filter(d => (d.status || "pending") === "pending").length;
-  const pendOrds = D.orders.filter(o => (o.status || "pending") === "pending").length;
-  const openTks = D.tickets.filter(t => (t.status || "open") === "open").length;
-  const activeMethods = D.paymentMethods.filter(m => m.active).length;
-
-  $("#kpis").innerHTML = `
-    <div class="kpi k-gold"><span>طرق الدفع المفعّلة</span><b class="num">${activeMethods} / ${D.paymentMethods.length}</b></div>
-    <div class="kpi k-warn"><span>إيداعات بانتظار المراجعة</span><b class="num">${pendDeps}</b></div>
-    <div class="kpi k-blue"><span>طلبات قيد التنفيذ</span><b class="num">${pendOrds}</b></div>
-    <div class="kpi"><span>تذاكر مفتوحة</span><b class="num">${openTks}</b></div>
-  `;
-}
-
-function draw() {
-  if ($("#panel").classList.contains("hidden")) return;
-  renderKpis();
-  const counts = {
-    deposits: D.deposits.filter(d => (d.status || "pending") === "pending").length,
-    orders: D.orders.filter(o => (o.status || "pending") === "pending").length,
-    tickets: D.tickets.filter(t => (t.status || "open") === "open").length
-  };
-  $("#tabs").innerHTML = TABS.map(([k, t]) =>
-    `<button class="${tab === k ? "on" : ""}" data-t="${k}">${t}${counts[k] ? `<span class="dot-cnt">${counts[k]}</span>` : ""}</button>`
-  ).join("");
-  document.querySelectorAll("#tabs button").forEach(b => {
-    b.onclick = () => { tab = b.dataset.t; draw(); };
-  });
-  $("#main").innerHTML = V[tab]();
-
-  if (tab === "products") {
-    $("#pq").oninput = e => { pq = e.target.value; draw(); };
-    $("#pcf").onchange = e => { pcf = e.target.value; draw(); };
-  }
-  if (tab === "users") {
-    $("#uq").oninput = e => { uq = e.target.value; draw(); };
-  }
-  if (tab === "settings") {
-    $("#sf").onsubmit = e => {
-      e.preventDefault();
-      runAction($("#sB"), async () => {
-        await setDoc(doc(db, "settings", "public"), {
-          whatsapp: $("#sWa").value.trim(),
-          telegram: $("#sTg").value.trim(),
-          supportText: $("#sSup").value.trim()
-        }, { merge: true });
-        await loadAll();
-        draw();
-        showToast("تم حفظ الإعدادات ✓", "s");
-      });
-    };
-  }
-}
-
-window.setOfil = k => { ofil = k; draw(); };
-window.setDfil = k => { dfil = k; draw(); };
-window.setKfil = k => { kfil = k; draw(); };
-
-window.pmEdit = (idx = null) => {
+function openPmModal(idx = null) {
   const isEdit = idx !== null && D.paymentMethods[idx];
   const m = isEdit ? D.paymentMethods[idx] : {
     id: "pm_" + Date.now(),
@@ -960,7 +905,7 @@ window.pmEdit = (idx = null) => {
   openModal(`
     <div class="modal-head">
       <h3>${isEdit ? "تعديل طريقة دفع" : "إضافة طريقة دفع جديدة"}</h3>
-      <button class="btn btn-sec" onclick="closeModal()">✕</button>
+      <button class="btn btn-sec" type="button">✕</button>
     </div>
     <div class="fld"><label>اسم الطريقة (مثال: ليبيانا، المدار، مصرف الوحدة، USDT)</label><input class="inp" id="pmName" value="${esc(m.name)}" placeholder="ليبيانا"></div>
     <div class="row-2">
@@ -977,10 +922,10 @@ window.pmEdit = (idx = null) => {
     <div class="fld"><label>ملاحظات / تعليمات التحويل</label><textarea class="inp" id="pmNote" placeholder="مثال: يتم خصم عمولة 5% تلقائياً">${esc(m.note)}</textarea></div>
     <label class="chk-line"><input type="checkbox" id="pmRec" ${m.requiresReceipt ? "checked" : ""}> إلزام العميل بإرفاق صورة إيصال</label>
     <label class="chk-line"><input type="checkbox" id="pmAct" ${m.active ? "checked" : ""}> الطريقة مفعّلة وتظهر في المتجر</label>
-    <button class="btn btn-primary full" id="pmSave">حفظ طريقة الدفع</button>
+    <button class="btn btn-primary full" id="pmSave" type="button">حفظ طريقة الدفع</button>
   `);
 
-  $("#pmFile").onchange = async () => {
+  $("#pmFile").addEventListener("change", async () => {
     const f = $("#pmFile").files[0];
     if (!f) return;
     try {
@@ -991,16 +936,15 @@ window.pmEdit = (idx = null) => {
     } catch (err) {
       showToast(err.message, "e");
     }
-  };
-  $("#pmUrl").oninput = () => {
+  });
+  $("#pmUrl").addEventListener("input", () => {
     const u = $("#pmUrl").value.trim();
     if (u) {
       imgVal = u;
       $("#pmPrev").innerHTML = `<img class="prev-img" src="${esc(u)}" alt="">`;
     }
-  };
-
-  $("#pmSave").onclick = () => runAction($("#pmSave"), async () => {
+  });
+  $("#pmSave").addEventListener("click", () => runAction($("#pmSave"), async () => {
     const name = $("#pmName").value.trim();
     if (!name) throw new Error("أدخل اسم طريقة الدفع");
     const manualUrl = $("#pmUrl").value.trim();
@@ -1025,32 +969,14 @@ window.pmEdit = (idx = null) => {
     closeModal();
     draw();
     showToast("تم حفظ طريقة الدفع وتحديث المتجر ✓", "s");
-  });
-};
+  }));
+}
 
-window.pmToggle = idx => runAction(null, async () => {
-  if (!D.paymentMethods[idx]) return;
-  D.paymentMethods[idx].active = !D.paymentMethods[idx].active;
-  await savePaymentMethodsToDb();
-  draw();
-  showToast(D.paymentMethods[idx].active ? "تم تفعيل الطريقة ✓" : "تم إقفال الطريقة", "s");
-});
-
-window.pmDel = idx => {
-  if (!confirm("حذف طريقة الدفع هذه نهائياً؟")) return;
-  runAction(null, async () => {
-    D.paymentMethods.splice(idx, 1);
-    await savePaymentMethodsToDb();
-    draw();
-    showToast("تم حذف طريقة الدفع", "s");
-  });
-};
-
-window.cEdit = id => {
-  const c = id ? D.cats.find(x => x.id === id) : { name: "", imageUrl: "", order: D.cats.length + 1, published: true };
+function openCatModal(id = null) {
+  const c = id ? D.cats.find((x) => x.id === id) : { name: "", imageUrl: "", order: D.cats.length + 1, published: true };
   let imgVal = c.imageUrl || "";
   openModal(`
-    <div class="modal-head"><h3>${id ? "تعديل قسم" : "قسم جديد"}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
+    <div class="modal-head"><h3>${id ? "تعديل قسم" : "قسم جديد"}</h3><button class="btn btn-sec" type="button">✕</button></div>
     <div class="fld"><label>اسم القسم</label><input class="inp" id="cn" value="${esc(c.name || "")}"></div>
     <div class="fld">
       <label>صورة القسم</label>
@@ -1060,9 +986,9 @@ window.cEdit = id => {
     </div>
     <div class="fld"><label>الترتيب</label><input class="inp num" id="co" type="number" value="${esc(c.order ?? 1)}"></div>
     <label class="chk-line"><input type="checkbox" id="cp" ${c.published !== false ? "checked" : ""}> منشور في المتجر</label>
-    <button class="btn btn-primary full" id="cb">حفظ القسم</button>
+    <button class="btn btn-primary full" id="cb" type="button">حفظ القسم</button>
   `);
-  $("#cfile").onchange = async () => {
+  $("#cfile").addEventListener("change", async () => {
     const f = $("#cfile").files[0];
     if (!f) return;
     try {
@@ -1070,8 +996,8 @@ window.cEdit = id => {
       $("#ci").value = "";
       $("#cprev").innerHTML = `<img class="prev-img" src="${esc(imgVal)}" alt="">`;
     } catch (err) { showToast(err.message, "e"); }
-  };
-  $("#cb").onclick = () => runAction($("#cb"), async () => {
+  });
+  $("#cb").addEventListener("click", () => runAction($("#cb"), async () => {
     const name = $("#cn").value.trim();
     if (!name) throw new Error("أدخل اسم القسم");
     const manualUrl = $("#ci").value.trim();
@@ -1083,35 +1009,25 @@ window.cEdit = id => {
     await loadAll();
     draw();
     showToast("تم حفظ القسم ✓", "s");
-  });
-};
+  }));
+}
 
-window.cDel = id => {
-  if (!confirm("حذف هذا القسم؟")) return;
-  runAction(null, async () => {
-    await deleteDoc(doc(db, "categories", id));
-    await loadAll();
-    draw();
-    showToast("تم حذف القسم", "s");
-  });
-};
-
-window.pEdit = id => {
-  const p = id ? D.products.find(x => x.id === id) : {
+function openProductModal(id = null) {
+  const p = id ? D.products.find((x) => x.id === id) : {
     name: "", price: 0, categoryId: D.cats[0]?.id || "", subId: "direct", imageUrl: "",
     description: "", requirements: "", delivery: "", published: true, available: true
   };
   let imgVal = p.imageUrl || "";
   openModal(`
-    <div class="modal-head"><h3>${id ? "تعديل منتج" : "منتج جديد"}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
+    <div class="modal-head"><h3>${id ? "تعديل منتج" : "منتج جديد"}</h3><button class="btn btn-sec" type="button">✕</button></div>
     <div class="fld"><label>اسم المنتج</label><input class="inp" id="pn" value="${esc(p.name || "")}" placeholder="مثال: 60 شدة ببجي"></div>
     <div class="row-2">
-      <div class="fld"><label>السعر (د.ل)</label><input class="inp num" id="pp" inputmode="decimal" value="${p.price ? (Number(p.price) / 100).toString() : ""}" placeholder="150"></div>
+      <div class="fld"><label>السعر (د.ل)</label><input class="inp num" id="pp" inputmode="decimal" value="${p.price ? (Number(p.price) / 1000).toString() : ""}" placeholder="150"></div>
       <div class="fld">
         <label>القسم الرئيسي</label>
         <select class="inp" id="pc">
           <option value="">بدون قسم</option>
-          ${D.cats.map(c => `<option value="${esc(c.id)}" ${p.categoryId === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
+          ${D.cats.map((c) => `<option value="${esc(c.id)}" ${p.categoryId === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
         </select>
       </div>
     </div>
@@ -1135,9 +1051,9 @@ window.pEdit = id => {
     </div>
     <label class="chk-line"><input type="checkbox" id="ppub" ${p.published !== false ? "checked" : ""}> منشور في المتجر</label>
     <label class="chk-line"><input type="checkbox" id="pavl" ${p.available !== false ? "checked" : ""}> متوفر للشراء</label>
-    <button class="btn btn-primary full" id="pb">حفظ المنتج</button>
+    <button class="btn btn-primary full" id="pb" type="button">حفظ المنتج</button>
   `);
-  $("#pfile").onchange = async () => {
+  $("#pfile").addEventListener("change", async () => {
     const f = $("#pfile").files[0];
     if (!f) return;
     try {
@@ -1145,8 +1061,8 @@ window.pEdit = id => {
       $("#pi").value = "";
       $("#pprev").innerHTML = `<img class="prev-img" src="${esc(imgVal)}" alt="">`;
     } catch (err) { showToast(err.message, "e"); }
-  };
-  $("#pb").onclick = () => runAction($("#pb"), async () => {
+  });
+  $("#pb").addEventListener("click", () => runAction($("#pb"), async () => {
     const name = $("#pn").value.trim();
     const price = toMinor($("#pp").value);
     if (!name) throw new Error("أدخل اسم المنتج");
@@ -1175,37 +1091,16 @@ window.pEdit = id => {
     await loadAll();
     draw();
     showToast("تم حفظ المنتج ✓", "s");
-  });
-};
+  }));
+}
 
-window.pToggle = id => {
-  const p = D.products.find(x => x.id === id);
-  if (!p) return;
-  runAction(null, async () => {
-    await updateDoc(doc(db, "products", id), { available: p.available === false });
-    await loadAll();
-    draw();
-    showToast("تم تحديث التوفر ✓", "s");
-  });
-};
-
-window.pDel = id => {
-  if (!confirm("حذف هذا المنتج نهائياً؟")) return;
-  runAction(null, async () => {
-    await deleteDoc(doc(db, "products", id));
-    await loadAll();
-    draw();
-    showToast("تم حذف المنتج", "s");
-  });
-};
-
-window.bEdit = id => {
-  const b = id ? D.banners.find(x => x.id === id) : {
+function openBannerModal(id = null) {
+  const b = id ? D.banners.find((x) => x.id === id) : {
     title: "", subtitle: "", imageUrl: "", link: "", order: D.banners.length + 1, published: true
   };
   let imgVal = b.imageUrl || "";
   openModal(`
-    <div class="modal-head"><h3>${id ? "تعديل بنر" : "بنر جديد"}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
+    <div class="modal-head"><h3>${id ? "تعديل بنر" : "بنر جديد"}</h3><button class="btn btn-sec" type="button">✕</button></div>
     <div class="fld"><label>عنوان البنر</label><input class="inp" id="bt" value="${esc(b.title || "")}" placeholder="مثال: عروض الشحن الفوري"></div>
     <div class="fld"><label>نص فرعي</label><input class="inp" id="bs" value="${esc(b.subtitle || "")}" placeholder="مثال: أسرع تنفيذ بالدينار الليبي"></div>
     <div class="fld">
@@ -1219,9 +1114,9 @@ window.bEdit = id => {
       <div class="fld"><label>الترتيب</label><input class="inp num" id="bo" type="number" value="${esc(b.order ?? 1)}"></div>
     </div>
     <label class="chk-line"><input type="checkbox" id="bp" ${b.published !== false ? "checked" : ""}> منشور في المتجر</label>
-    <button class="btn btn-primary full" id="bb">حفظ البنر</button>
+    <button class="btn btn-primary full" id="bb" type="button">حفظ البنر</button>
   `);
-  $("#bfile").onchange = async () => {
+  $("#bfile").addEventListener("change", async () => {
     const f = $("#bfile").files[0];
     if (!f) return;
     try {
@@ -1232,15 +1127,15 @@ window.bEdit = id => {
     } catch (err) {
       showToast(err.message, "e");
     }
-  };
-  $("#bi").oninput = () => {
+  });
+  $("#bi").addEventListener("input", () => {
     const u = $("#bi").value.trim();
     if (u) {
       imgVal = u;
       $("#bprev").innerHTML = `<img class="prev-img" src="${esc(u)}" alt="">`;
     }
-  };
-  $("#bb").onclick = () => runAction($("#bb"), async () => {
+  });
+  $("#bb").addEventListener("click", () => runAction($("#bb"), async () => {
     const manualUrl = $("#bi").value.trim();
     if (manualUrl) imgVal = manualUrl;
     const title = $("#bt").value.trim();
@@ -1260,38 +1155,17 @@ window.bEdit = id => {
     await loadAll();
     draw();
     showToast("تم حفظ البنر بنجاح ✓", "s");
-  });
-};
+  }));
+}
 
-window.bToggle = id => {
-  const b = D.banners.find(x => x.id === id);
-  if (!b) return;
-  runAction(null, async () => {
-    await updateDoc(doc(db, "banners", id), { published: b.published === false });
-    await loadAll();
-    draw();
-    showToast("تم تحديث حالة البنر ✓", "s");
-  });
-};
-
-window.bDel = id => {
-  if (!confirm("حذف هذا البنر؟")) return;
-  runAction(null, async () => {
-    await deleteDoc(doc(db, "banners", id));
-    await loadAll();
-    draw();
-    showToast("تم حذف البنر", "s");
-  });
-};
-
-window.oDeliver = id => {
-  const o = D.orders.find(x => x.id === id) || {};
+function openDeliverModal(id) {
+  const o = D.orders.find((x) => x.id === id) || {};
   openModal(`
-    <div class="modal-head"><h3>تسليم الطلب</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
+    <div class="modal-head"><h3>تسليم الطلب</h3><button class="btn btn-sec" type="button">✕</button></div>
     <div class="fld"><label>بيانات التسليم / الكود للعميل</label><textarea class="inp" id="odt">${esc(o.delivery || o.deliveryText || "")}</textarea></div>
-    <button class="btn btn-primary full" id="ods">حفظ وإكمال الطلب</button>
+    <button class="btn btn-primary full" id="ods" type="button">حفظ وإكمال الطلب</button>
   `);
-  $("#ods").onclick = () => runAction($("#ods"), async () => {
+  $("#ods").addEventListener("click", () => runAction($("#ods"), async () => {
     const txt = $("#odt").value.trim();
     await updateDoc(doc(db, "orders", id), {
       status: "done",
@@ -1303,44 +1177,18 @@ window.oDeliver = id => {
     await loadAll();
     draw();
     showToast("تم إكمال الطلب وتسليمه ✓", "s");
-  });
-};
+  }));
+}
 
-window.oCancel = id => {
-  if (!confirm("إلغاء هذا الطلب؟")) return;
-  runAction(null, async () => {
-    await updateDoc(doc(db, "orders", id), { status: "cancelled" });
-    await loadAll();
-    draw();
-    showToast("تم إلغاء الطلب", "s");
-  });
-};
-
-window.depApprove = (id, uid, netAmount) => runAction(null, async () => {
-  if (!uid || !(netAmount > 0)) throw new Error("بيانات الإيداع غير مكتملة");
-  await updateDoc(doc(db, "deposits", id), { status: "approved" });
-  await setDoc(doc(db, "users", uid), { walletBalance: increment(netAmount) }, { merge: true });
-  await loadAll();
-  draw();
-  showToast("تم اعتماد الإيداع وإضافة الرصيد للمحفظة ✓", "s");
-});
-
-window.depReject = id => runAction(null, async () => {
-  await updateDoc(doc(db, "deposits", id), { status: "rejected" });
-  await loadAll();
-  draw();
-  showToast("تم رفض الإيداع", "s");
-});
-
-window.tReply = id => {
-  const t = D.tickets.find(x => x.id === id) || {};
+function openTicketReplyModal(id) {
+  const t = D.tickets.find((x) => x.id === id) || {};
   openModal(`
-    <div class="modal-head"><h3>الرد على التذكرة</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
+    <div class="modal-head"><h3>الرد على التذكرة</h3><button class="btn btn-sec" type="button">✕</button></div>
     <div class="fld"><label>نص الرد</label><textarea class="inp" id="trep">${esc(t.reply || "")}</textarea></div>
     <label class="chk-line"><input type="checkbox" id="tclose" ${t.status === "closed" ? "checked" : ""}> إغلاق التذكرة بعد الرد</label>
-    <button class="btn btn-primary full" id="tsave">إرسال الرد</button>
+    <button class="btn btn-primary full" id="tsave" type="button">إرسال الرد</button>
   `);
-  $("#tsave").onclick = () => runAction($("#tsave"), async () => {
+  $("#tsave").addEventListener("click", () => runAction($("#tsave"), async () => {
     await updateDoc(doc(db, "tickets", id), {
       reply: $("#trep").value.trim(),
       status: $("#tclose").checked ? "closed" : "open"
@@ -1349,44 +1197,225 @@ window.tReply = id => {
     await loadAll();
     draw();
     showToast("تم حفظ الرد ✓", "s");
-  });
-};
+  }));
+}
 
-window.tClose = id => runAction(null, async () => {
-  await updateDoc(doc(db, "tickets", id), { status: "closed" });
-  await loadAll();
-  draw();
-  showToast("تم إغلاق التذكرة ✓", "s");
-});
-
-window.uAdjustWallet = (uid, name, curBal) => {
+function openWalletModal(uid, name, curBal) {
   openModal(`
-    <div class="modal-head"><h3>تعديل رصيد ${esc(name || "المستخدم")}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
-    <div class="fld"><label>الرصيد الجديد بالدينار الليبي (د.ل)</label><input class="inp num" id="uNewBal" type="number" step="0.01" value="${(curBal / 100).toFixed(2)}"></div>
-    <button class="btn btn-gold full" id="uSaveBal">حفظ الرصيد</button>
+    <div class="modal-head"><h3>تعديل رصيد ${esc(name || "المستخدم")}</h3><button class="btn btn-sec" type="button">✕</button></div>
+    <div class="fld"><label>الرصيد الجديد بالدينار الليبي (د.ل)</label><input class="inp num" id="uNewBal" type="number" step="0.001" value="${(Number(curBal || 0) / 1000).toString()}"></div>
+    <button class="btn btn-gold full" id="uSaveBal" type="button">حفظ الرصيد</button>
   `);
-  $("#uSaveBal").onclick = () => runAction($("#uSaveBal"), async () => {
-    const minor = Math.max(0, toMinor($("#uNewBal").value));
+  $("#uSaveBal").addEventListener("click", () => runAction($("#uSaveBal"), async () => {
+    const minor = toMinor($("#uNewBal").value);
     await setDoc(doc(db, "users", uid), { walletBalance: minor }, { merge: true });
     closeModal();
     await loadAll();
     draw();
     showToast("تم تحديث رصيد المحفظة ✓", "s");
+  }));
+}
+
+function bindMainEvents() {
+  const main = $("#main");
+  main.querySelectorAll("[data-dfil]").forEach((b) => {
+    b.addEventListener("click", () => { dfil = b.dataset.dfil; draw(); });
   });
-};
+  main.querySelectorAll("[data-ofil]").forEach((b) => {
+    b.addEventListener("click", () => { ofil = b.dataset.ofil; draw(); });
+  });
+  main.querySelectorAll("[data-kfil]").forEach((b) => {
+    b.addEventListener("click", () => { kfil = b.dataset.kfil; draw(); });
+  });
 
-window.uRole = (uid, nextRole) => runAction(null, async () => {
-  await updateDoc(doc(db, "users", uid), { role: nextRole });
-  await loadAll();
-  draw();
-  showToast(`تم تحديث الرتبة إلى ${nextRole} ✓`, "s");
-});
+  main.querySelectorAll("[data-act]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const act = btn.dataset.act;
+      const id = btn.dataset.id;
+      const idx = Number(btn.dataset.idx);
 
-$("#refreshBtn").onclick = () => runAction($("#refreshBtn"), async () => {
+      if (act === "pm-add") return openPmModal(null);
+      if (act === "pm-edit") return openPmModal(idx);
+      if (act === "pm-toggle") return runAction(btn, async () => {
+        if (!D.paymentMethods[idx]) return;
+        D.paymentMethods[idx].active = !D.paymentMethods[idx].active;
+        await savePaymentMethodsToDb();
+        draw();
+        showToast(D.paymentMethods[idx].active ? "تم تفعيل الطريقة ✓" : "تم إقفال الطريقة", "s");
+      });
+      if (act === "pm-del") {
+        if (!confirm("حذف طريقة الدفع هذه نهائياً؟")) return;
+        return runAction(btn, async () => {
+          D.paymentMethods.splice(idx, 1);
+          await savePaymentMethodsToDb();
+          draw();
+          showToast("تم حذف طريقة الدفع", "s");
+        });
+      }
+
+      if (act === "dep-app") return runAction(btn, async () => {
+        const uid = btn.dataset.uid;
+        const net = Number(btn.dataset.net || 0);
+        if (!uid || !(net > 0)) throw new Error("بيانات الإيداع غير مكتملة");
+        await updateDoc(doc(db, "deposits", id), { status: "approved" });
+        await setDoc(doc(db, "users", uid), { walletBalance: increment(net) }, { merge: true });
+        await loadAll();
+        draw();
+        showToast("تم اعتماد الإيداع وإضافة الرصيد للمحفظة ✓", "s");
+      });
+      if (act === "dep-rej") return runAction(btn, async () => {
+        await updateDoc(doc(db, "deposits", id), { status: "rejected" });
+        await loadAll();
+        draw();
+        showToast("تم رفض الإيداع", "s");
+      });
+
+      if (act === "ord-deliv") return openDeliverModal(id);
+      if (act === "ord-canc") {
+        if (!confirm("إلغاء هذا الطلب؟")) return;
+        return runAction(btn, async () => {
+          await updateDoc(doc(db, "orders", id), { status: "cancelled" });
+          await loadAll();
+          draw();
+          showToast("تم إلغاء الطلب", "s");
+        });
+      }
+
+      if (act === "p-add") return openProductModal(null);
+      if (act === "p-edit") return openProductModal(id);
+      if (act === "p-toggle") {
+        const p = D.products.find((x) => x.id === id);
+        if (!p) return;
+        return runAction(btn, async () => {
+          await updateDoc(doc(db, "products", id), { available: p.available === false });
+          await loadAll();
+          draw();
+          showToast("تم تحديث التوفر ✓", "s");
+        });
+      }
+      if (act === "p-del") {
+        if (!confirm("حذف هذا المنتج نهائياً؟")) return;
+        return runAction(btn, async () => {
+          await deleteDoc(doc(db, "products", id));
+          await loadAll();
+          draw();
+          showToast("تم حذف المنتج", "s");
+        });
+      }
+
+      if (act === "c-add") return openCatModal(null);
+      if (act === "c-edit") return openCatModal(id);
+      if (act === "c-del") {
+        if (!confirm("حذف هذا القسم؟")) return;
+        return runAction(btn, async () => {
+          await deleteDoc(doc(db, "categories", id));
+          await loadAll();
+          draw();
+          showToast("تم حذف القسم", "s");
+        });
+      }
+
+      if (act === "b-add") return openBannerModal(null);
+      if (act === "b-edit") return openBannerModal(id);
+      if (act === "b-toggle") {
+        const b = D.banners.find((x) => x.id === id);
+        if (!b) return;
+        return runAction(btn, async () => {
+          await updateDoc(doc(db, "banners", id), { published: b.published === false });
+          await loadAll();
+          draw();
+          showToast("تم تحديث حالة البنر ✓", "s");
+        });
+      }
+      if (act === "b-del") {
+        if (!confirm("حذف هذا البنر؟")) return;
+        return runAction(btn, async () => {
+          await deleteDoc(doc(db, "banners", id));
+          await loadAll();
+          draw();
+          showToast("تم حذف البنر", "s");
+        });
+      }
+
+      if (act === "t-reply") return openTicketReplyModal(id);
+      if (act === "t-close") return runAction(btn, async () => {
+        await updateDoc(doc(db, "tickets", id), { status: "closed" });
+        await loadAll();
+        draw();
+        showToast("تم إغلاق التذكرة ✓", "s");
+      });
+
+      if (act === "u-bal") return openWalletModal(btn.dataset.uid, btn.dataset.name, Number(btn.dataset.bal || 0));
+      if (act === "u-role") return runAction(btn, async () => {
+        await updateDoc(doc(db, "users", btn.dataset.uid), { role: btn.dataset.role });
+        await loadAll();
+        draw();
+        showToast(`تم تحديث الرتبة إلى ${btn.dataset.role} ✓`, "s");
+      });
+    });
+  });
+
+  if (tab === "products") {
+    $("#pq")?.addEventListener("input", (e) => { pq = e.target.value; draw(); });
+    $("#pcf")?.addEventListener("change", (e) => { pcf = e.target.value; draw(); });
+  }
+  if (tab === "users") {
+    $("#uq")?.addEventListener("input", (e) => { uq = e.target.value; draw(); });
+  }
+  if (tab === "settings") {
+    $("#sf")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runAction($("#sB"), async () => {
+        await setDoc(doc(db, "settings", "public"), {
+          whatsapp: $("#sWa").value.trim(),
+          telegram: $("#sTg").value.trim(),
+          supportText: $("#sSup").value.trim()
+        }, { merge: true });
+        await loadAll();
+        draw();
+        showToast("تم حفظ الإعدادات ✓", "s");
+      });
+    });
+  }
+}
+
+function renderKpis() {
+  const pendDeps = D.deposits.filter((d) => (d.status || "pending") === "pending").length;
+  const pendOrds = D.orders.filter((o) => (o.status || "pending") === "pending").length;
+  const openTks = D.tickets.filter((t) => (t.status || "open") === "open").length;
+  const activeMethods = D.paymentMethods.filter((m) => m.active).length;
+
+  $("#kpis").innerHTML = `
+    <div class="kpi k-gold"><span>طرق الدفع المفعّلة</span><b class="num">${activeMethods} / ${D.paymentMethods.length}</b></div>
+    <div class="kpi k-warn"><span>إيداعات بانتظار المراجعة</span><b class="num">${pendDeps}</b></div>
+    <div class="kpi k-blue"><span>طلبات قيد التنفيذ</span><b class="num">${pendOrds}</b></div>
+    <div class="kpi"><span>تذاكر مفتوحة</span><b class="num">${openTks}</b></div>
+  `;
+}
+
+function draw() {
+  if ($("#panel").classList.contains("hidden")) return;
+  renderKpis();
+  const counts = {
+    deposits: D.deposits.filter((d) => (d.status || "pending") === "pending").length,
+    orders: D.orders.filter((o) => (o.status || "pending") === "pending").length,
+    tickets: D.tickets.filter((t) => (t.status || "open") === "open").length
+  };
+  $("#tabs").innerHTML = TABS.map(([k, t]) =>
+    `<button class="${tab === k ? "on" : ""}" data-t="${k}">${t}${counts[k] ? `<span class="dot-cnt">${counts[k]}</span>` : ""}</button>`
+  ).join("");
+  document.querySelectorAll("#tabs button").forEach((b) => {
+    b.addEventListener("click", () => { tab = b.dataset.t; draw(); });
+  });
+  $("#main").innerHTML = V[tab]();
+  bindMainEvents();
+}
+
+$("#refreshBtn").addEventListener("click", () => runAction($("#refreshBtn"), async () => {
   await loadAll();
   draw();
   showToast("تم تحديث البيانات ✓", "s");
-});
+}));
 
 try {
   await authReady;
@@ -1394,7 +1423,7 @@ try {
   console.error("authReady error:", err);
 }
 
-onAuthStateChanged(auth, async u => {
+onAuthStateChanged(auth, async (u) => {
   if (!u) {
     $("#lErr").textContent = "";
     return scr("login");
