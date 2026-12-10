@@ -25,12 +25,17 @@ import {
   serverTimestamp
 } from "./shared-core.js";
 
+const PUSH_WORKER_URL = "https://tokyo.sdkhyrallh08.workers.dev";
+// ضع هنا VAPID Public Key من Firebase Console -> Cloud Messaging -> Web push certificates إذا رغبت
+const FCM_VAPID_KEY = "";
+
 const state = {
   firebaseReady: false,
   auth: null,
   db: null,
   user: null,
   isAdmin: false,
+  pushRegistered: false,
   activeTab: "orders",
   categories: [],
   subcategories: [],
@@ -39,6 +44,58 @@ const state = {
   walletTx: [],
   paymentMethods: []
 };
+
+async function syncAdminPushToken(user) {
+  if (!user || state.pushRegistered) return;
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
+
+  try {
+    let permission = Notification.permission;
+    if (permission === "default") {
+      permission = await Notification.requestPermission();
+    }
+    if (permission !== "granted") return;
+
+    if (!window.firebase?.apps?.length && window.firebase?.initializeApp) {
+      window.firebase.initializeApp({
+        apiKey: "AIzaSyDn1JGRcu86y4uqevA8XP_SKzoWVrWOf5k",
+        authDomain: "multitenant-a04d8.firebaseapp.com",
+        projectId: "multitenant-a04d8",
+        storageBucket: "multitenant-a04d8.firebasestorage.app",
+        messagingSenderId: "1068100234025",
+        appId: "1:1068100234025:web:73ac045bdd30d20ddfa538"
+      });
+    }
+
+    if (!window.firebase?.messaging) return;
+
+    const swRegistration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+    const messaging = window.firebase.messaging();
+    const tokenOptions = { serviceWorkerRegistration: swRegistration };
+    if (FCM_VAPID_KEY) {
+      tokenOptions.vapidKey = FCM_VAPID_KEY;
+    }
+
+    const fcmToken = await messaging.getToken(tokenOptions);
+    if (!fcmToken) return;
+
+    const idToken = await user.getIdToken();
+    const res = await fetch(`${PUSH_WORKER_URL}/push/token`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`
+      },
+      body: JSON.stringify({ token: fcmToken })
+    });
+
+    if (res.ok) {
+      state.pushRegistered = true;
+    }
+  } catch (err) {
+    console.warn("[TOKYO push setup]", err);
+  }
+}
 
 function askConfirmation(title, message, onConfirm) {
   const modal = document.getElementById("confirmModal");
@@ -103,6 +160,7 @@ function bindAdminShell() {
   });
 
   document.getElementById("adminLogoutBtn")?.addEventListener("click", async () => {
+    state.pushRegistered = false;
     await signOut(state.auth);
     showToast("تم تسجيل الخروج.", "info");
   });
@@ -752,6 +810,7 @@ function bootAdmin() {
     state.user = user || null;
     if (!user) {
       state.isAdmin = false;
+      state.pushRegistered = false;
       renderGate();
       return;
     }
@@ -768,6 +827,7 @@ function bootAdmin() {
     document.getElementById("adminLayout").hidden = false;
     document.getElementById("adminLogoutBtn").hidden = false;
     await loadAllAdminData();
+    await syncAdminPushToken(user);
   });
 }
 
