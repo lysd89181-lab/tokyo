@@ -48,7 +48,7 @@ a{color:inherit;text-decoration:none}
 /* Layout */
 .app-frame{max-width:1180px;margin:0 auto;padding:14px 14px calc(36px + var(--safe-b))}
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   background:var(--panel);border:1px solid var(--border);border-radius:18px;
   padding:12px 16px;margin-bottom:14px
 }
@@ -62,7 +62,7 @@ a{color:inherit;text-decoration:none}
 .logo-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h1{font-size:17px;font-weight:900;line-height:1.2}
 .brand small{display:block;font-size:11.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 /* KPI Strip */
 .kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
@@ -221,9 +221,10 @@ textarea.inp{min-height:82px;resize:vertical}
         </div>
       </div>
       <div class="top-actions">
-        <button class="btn btn-sec" id="refreshBtn" title="تحديث البيانات">تحديث</button>
+        <button class="btn btn-primary" id="pushBtn" type="button">تفعيل الإشعارات</button>
+        <button class="btn btn-sec" id="refreshBtn" type="button" title="تحديث البيانات">تحديث</button>
         <a class="btn btn-gold" href="index.html">المتجر</a>
-        <button class="btn btn-bad" id="out">خروج</button>
+        <button class="btn btn-bad" id="out" type="button">خروج</button>
       </div>
     </header>
 
@@ -236,6 +237,9 @@ textarea.inp{min-height:82px;resize:vertical}
 <div class="modal-bg" id="sbg"></div>
 <div class="modal" id="sh"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+
 <script type="module">
 import {
   auth, db, esc, errMsg, authReady, PAY, FUL, badge, fdate,
@@ -245,6 +249,9 @@ import {
 import {
   addDoc, updateDoc, deleteDoc, serverTimestamp, increment
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const PUSH_WORKER_URL = "https://tokyo.sdkhyrallh08.workers.dev";
+const FCM_VAPID_KEY = "";
 
 const $ = s => document.querySelector(s);
 const scr = id => document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== id));
@@ -294,6 +301,80 @@ async function runAction(btn, fn) {
     if (btn) btn.disabled = false;
   }
 }
+
+async function enablePushForAdmin(user, interactive = true) {
+  if (!user) return;
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+    if (interactive) showToast("المتصفح لا يدعم الإشعارات", "e");
+    return;
+  }
+
+  let permission = Notification.permission;
+  if (permission === "denied") {
+    if (interactive) showToast("الإشعارات محظورة من إعدادات المتصفح للموقع", "e");
+    return;
+  }
+  if (permission === "default") {
+    if (!interactive) return;
+    permission = await Notification.requestPermission();
+  }
+  if (permission !== "granted") {
+    if (interactive) showToast("لم يتم السماح بالإشعارات", "e");
+    return;
+  }
+
+  if (window.firebase && !window.firebase.apps.length) {
+    window.firebase.initializeApp({
+      apiKey: "AIzaSyDn1JGRcu86y4uqevA8XP_SKzoWVrWOf5k",
+      authDomain: "multitenant-a04d8.firebaseapp.com",
+      projectId: "multitenant-a04d8",
+      storageBucket: "multitenant-a04d8.firebasestorage.app",
+      messagingSenderId: "1068100234025",
+      appId: "1:1068100234025:web:73ac045bdd30d20ddfa538"
+    });
+  }
+
+  const swReg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+  const messaging = window.firebase?.messaging?.();
+  if (!messaging) {
+    if (interactive) showToast("تعذر تهيئة Firebase Messaging", "e");
+    return;
+  }
+
+  const opts = { serviceWorkerRegistration: swReg };
+  if (FCM_VAPID_KEY) opts.vapidKey = FCM_VAPID_KEY;
+
+  const fcmToken = await messaging.getToken(opts);
+  if (!fcmToken) {
+    if (interactive) showToast("لم يتم الحصول على رمز الإشعار", "e");
+    return;
+  }
+
+  const idToken = await user.getIdToken();
+  const res = await fetch(`${PUSH_WORKER_URL}/push/token`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${idToken}`
+    },
+    body: JSON.stringify({ token: fcmToken })
+  });
+
+  if (!res.ok) {
+    throw new Error("فشل حفظ رمز الإشعار في الخادم");
+  }
+
+  if ($("#pushBtn")) {
+    $("#pushBtn").textContent = "الإشعارات مفعّلة ✓";
+  }
+  if (interactive) {
+    showToast("تم تفعيل الإشعارات وربطها بحسابك ✓", "s");
+  }
+}
+
+$("#pushBtn")?.addEventListener("click", () => {
+  runAction($("#pushBtn"), () => enablePushForAdmin(auth.currentUser, true));
+});
 
 function toSafeDataUrl(file, maxW = 900, maxH = 520, quality = 0.68) {
   return new Promise((resolve, reject) => {
@@ -1275,6 +1356,7 @@ onAuthStateChanged(auth, async u => {
     await loadAll();
     draw();
     applyBrandMark();
+    await enablePushForAdmin(u, false);
   } catch (err) {
     console.error(err);
     $("#lErr").textContent = "تعذر التحقق من صلاحية المستخدم في Firestore.";
