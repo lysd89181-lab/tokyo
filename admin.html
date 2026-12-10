@@ -12,187 +12,77 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap">
 <style>
 :root{
-  --bg:#070B14;
-  --panel:#0E1526;
-  --panel-2:#141E36;
-  --panel-3:#1A2744;
-  --border:#1F2D4A;
-  --border-hi:#2F4D85;
-  --accent:#2563EB;
-  --accent-2:#60A5FA;
-  --gold:#FACC15;
-  --gold-ink:#090D16;
-  --ok:#10B981;
-  --warn:#F59E0B;
-  --bad:#EF4444;
-  --ink:#F1F5FF;
-  --sub:#94A3B8;
-  --muted:#64748B;
+  --bg:#070B14;--panel:#0E1526;--panel-2:#141E36;--border:#1F2D4A;--border-hi:#2F4D85;
+  --accent:#2563EB;--accent-2:#60A5FA;--gold:#FACC15;--gold-ink:#090D16;
+  --ok:#10B981;--warn:#F59E0B;--bad:#EF4444;--ink:#F1F5FF;--sub:#94A3B8;
   --safe-b:env(safe-area-inset-bottom,0px)
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{
-  font-family:'Cairo',system-ui,sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-  font-size:14.5px;
-  line-height:1.55;
-  min-height:100vh;
-}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.55;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:none;cursor:pointer}
 a{color:inherit;text-decoration:none}
 .hidden,[hidden]{display:none!important}
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-
-/* Layout */
 .app-frame{max-width:1180px;margin:0 auto;padding:14px 14px calc(36px + var(--safe-b))}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  background:var(--panel);border:1px solid var(--border);border-radius:18px;
-  padding:12px 16px;margin-bottom:14px
-}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:12px 16px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.logo-mark{
-  width:42px;height:42px;border-radius:50%;
-  background:#1D4ED8;border:2px solid #3B82F6;
-  color:#fff;font-weight:900;font-size:17px;
-  display:grid;place-items:center;flex-shrink:0;overflow:hidden
-}
+.logo-mark{width:42px;height:42px;border-radius:50%;background:#1D4ED8;border:2px solid #3B82F6;color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
 .logo-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h1{font-size:17px;font-weight:900;line-height:1.2}
 .brand small{display:block;font-size:11.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-
-/* KPI Strip */
 .kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 @media(min-width:760px){.kpi-row{grid-template-columns:repeat(4,1fr)}}
-.kpi{
-  background:var(--panel);border:1px solid var(--border);border-radius:16px;
-  padding:12px 14px;display:flex;flex-direction:column;gap:2px
-}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .kpi span{font-size:12px;color:var(--sub);font-weight:700}
 .kpi b{font-size:20px;font-weight:900}
-.kpi.k-gold b{color:var(--gold)}
-.kpi.k-warn b{color:var(--warn)}
-.kpi.k-blue b{color:var(--accent-2)}
-
-/* Navigation Pills */
-.nav-bar{
-  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
-  padding:6px;background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;margin-bottom:16px;position:sticky;top:8px;z-index:15
-}
+.kpi.k-gold b{color:var(--gold)}.kpi.k-warn b{color:var(--warn)}.kpi.k-blue b{color:var(--accent-2)}
+.nav-bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px;background:var(--panel);border:1px solid var(--border);border-radius:16px;margin-bottom:16px;position:sticky;top:8px;z-index:15}
 .nav-bar::-webkit-scrollbar{display:none}
-.nav-bar button{
-  white-space:nowrap;padding:9px 15px;border-radius:11px;
-  font-size:13.5px;font-weight:800;color:var(--sub);
-  display:inline-flex;align-items:center;gap:7px;transition:.15s
-}
+.nav-bar button{white-space:nowrap;padding:9px 15px;border-radius:11px;font-size:13.5px;font-weight:800;color:var(--sub);display:inline-flex;align-items:center;gap:7px;transition:.15s}
 .nav-bar button.on{background:var(--accent);color:#fff}
-.nav-bar .dot-cnt{
-  background:rgba(0,0,0,.28);color:var(--gold);padding:1px 7px;border-radius:99px;font-size:11px;font-weight:900
-}
-
-/* Grid & Cards */
+.nav-bar .dot-cnt{background:rgba(0,0,0,.28);color:var(--gold);padding:1px 7px;border-radius:99px;font-size:11px;font-weight:900}
 .grid-cards{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:760px){.grid-cards{grid-template-columns:repeat(2,1fr)}}
-
-.item-card{
-  background:var(--panel);border:1px solid var(--border);border-radius:18px;
-  padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px
-}
+.item-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .item-head{display:flex;align-items:flex-start;gap:12px}
-.media-box{
-  width:60px;height:60px;border-radius:14px;background:var(--panel-2);
-  border:1px solid var(--border);overflow:hidden;flex-shrink:0;
-  display:grid;place-items:center;font-weight:900;font-size:12px;color:var(--sub);text-align:center
-}
+.media-box{width:60px;height:60px;border-radius:14px;background:var(--panel-2);border:1px solid var(--border);overflow:hidden;flex-shrink:0;display:grid;place-items:center;font-weight:900;font-size:12px;color:var(--sub);text-align:center}
 .media-box img{width:100%;height:100%;object-fit:cover;display:block}
-.banner-img{width:100%;height:140px;object-fit:cover;border-radius:13px;border:1px solid var(--border);background:var(--panel-2)}
 .item-info{flex:1;min-width:0}
 .item-info h3{font-size:15.5px;font-weight:900;line-height:1.3}
 .item-meta{font-size:12.5px;color:var(--sub);margin-top:3px}
 .item-actions{display:flex;flex-wrap:wrap;gap:7px;padding-top:10px;border-top:1px solid var(--border)}
-
-.toolbar{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-  background:var(--panel);border:1px solid var(--border);border-radius:16px;
-  padding:12px 14px;margin-bottom:14px
-}
-.filter-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.filter-pills button{
-  padding:6px 13px;border-radius:10px;font-size:12.5px;font-weight:800;
-  background:var(--panel);border:1px solid var(--border);color:var(--sub)
-}
-.filter-pills button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-
-/* Badges & Buttons */
-.pill,.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid;white-space:nowrap}
-.p-ok,.b-done{color:#34D399;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
-.p-warn,.b-pend{color:var(--gold);background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.35)}
-.p-info,.b-proc{color:var(--accent-2);background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.38)}
-.p-bad,.b-canc{color:#FCA5A5;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
-
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding:8px 14px;border-radius:11px;font-size:13px;font-weight:800;transition:.15s
-}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid;white-space:nowrap}
+.p-ok{color:#34D399;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35)}
+.p-warn{color:var(--gold);background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.35)}
+.p-info{color:var(--accent-2);background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.38)}
+.p-bad{color:#FCA5A5;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:11px;font-size:13px;font-weight:800;transition:.15s}
 .btn.full{width:100%;padding:12px}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-gold{background:var(--gold);color:var(--gold-ink)}
 .btn-sec{background:var(--panel-2);border:1px solid var(--border-hi);color:var(--ink)}
-.btn-warn{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);color:var(--warn)}
 .btn-bad{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.4);color:#FCA5A5}
 .btn[disabled]{opacity:.5;pointer-events:none}
-
-/* Forms & Modal */
 .fld{margin-bottom:12px}
-.fld label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
-.inp{
-  width:100%;background:var(--bg);border:1px solid var(--border);
-  border-radius:11px;padding:10px 12px;font-size:14px;outline:none
-}
+.inp{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:10px 12px;font-size:14px;outline:none}
 .inp:focus{border-color:var(--accent-2)}
-textarea.inp{min-height:82px;resize:vertical}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chk-line{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;margin-bottom:11px;cursor:pointer}
-.chk-line input{width:19px;height:19px;accent-color:var(--accent)}
-
-.modal-bg{position:fixed;inset:0;background:rgba(2,6,15,.76);z-index:40;opacity:0;pointer-events:none;transition:.2s}
-.modal-bg.on{opacity:1;pointer-events:auto}
-.modal{
-  position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:94%;max-width:560px;
-  max-height:90vh;overflow-y:auto;z-index:41;opacity:0;pointer-events:none;transition:.2s;
-  background:var(--panel);border:1px solid var(--border-hi);border-radius:20px;padding:18px
-}
-.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.modal-head h3{font-size:17px;font-weight:900}
-.prev-img{max-height:140px;border-radius:12px;border:1px solid var(--border);margin-top:8px;display:block}
-
-#toast{
-  position:fixed;top:16px;left:50%;transform:translate(-50%,-160%);z-index:70;
-  padding:10px 18px;border-radius:12px;background:var(--panel-2);border:1px solid var(--border-hi);
-  font-weight:800;font-size:13.5px;transition:.25s;max-width:92%;text-align:center
-}
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-160%);z-index:70;padding:10px 18px;border-radius:12px;background:var(--panel-2);border:1px solid var(--border-hi);font-weight:800;font-size:13.5px;transition:.25s;max-width:92%;text-align:center}
 #toast.on{transform:translate(-50%,0)}
 #toast.e{background:#2A0D16;border-color:var(--bad);color:#FECDD3}
 #toast.s{background:#09291E;border-color:var(--ok);color:#A7F3D0}
-
 .auth-wrap{max-width:410px;margin:64px auto;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:24px;text-align:center}
 .auth-wrap .logo-mark{width:64px;height:64px;font-size:24px;margin:0 auto 12px}
 .empty{text-align:center;color:var(--sub);padding:34px 12px;background:var(--panel);border:1px dashed var(--border);border-radius:16px}
-.kv-line{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
-.kv-line:last-child{border-bottom:none}
-.kv-line span{color:var(--sub)}
 </style>
 </head>
 <body>
 <div id="toast"></div>
 
 <div class="app-frame">
-  <section id="login" class="auth-wrap hidden">
+  <section id="login" class="auth-wrap">
     <div class="logo-mark" data-tk-badge>to</div>
     <h2 style="margin-bottom:6px">مركز إدارة TOKYO</h2>
     <p style="font-size:13px;color:var(--sub);margin-bottom:16px">سجّل الدخول بحساب الإدارة</p>
@@ -223,41 +113,44 @@ textarea.inp{min-height:82px;resize:vertical}
       <div class="top-actions">
         <button class="btn btn-primary" id="pushBtn" type="button">تفعيل الإشعارات</button>
         <button class="btn btn-gold" id="testPushBtn" type="button">إرسال إشعار تجريبي</button>
-        <button class="btn btn-sec" id="refreshBtn" type="button" title="تحديث البيانات">تحديث</button>
+        <button class="btn btn-sec" id="refreshBtn" type="button">تحديث</button>
         <a class="btn btn-gold" href="index.html">المتجر</a>
         <button class="btn btn-bad" id="out" type="button">خروج</button>
       </div>
     </header>
-
     <div class="kpi-row" id="kpis"></div>
     <nav class="nav-bar" id="tabs"></nav>
     <main id="main"></main>
   </section>
 </div>
 
-<div class="modal-bg" id="sbg"></div>
-<div class="modal" id="sh"></div>
-
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
 
 <script type="module">
 import {
-  auth, db, esc, errMsg, authReady, PAY, FUL, badge, fdate,
+  auth, db, esc, errMsg, authReady, fdate,
   onAuthStateChanged, signInWithEmailAndPassword, signOut,
-  collection, doc, getDoc, setDoc, getDocs, query, limit
+  collection, doc, getDoc, getDocs, query, limit
 } from "./lib.js";
-import {
-  addDoc, updateDoc, deleteDoc, serverTimestamp, increment
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const PUSH_WORKER_URL = "https://tokyo.sdkhyrallh08.workers.dev";
 const FCM_VAPID_KEY = "";
 
 const $ = s => document.querySelector(s);
-const scr = id => document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== id));
+const scr = id => ["login", "noadmin", "panel"].forEach(s => {
+  const el = document.getElementById(s);
+  if (el) el.classList.toggle("hidden", s !== id);
+});
 const fmtMoney = (minor, cur = "د.ل") => `<span class="num">${((Number(minor) || 0) / 100).toFixed(2)}</span> ${esc(cur)}`;
-const toMinor = v => Math.round(parseFloat(String(v || "0").replace(",", ".")) * 100);
+
+function showToast(msg, type = "") {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.className = "on " + type;
+  clearTimeout(showToast.t);
+  showToast.t = setTimeout(() => { el.className = ""; }, 3200);
+}
 
 function applyBrandMark() {
   document.querySelectorAll("[data-tk-badge]").forEach(box => {
@@ -269,61 +162,107 @@ function applyBrandMark() {
 }
 applyBrandMark();
 
-function openModal(html) {
-  $("#sh").innerHTML = html;
-  $("#sh").classList.add("on");
-  $("#sbg").classList.add("on");
-  $("#sh").scrollTop = 0;
-}
-function closeModal() {
-  $("#sh").classList.remove("on");
-  $("#sbg").classList.remove("on");
-}
-window.closeModal = closeModal;
-$("#sbg").onclick = closeModal;
-
-function showToast(msg, type = "") {
-  const el = $("#toast");
-  el.textContent = msg;
-  el.className = "on " + type;
-  clearTimeout(showToast.t);
-  showToast.t = setTimeout(() => { el.className = ""; }, 3200);
-}
-
-async function runAction(btn, fn) {
-  if (btn) btn.disabled = true;
+async function checkAdminRole(u) {
+  if (!u || !u.uid) return { ok: false, reason: "لا يوجد مستخدم مسجل." };
   try {
-    await fn();
-  } catch (e) {
-    console.error("Admin Action Error:", e);
-    const code = e?.code ? ` (${e.code})` : "";
-    showToast((errMsg(e) || e.message || "حدث خطأ أثناء الحفظ") + code, "e");
+    const snap = await getDoc(doc(db, "users", u.uid));
+    if (!snap.exists()) {
+      return { ok: false, reason: `فشل التحقق من المستندات: المستند users/${u.uid} غير موجود.` };
+    }
+    const role = snap.data()?.role;
+    if (role !== "admin") {
+      return { ok: false, reason: `حسابك لا يملك رتبة admin (الحالة الحالية: ${role || "غير محددة"}).` };
+    }
+    return { ok: true, reason: "" };
+  } catch (err) {
+    return { ok: false, reason: `فشل التحقق من المستندات: ${err?.code || err?.message || "خطأ في Firestore"}` };
+  }
+}
+
+$("#lf").onsubmit = async e => {
+  e.preventDefault();
+  $("#lErr").textContent = "جاري التحقق من الحساب...";
+  $("#lB").disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, $("#lE").value.trim(), $("#lP").value);
+    $("#lErr").textContent = "";
+  } catch (err) {
+    $("#lErr").textContent = errMsg(err) || "كلمة السر أو البريد غير صحيح.";
   } finally {
-    if (btn) btn.disabled = false;
+    $("#lB").disabled = false;
+  }
+};
+
+$("#out").onclick = $("#out2").onclick = async () => {
+  await signOut(auth);
+  scr("login");
+};
+
+const D = { orders: [], deposits: [], products: [], users: [] };
+let tab = "orders";
+
+async function loadAll() {
+  const safeGet = async (colName) => {
+    try {
+      const snap = await getDocs(query(collection(db, colName), limit(100)));
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch (_) {
+      return [];
+    }
+  };
+  const [orders, deposits, products, users] = await Promise.all([
+    safeGet("orders"), safeGet("deposits"), safeGet("products"), safeGet("users")
+  ]);
+  D.orders = orders;
+  D.deposits = deposits;
+  D.products = products;
+  D.users = users;
+}
+
+function draw() {
+  $("#kpis").innerHTML = `
+    <div class="kpi k-warn"><span>الإيداعات</span><b class="num">${D.deposits.length}</b></div>
+    <div class="kpi k-blue"><span>الطلبات</span><b class="num">${D.orders.length}</b></div>
+    <div class="kpi k-gold"><span>المنتجات</span><b class="num">${D.products.length}</b></div>
+    <div class="kpi"><span>المستخدمون</span><b class="num">${D.users.length}</b></div>
+  `;
+  const tabs = [["orders", "الطلبات"], ["deposits", "الإيداعات"], ["products", "المنتجات"], ["users", "المستخدمين"]];
+  $("#tabs").innerHTML = tabs.map(([k, t]) =>
+    `<button class="${tab === k ? "on" : ""}" data-t="${k}">${t}</button>`
+  ).join("");
+  document.querySelectorAll("#tabs button").forEach(b => {
+    b.onclick = () => { tab = b.dataset.t; draw(); };
+  });
+
+  if (tab === "orders") {
+    $("#main").innerHTML = D.orders.length
+      ? `<div class="grid-cards">${D.orders.map(o => `<div class="item-card"><div><h3>${esc(o.productName || "طلب")}</h3><div class="item-meta">${fdate(o.createdAt)} · ${fmtMoney(o.price ?? o.total ?? 0)}</div></div><span class="pill p-info">${esc(o.status || "pending")}</span></div>`).join("")}</div>`
+      : `<div class="empty">لا توجد طلبات حالياً.</div>`;
+  } else if (tab === "deposits") {
+    $("#main").innerHTML = D.deposits.length
+      ? `<div class="grid-cards">${D.deposits.map(d => `<div class="item-card"><div><h3>${esc(d.methodName || "إيداع")}</h3><div class="item-meta">${fdate(d.createdAt)} · ${fmtMoney(d.creditedAmount ?? d.amount ?? 0)}</div></div><span class="pill p-warn">${esc(d.status || "pending")}</span></div>`).join("")}</div>`
+      : `<div class="empty">لا توجد إيداعات حالياً.</div>`;
+  } else if (tab === "products") {
+    $("#main").innerHTML = D.products.length
+      ? `<div class="grid-cards">${D.products.map(p => `<div class="item-card"><div><h3>${esc(p.name || "منتج")}</h3><div class="item-meta">${fmtMoney(p.price ?? 0)}</div></div><span class="pill p-ok">متوفر</span></div>`).join("")}</div>`
+      : `<div class="empty">لا توجد منتجات حالياً.</div>`;
+  } else {
+    $("#main").innerHTML = D.users.length
+      ? `<div class="grid-cards">${D.users.map(u => `<div class="item-card"><div><h3>${esc(u.name || u.email || u.id)}</h3><div class="item-meta">${fmtMoney(u.walletBalance ?? 0)}</div></div><span class="pill p-info">${esc(u.role || "user")}</span></div>`).join("")}</div>`
+      : `<div class="empty">لا يوجد مستخدمون حالياً.</div>`;
   }
 }
 
 async function enablePushForAdmin(user, interactive = true) {
-  if (!user) return;
-  if (!("Notification" in window) || !("serviceWorker" in navigator)) {
-    if (interactive) showToast("المتصفح لا يدعم الإشعارات", "e");
-    return;
-  }
-
+  if (!user || !("Notification" in window) || !("serviceWorker" in navigator)) return;
   let permission = Notification.permission;
-  if (permission === "denied") {
-    if (interactive) showToast("الإشعارات محظورة من إعدادات المتصفح للموقع", "e");
-    return;
-  }
-  if (permission === "default") {
-    if (!interactive) return;
+  if (permission === "default" && interactive) {
     permission = await Notification.requestPermission();
   }
   if (permission !== "granted") {
     if (interactive) showToast("لم يتم السماح بالإشعارات", "e");
     return;
   }
-
   if (window.firebase && !window.firebase.apps.length) {
     window.firebase.initializeApp({
       apiKey: "AIzaSyDn1JGRcu86y4uqevA8XP_SKzoWVrWOf5k",
@@ -334,1092 +273,66 @@ async function enablePushForAdmin(user, interactive = true) {
       appId: "1:1068100234025:web:73ac045bdd30d20ddfa538"
     });
   }
-
   const swReg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
   const messaging = window.firebase?.messaging?.();
-  if (!messaging) {
-    if (interactive) showToast("تعذر تهيئة Firebase Messaging", "e");
-    return;
-  }
-
+  if (!messaging) return;
   const opts = { serviceWorkerRegistration: swReg };
   if (FCM_VAPID_KEY) opts.vapidKey = FCM_VAPID_KEY;
-
   const fcmToken = await messaging.getToken(opts);
-  if (!fcmToken) {
-    if (interactive) showToast("لم يتم الحصول على رمز الإشعار", "e");
-    return;
-  }
-
+  if (!fcmToken) return;
   const idToken = await user.getIdToken();
   const res = await fetch(`${PUSH_WORKER_URL}/push/token`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${idToken}`
-    },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
     body: JSON.stringify({ token: fcmToken })
   });
-
-  if (!res.ok) {
-    throw new Error("فشل حفظ رمز الإشعار في الخادم");
-  }
-
-  if ($("#pushBtn")) {
+  if (res.ok) {
     $("#pushBtn").textContent = "الإشعارات مفعّلة ✓";
-  }
-  if (interactive) {
-    showToast("تم تفعيل الإشعارات وربطها بحسابك ✓", "s");
+    if (interactive) showToast("تم تفعيل الإشعارات ✓", "s");
   }
 }
 
-async function sendTestPushNotification() {
+$("#pushBtn").onclick = () => enablePushForAdmin(auth.currentUser, true);
+$("#testPushBtn").onclick = async () => {
   const u = auth.currentUser;
-  if (!u) {
-    showToast("سجّل الدخول كأدمن أولاً", "e");
-    return;
-  }
+  if (!u) return showToast("سجّل الدخول أولاً", "e");
   await enablePushForAdmin(u, true);
   const idToken = await u.getIdToken();
   const res = await fetch(`${PUSH_WORKER_URL}/push/notify`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${idToken}`
-    },
-    body: JSON.stringify({
-      title: "إشعار تجريبي — TOKYO",
-      body: "لو وصلك هذا الإشعار فنظام الإشعارات شغال ✓",
-      url: "/admin.html"
-    })
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${idToken}` },
+    body: JSON.stringify({ title: "إشعار تجريبي — TOKYO", body: "الإشعارات تعمل بنجاح ✓", url: "/admin.html" })
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.ok === false) {
-    throw new Error(data.error || `فشل الإرسال (${res.status})`);
-  }
-  showToast("تم إرسال الإشعار التجريبي ✓", "s");
-}
-
-$("#pushBtn")?.addEventListener("click", () => {
-  runAction($("#pushBtn"), () => enablePushForAdmin(auth.currentUser, true));
-});
-
-$("#testPushBtn")?.addEventListener("click", () => {
-  runAction($("#testPushBtn"), sendTestPushNotification);
-});
-
-function toSafeDataUrl(file, maxW = 900, maxH = 520, quality = 0.68) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      let { width: w, height: h } = img;
-      const ratio = Math.min(1, maxW / w, maxH / h);
-      w = Math.max(1, Math.round(w * ratio));
-      h = Math.max(1, Math.round(h * ratio));
-
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#070B14";
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-
-      let q = quality;
-      let out = canvas.toDataURL("image/jpeg", q);
-      while (out.length > 220000 && q > 0.35) {
-        q -= 0.1;
-        out = canvas.toDataURL("image/jpeg", q);
-      }
-      URL.revokeObjectURL(url);
-      if (out.length > 350000) {
-        reject(new Error("الصورة كبيرة جداً، اختر صورة أصغر أو استخدم رابطاً مباشراً"));
-        return;
-      }
-      resolve(out);
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("تعذر قراءة ملف الصورة"));
-    };
-    img.src = url;
-  });
-}
-
-async function checkAdminStatus(u) {
-  if (!u || !u.uid) return { ok: false, reason: "لا يوجد مستخدم مسجل." };
-  try {
-    const snap = await getDoc(doc(db, "users", u.uid));
-    if (!snap.exists()) {
-      return { ok: false, reason: `المستند users/${u.uid} غير موجود في Firestore.` };
-    }
-    const role = snap.data()?.role;
-    if (role !== "admin") {
-      return { ok: false, reason: `رتبة الحساب الحالية هي (${role || "غير محددة"}) وليست admin.` };
-    }
-    return { ok: true, reason: "" };
-  } catch (err) {
-    return { ok: false, reason: `فشل قراءة صلاحية الأدمن: ${err?.code || err?.message || "خطأ في Firestore"}` };
-  }
-}
-
-$("#lf").onsubmit = async e => {
-  e.preventDefault();
-  $("#lErr").textContent = "جاري التحقق من الحساب...";
-  if ($("#lB")) $("#lB").disabled = true;
-  try {
-    await signInWithEmailAndPassword(auth, $("#lE").value.trim(), $("#lP").value);
-    $("#lErr").textContent = "";
-  } catch (err) {
-    $("#lErr").textContent = errMsg(err) || "بيانات الدخول غير صحيحة.";
-  } finally {
-    if ($("#lB")) $("#lB").disabled = false;
-  }
+  if (res.ok) showToast("تم إرسال الإشعار التجريبي ✓", "s");
+  else showToast("تعذر إرسال الإشعار التجريبي", "e");
 };
-$("#out").onclick = $("#out2").onclick = () => signOut(auth);
-
-const DEF_METHODS = [
-  { id: "libyana", name: "ليبيانا", image: "", account: "", note: "حوّل الرصيد ثم أدخل الرقم المحوّل منه", feePercent: 0, requiresReceipt: false, inputLabel: "الرقم المحوّل منه", active: true },
-  { id: "almadar", name: "المدار", image: "", account: "", note: "حوّل الرصيد ثم أدخل الرقم المحوّل منه", feePercent: 0, requiresReceipt: false, inputLabel: "الرقم المحوّل منه", active: true },
-  { id: "bank", name: "تحويل مصرفي", image: "", account: "", note: "أرفق صورة إيصال التحويل المصرفي", feePercent: 0, requiresReceipt: true, inputLabel: "رقم الحساب المحوّل منه", active: true },
-  { id: "usdt", name: "USDT", image: "", account: "", note: "شبكة TRC20 — تُخصم عمولة 5%", feePercent: 5, requiresReceipt: true, inputLabel: "رقم العملية (TxID)", active: true }
-];
-
-const D = {
-  cats: [],
-  products: [],
-  banners: [],
-  orders: [],
-  deposits: [],
-  tickets: [],
-  users: [],
-  paymentMethods: [],
-  settings: {}
-};
-
-let tab = "payments", ofil = "all", dfil = "all", kfil = "all", uq = "", pq = "", pcf = "";
-
-const TABS = [
-  ["payments", "طرق الدفع"],
-  ["deposits", "الإيداعات"],
-  ["orders", "الطلبات"],
-  ["products", "المنتجات"],
-  ["cats", "الأقسام"],
-  ["banners", "البنرات"],
-  ["tickets", "التذاكر"],
-  ["users", "المستخدمين"],
-  ["settings", "الدعم والإعدادات"]
-];
-
-async function loadAll() {
-  const safeGet = async (colName, max = 120) => {
-    try {
-      const snap = await getDocs(query(collection(db, colName), limit(max)));
-      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    } catch (e) {
-      console.warn("Read warning on", colName, e);
-      return [];
-    }
-  };
-  const [cats, products, banners, orders, deposits, tickets, users, sSnap] = await Promise.all([
-    safeGet("categories", 100),
-    safeGet("products", 250),
-    safeGet("banners", 50),
-    safeGet("orders", 120),
-    safeGet("deposits", 120),
-    safeGet("tickets", 100),
-    safeGet("users", 250),
-    getDoc(doc(db, "settings", "public"))
-  ]);
-  const byTime = (a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
-  D.cats = cats.sort((a, b) => (a.order || 0) - (b.order || 0));
-  D.products = products;
-  D.banners = banners.sort((a, b) => (a.order || 0) - (b.order || 0));
-  D.orders = orders.sort(byTime);
-  D.deposits = deposits.sort(byTime);
-  D.tickets = tickets.sort(byTime);
-  D.users = users;
-
-  const sd = sSnap.exists() ? sSnap.data() : {};
-  D.settings = {
-    currency: "د.ل",
-    whatsapp: sd.whatsapp || "",
-    telegram: sd.telegram || "",
-    paymentInstructions: sd.paymentInstructions || "",
-    supportText: sd.supportText || "",
-    ...sd
-  };
-
-  if (Array.isArray(sd.paymentMethods) && sd.paymentMethods.length) {
-    D.paymentMethods = sd.paymentMethods.map((m, i) => ({
-      id: m.id || `pm_${i}`,
-      name: m.name || "طريقة دفع",
-      image: m.image || m.imageUrl || "",
-      account: m.account || "",
-      note: m.note || "",
-      feePercent: Number(m.feePercent ?? m.commission ?? 0) || 0,
-      requiresReceipt: m.requiresReceipt !== false,
-      inputLabel: m.inputLabel || "الرقم المحوّل منه / المرجع",
-      active: m.active !== false
-    }));
-  } else {
-    D.paymentMethods = [...DEF_METHODS];
-  }
-}
-
-async function savePaymentMethodsToDb() {
-  await setDoc(doc(db, "settings", "public"), {
-    currency: "د.ل",
-    paymentMethods: D.paymentMethods
-  }, { merge: true });
-}
-
-const catName = id => D.cats.find(c => c.id === id)?.name || "بدون قسم";
-
-const V = {
-  payments() {
-    return `
-      <div class="toolbar">
-        <div>
-          <b style="font-size:15px">طرق شحن المحفظة الموحدة</b>
-          <div style="font-size:12.5px;color:var(--sub)">أضف صوراً وأرقام تحويل، فعّل أو أوقف أي طريقة، وحدد نسبة العمولة %</div>
-        </div>
-        <button class="btn btn-gold" onclick="pmEdit()">+ إضافة طريقة دفع</button>
-      </div>
-
-      ${D.paymentMethods.length ? `<div class="grid-cards">${D.paymentMethods.map((m, idx) => `
-        <div class="item-card">
-          <div>
-            <div class="item-head">
-              <div class="media-box">
-                ${m.image ? `<img src="${esc(m.image)}" alt="">` : "صورة"}
-              </div>
-              <div class="item-info">
-                <h3>${esc(m.name)}</h3>
-                <div class="item-meta">الرقم/الحساب: <b class="num">${esc(m.account || "غير محدد")}</b></div>
-                <div class="item-meta">
-                  العمولة: <b class="num" style="color:${m.feePercent > 0 ? "var(--gold)" : "var(--accent-2)"}">${m.feePercent}%</b>
-                  · ${m.requiresReceipt ? "يتطلب صورة إيصال" : "بدون صورة إيصال"}
-                </div>
-              </div>
-              <span class="pill ${m.active ? "p-ok" : "p-bad"}">${m.active ? "مفعّلة" : "مقفولة"}</span>
-            </div>
-            ${m.note ? `<div style="font-size:12.5px;color:var(--sub);margin-top:8px;background:var(--bg);padding:8px 10px;border-radius:10px">${esc(m.note)}</div>` : ""}
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-sec" onclick="pmEdit(${idx})">تعديل</button>
-            <button class="btn ${m.active ? "btn-warn" : "btn-primary"}" onclick="pmToggle(${idx})">${m.active ? "إقفال" : "تفعيل"}</button>
-            <button class="btn btn-bad" onclick="pmDel(${idx})">حذف</button>
-          </div>
-        </div>
-      `).join("")}</div>` : `<div class="empty">لا توجد طرق دفع مضافة. اضغط «+ إضافة طريقة دفع».</div>`}
-    `;
-  },
-
-  deposits() {
-    const list = D.deposits.filter(d => dfil === "all" || (d.status || "pending") === dfil);
-    return `
-      <div class="filter-pills">
-        ${[["all", "الكل"], ["pending", "قيد المراجعة"], ["approved", "معتمد"], ["rejected", "مرفوض"]].map(([k, t]) =>
-          `<button class="${dfil === k ? "on" : ""}" onclick="setDfil('${k}')">${t}</button>`
-        ).join("")}
-      </div>
-      ${list.length ? `<div class="grid-cards">${list.map(d => {
-        const st = d.status || "pending";
-        const gross = Number(d.amount || 0);
-        const fee = Number(d.feeAmount || 0);
-        const net = Number(d.creditedAmount ?? gross);
-        const receipt = d.shot || d.receiptUrl || d.receiptPath || "";
-        return `
-          <div class="item-card">
-            <div>
-              <div class="item-head">
-                <div class="item-info">
-                  <h3>${esc(d.methodName || "شحن محفظة")}</h3>
-                  <div class="item-meta">${fdate(d.createdAt)} · UID: <span class="num">${esc(d.userId || "")}</span></div>
-                </div>
-                ${badge(PAY[st] || PAY.pending)}
-              </div>
-              <div style="margin-top:10px;background:var(--bg);padding:10px;border-radius:12px">
-                <div class="kv-line"><span>المبلغ المحوّل:</span><b>${fmtMoney(gross)}</b></div>
-                ${fee > 0 ? `<div class="kv-line"><span>العمولة (${d.feePercent || 0}%):</span><b style="color:var(--warn)">− ${fmtMoney(fee)}</b></div>` : ""}
-                <div class="kv-line"><span>الصافي للمحفظة:</span><b style="color:var(--gold)">${fmtMoney(net)}</b></div>
-                ${d.reference ? `<div class="kv-line"><span>المرجع/الرقم:</span><b class="num">${esc(d.reference)}</b></div>` : ""}
-              </div>
-              ${receipt && receipt.startsWith("data:") ? `<img class="prev-img" src="${esc(receipt)}" alt="إيصال">` : ""}
-            </div>
-            <div class="item-actions">
-              ${st !== "approved" ? `<button class="btn btn-primary" onclick="depApprove('${d.id}','${esc(d.userId || "")}',${net})">اعتماد وإضافة ${fmtMoney(net)}</button>` : ""}
-              ${st !== "rejected" ? `<button class="btn btn-bad" onclick="depReject('${d.id}')">رفض</button>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("")}</div>` : `<div class="empty">لا توجد طلبات إيداع حالياً.</div>`}
-    `;
-  },
-
-  orders() {
-    const list = D.orders.filter(o => ofil === "all" || (o.status || o.payment?.status || "pending") === ofil);
-    return `
-      <div class="filter-pills">
-        ${[["all", "الكل"], ["pending", "قيد التنفيذ"], ["done", "مكتمل"], ["cancelled", "ملغي"]].map(([k, t]) =>
-          `<button class="${ofil === k ? "on" : ""}" onclick="setOfil('${k}')">${t}</button>`
-        ).join("")}
-      </div>
-      ${list.length ? `<div class="grid-cards">${list.map(o => {
-        const st = o.status || "pending";
-        const amt = Number(o.price ?? o.total ?? 0);
-        return `
-          <div class="item-card">
-            <div>
-              <div class="item-head">
-                <div class="item-info">
-                  <h3>${esc(o.productName || "طلب")} ${o.optionLabel ? `(${esc(o.optionLabel)})` : ""}</h3>
-                  <div class="item-meta">#${esc(o.no || o.id.slice(0, 6))} · ${fdate(o.createdAt)}</div>
-                </div>
-                <span class="pill ${st === "done" ? "p-ok" : st === "cancelled" ? "p-bad" : "p-warn"}">${st === "done" ? "مكتمل" : st === "cancelled" ? "ملغي" : "قيد التنفيذ"}</span>
-              </div>
-              <div style="margin-top:10px;background:var(--bg);padding:10px;border-radius:12px">
-                <div class="kv-line"><span>المبلغ:</span><b style="color:var(--gold)">${fmtMoney(amt)}</b></div>
-                ${o.input ? `<div class="kv-line"><span>بيانات الحساب:</span><b class="num">${esc(o.input)}</b></div>` : ""}
-                ${(o.delivery || o.deliveryText) ? `<div class="kv-line"><span>التسليم:</span><b>${esc(o.delivery || o.deliveryText)}</b></div>` : ""}
-              </div>
-            </div>
-            <div class="item-actions">
-              <button class="btn btn-primary" onclick="oDeliver('${o.id}')">تسليم وإكمال</button>
-              ${st !== "cancelled" ? `<button class="btn btn-bad" onclick="oCancel('${o.id}')">إلغاء</button>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("")}</div>` : `<div class="empty">لا توجد طلبات.</div>`}
-    `;
-  },
-
-  products() {
-    const q = pq.trim().toLowerCase();
-    const list = D.products.filter(p =>
-      (!pcf || p.categoryId === pcf) &&
-      (!q || String(p.name || "").toLowerCase().includes(q))
-    );
-    return `
-      <div class="toolbar">
-        <div style="display:flex;gap:8px;flex:1;min-width:220px">
-          <input class="inp" id="pq" placeholder="بحث باسم المنتج..." value="${esc(pq)}">
-          <select class="inp" id="pcf" style="max-width:160px">
-            <option value="">كل الأقسام</option>
-            ${D.cats.map(c => `<option value="${esc(c.id)}" ${pcf === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
-          </select>
-        </div>
-        <button class="btn btn-gold" onclick="pEdit()">+ منتج جديد</button>
-      </div>
-
-      ${list.length ? `<div class="grid-cards">${list.map(p => `
-        <div class="item-card">
-          <div class="item-head">
-            <div class="media-box">
-              ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="">` : esc((p.name || "؟").slice(0, 8))}
-            </div>
-            <div class="item-info">
-              <h3>${esc(p.name)}</h3>
-              <div class="item-meta">القسم: ${esc(catName(p.categoryId))} · السعر: <b style="color:var(--gold)">${fmtMoney(p.price)}</b></div>
-              <div class="item-meta">${p.published !== false ? "منشور" : "مخفي"} · ${p.available !== false ? "متوفر" : "غير متوفر"}</div>
-            </div>
-            <span class="pill ${p.published !== false ? "p-ok" : "p-bad"}">${p.published !== false ? "ظاهر" : "مخفي"}</span>
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-sec" onclick="pEdit('${p.id}')">تعديل</button>
-            <button class="btn btn-warn" onclick="pToggle('${p.id}')">${p.available !== false ? "تعطيل" : "تفعيل"}</button>
-            <button class="btn btn-bad" onclick="pDel('${p.id}')">حذف</button>
-          </div>
-        </div>
-      `).join("")}</div>` : `<div class="empty">لا توجد منتجات. اضغط «+ منتج جديد».</div>`}
-    `;
-  },
-
-  cats() {
-    return `
-      <div class="toolbar">
-        <b>الأقسام الرئيسية في المتجر</b>
-        <button class="btn btn-gold" onclick="cEdit()">+ قسم جديد</button>
-      </div>
-      ${D.cats.length ? `<div class="grid-cards">${D.cats.map(c => {
-        const count = D.products.filter(p => p.categoryId === c.id).length;
-        return `
-          <div class="item-card">
-            <div class="item-head">
-              <div class="media-box">${c.imageUrl ? `<img src="${esc(c.imageUrl)}" alt="">` : "قسم"}</div>
-              <div class="item-info">
-                <h3>${esc(c.name)}</h3>
-                <div class="item-meta">الترتيب: ${c.order || 0} · المنتجات: ${count}</div>
-              </div>
-              <span class="pill ${c.published !== false ? "p-ok" : "p-bad"}">${c.published !== false ? "ظاهر" : "مخفي"}</span>
-            </div>
-            <div class="item-actions">
-              <button class="btn btn-sec" onclick="cEdit('${c.id}')">تعديل</button>
-              <button class="btn btn-bad" onclick="cDel('${c.id}')">حذف</button>
-            </div>
-          </div>
-        `;
-      }).join("")}</div>` : `<div class="empty">لا توجد أقسام بعد.</div>`}
-    `;
-  },
-
-  banners() {
-    return `
-      <div class="toolbar">
-        <b>البنرات الإعلانية</b>
-        <button class="btn btn-gold" onclick="bEdit()">+ بنر جديد</button>
-      </div>
-      ${D.banners.length ? `<div class="grid-cards">${D.banners.map(b => `
-        <div class="item-card">
-          <div>
-            ${b.imageUrl ? `<img class="banner-img" src="${esc(b.imageUrl)}" alt="">` : ""}
-            <div class="item-head" style="margin-top:10px">
-              <div class="item-info">
-                <h3>${esc(b.title || "بنر بدون عنوان")}</h3>
-                <div class="item-meta">${esc(b.subtitle || "")}</div>
-                <div class="item-meta">الترتيب: ${b.order || 0}${b.link ? ` · الرابط: ${esc(b.link)}` : ""}</div>
-              </div>
-              <span class="pill ${b.published !== false ? "p-ok" : "p-bad"}">${b.published !== false ? "ظاهر" : "مخفي"}</span>
-            </div>
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-sec" onclick="bEdit('${b.id}')">تعديل</button>
-            <button class="btn btn-warn" onclick="bToggle('${b.id}')">${b.published !== false ? "إخفاء" : "إظهار"}</button>
-            <button class="btn btn-bad" onclick="bDel('${b.id}')">حذف</button>
-          </div>
-        </div>
-      `).join("")}</div>` : `<div class="empty">لا توجد بنرات حالياً.</div>`}
-    `;
-  },
-
-  tickets() {
-    const list = D.tickets.filter(t => kfil === "all" || (t.status || "open") === kfil);
-    return `
-      <div class="filter-pills">
-        ${[["all", "الكل"], ["open", "مفتوحة"], ["closed", "مغلقة"]].map(([k, t]) =>
-          `<button class="${kfil === k ? "on" : ""}" onclick="setKfil('${k}')">${t}</button>`
-        ).join("")}
-      </div>
-      ${list.length ? `<div class="grid-cards">${list.map(t => {
-        const st = t.status || "open";
-        return `
-          <div class="item-card">
-            <div>
-              <div class="item-head">
-                <div class="item-info">
-                  <h3>${esc(t.subject || t.type || "تذكرة دعم")}</h3>
-                  <div class="item-meta">${esc(t.userName || t.userEmail || t.userId || "")} · ${fdate(t.createdAt)}</div>
-                </div>
-                <span class="pill ${st === "closed" ? "p-ok" : "p-warn"}">${st === "closed" ? "مغلقة" : "مفتوحة"}</span>
-              </div>
-              <div style="margin-top:8px;background:var(--bg);padding:9px;border-radius:11px;font-size:13px">${esc(t.message || "")}</div>
-              ${t.reply ? `<div style="margin-top:6px;background:rgba(37,99,235,.15);padding:8px 10px;border-radius:10px;font-size:13px"><b>الرد:</b> ${esc(t.reply)}</div>` : ""}
-            </div>
-            <div class="item-actions">
-              <button class="btn btn-primary" onclick="tReply('${t.id}')">${t.reply ? "تعديل الرد" : "رد على التذكرة"}</button>
-              ${st !== "closed" ? `<button class="btn btn-sec" onclick="tClose('${t.id}')">إغلاق</button>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("")}</div>` : `<div class="empty">لا توجد تذاكر دعم حالياً.</div>`}
-    `;
-  },
-
-  users() {
-    const q = uq.trim().toLowerCase();
-    const list = D.users.filter(u =>
-      !q || [u.name, u.email, u.uid, u.role].some(x => String(x || "").toLowerCase().includes(q))
-    );
-    return `
-      <div class="fld"><input class="inp" id="uq" placeholder="بحث بالاسم أو الإيميل..." value="${esc(uq)}"></div>
-      ${list.length ? `<div class="grid-cards">${list.map(u => {
-        const uid = u.uid || u.id;
-        const bal = Number(u.walletBalance ?? u.balance ?? 0);
-        return `
-          <div class="item-card">
-            <div class="item-head">
-              <div class="item-info">
-                <h3>${esc(u.name || "بدون اسم")}</h3>
-                <div class="item-meta" dir="ltr" style="text-align:right">${esc(u.email || "")}</div>
-                <div class="item-meta">الرصيد: <b style="color:var(--gold)">${fmtMoney(bal)}</b></div>
-              </div>
-              <span class="pill ${u.role === "admin" ? "p-ok" : "p-info"}">${esc(u.role || "user")}</span>
-            </div>
-            <div class="item-actions">
-              <button class="btn btn-gold" onclick="uAdjustWallet('${esc(uid)}','${esc(u.name || "")}',${bal})">تعديل الرصيد</button>
-              <button class="btn btn-sec" onclick="uRole('${esc(uid)}','${u.role === "admin" ? "user" : "admin"}')">
-                ${u.role === "admin" ? "تحويل إلى user" : "ترقية إلى admin"}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("")}</div>` : `<div class="empty">لا يوجد مستخدمون.</div>`}
-    `;
-  },
-
-  settings() {
-    return `
-      <form class="item-card" id="sf" style="max-width:640px">
-        <b style="font-size:16px">إعدادات الدعم والتواصل</b>
-        <div class="row-2">
-          <div class="fld">
-            <label for="sWa">رقم واتساب الدعم</label>
-            <input class="inp num" id="sWa" value="${esc(D.settings.whatsapp || "")}" placeholder="2189...">
-          </div>
-          <div class="fld">
-            <label for="sTg">حساب تيليجرام الدعم</label>
-            <input class="inp num" id="sTg" value="${esc(D.settings.telegram || "")}" placeholder="@username">
-          </div>
-        </div>
-        <div class="fld">
-          <label for="sSup">رسالة الدعم الفني</label>
-          <textarea class="inp" id="sSup">${esc(D.settings.supportText || "")}</textarea>
-        </div>
-        <button class="btn btn-primary full" id="sB" type="submit">حفظ الإعدادات</button>
-      </form>
-    `;
-  }
-};
-
-function renderKpis() {
-  const pendDeps = D.deposits.filter(d => (d.status || "pending") === "pending").length;
-  const pendOrds = D.orders.filter(o => (o.status || "pending") === "pending").length;
-  const openTks = D.tickets.filter(t => (t.status || "open") === "open").length;
-  const activeMethods = D.paymentMethods.filter(m => m.active).length;
-
-  $("#kpis").innerHTML = `
-    <div class="kpi k-gold"><span>طرق الدفع المفعّلة</span><b class="num">${activeMethods} / ${D.paymentMethods.length}</b></div>
-    <div class="kpi k-warn"><span>إيداعات بانتظار المراجعة</span><b class="num">${pendDeps}</b></div>
-    <div class="kpi k-blue"><span>طلبات قيد التنفيذ</span><b class="num">${pendOrds}</b></div>
-    <div class="kpi"><span>تذاكر مفتوحة</span><b class="num">${openTks}</b></div>
-  `;
-}
-
-function draw() {
-  if ($("#panel").classList.contains("hidden")) return;
-  renderKpis();
-  const counts = {
-    deposits: D.deposits.filter(d => (d.status || "pending") === "pending").length,
-    orders: D.orders.filter(o => (o.status || "pending") === "pending").length,
-    tickets: D.tickets.filter(t => (t.status || "open") === "open").length
-  };
-  $("#tabs").innerHTML = TABS.map(([k, t]) =>
-    `<button class="${tab === k ? "on" : ""}" data-t="${k}">${t}${counts[k] ? `<span class="dot-cnt">${counts[k]}</span>` : ""}</button>`
-  ).join("");
-  document.querySelectorAll("#tabs button").forEach(b => {
-    b.onclick = () => { tab = b.dataset.t; draw(); };
-  });
-  $("#main").innerHTML = V[tab]();
-
-  if (tab === "products") {
-    $("#pq").oninput = e => { pq = e.target.value; draw(); };
-    $("#pcf").onchange = e => { pcf = e.target.value; draw(); };
-  }
-  if (tab === "users") {
-    $("#uq").oninput = e => { uq = e.target.value; draw(); };
-  }
-  if (tab === "settings") {
-    $("#sf").onsubmit = e => {
-      e.preventDefault();
-      runAction($("#sB"), async () => {
-        await setDoc(doc(db, "settings", "public"), {
-          whatsapp: $("#sWa").value.trim(),
-          telegram: $("#sTg").value.trim(),
-          supportText: $("#sSup").value.trim()
-        }, { merge: true });
-        await loadAll();
-        draw();
-        showToast("تم حفظ الإعدادات ✓", "s");
-      });
-    };
-  }
-}
-
-window.setOfil = k => { ofil = k; draw(); };
-window.setDfil = k => { dfil = k; draw(); };
-window.setKfil = k => { kfil = k; draw(); };
-
-/* طرق الدفع */
-window.pmEdit = (idx = null) => {
-  const isEdit = idx !== null && D.paymentMethods[idx];
-  const m = isEdit ? D.paymentMethods[idx] : {
-    id: "pm_" + Date.now(),
-    name: "",
-    image: "",
-    account: "",
-    note: "",
-    feePercent: 0,
-    requiresReceipt: true,
-    inputLabel: "الرقم المحوّل منه / المرجع",
-    active: true
-  };
-  let imgVal = m.image || "";
-
-  openModal(`
-    <div class="modal-head">
-      <h3>${isEdit ? "تعديل طريقة دفع" : "إضافة طريقة دفع جديدة"}</h3>
-      <button class="btn btn-sec" onclick="closeModal()">✕</button>
-    </div>
-    <div class="fld"><label>اسم الطريقة (مثال: ليبيانا، المدار، مصرف الوحدة، USDT)</label><input class="inp" id="pmName" value="${esc(m.name)}" placeholder="ليبيانا"></div>
-    <div class="row-2">
-      <div class="fld"><label>الرقم / الحساب المحوّل إليه</label><input class="inp num" id="pmAcc" value="${esc(m.account)}" placeholder="091XXXXXXX"></div>
-      <div class="fld"><label>نسبة العمولة % (0 = بدون عمولة)</label><input class="inp num" id="pmFee" type="number" step="0.1" min="0" max="90" value="${esc(m.feePercent)}"></div>
-    </div>
-    <div class="fld">
-      <label>صورة / شعار طريقة الدفع (من الجهاز أو رابط)</label>
-      <input class="inp" id="pmFile" type="file" accept="image/*">
-      <input class="inp" id="pmUrl" style="margin-top:6px" dir="ltr" value="${imgVal.startsWith("data:") ? "" : esc(imgVal)}" placeholder="أو رابط صورة https://...">
-      <div id="pmPrev">${imgVal ? `<img class="prev-img" src="${esc(imgVal)}" alt="">` : ""}</div>
-    </div>
-    <div class="fld"><label>عنوان حقل الإدخال للعميل</label><input class="inp" id="pmLbl" value="${esc(m.inputLabel)}"></div>
-    <div class="fld"><label>ملاحظات / تعليمات التحويل</label><textarea class="inp" id="pmNote" placeholder="مثال: يتم خصم عمولة 5% تلقائياً">${esc(m.note)}</textarea></div>
-    <label class="chk-line"><input type="checkbox" id="pmRec" ${m.requiresReceipt ? "checked" : ""}> إلزام العميل بإرفاق صورة إيصال</label>
-    <label class="chk-line"><input type="checkbox" id="pmAct" ${m.active ? "checked" : ""}> الطريقة مفعّلة وتظهر في المتجر</label>
-    <button class="btn btn-primary full" id="pmSave">حفظ طريقة الدفع</button>
-  `);
-
-  $("#pmFile").onchange = async () => {
-    const f = $("#pmFile").files[0];
-    if (!f) return;
-    try {
-      imgVal = await toSafeDataUrl(f, 320, 320, 0.72);
-      $("#pmUrl").value = "";
-      $("#pmPrev").innerHTML = `<img class="prev-img" src="${esc(imgVal)}" alt="">`;
-      showToast("تم تجهيز الصورة ✓", "s");
-    } catch (err) {
-      showToast(err.message, "e");
-    }
-  };
-  $("#pmUrl").oninput = () => {
-    const u = $("#pmUrl").value.trim();
-    if (u) {
-      imgVal = u;
-      $("#pmPrev").innerHTML = `<img class="prev-img" src="${esc(u)}" alt="">`;
-    }
-  };
-
-  $("#pmSave").onclick = () => runAction($("#pmSave"), async () => {
-    const name = $("#pmName").value.trim();
-    if (!name) throw new Error("أدخل اسم طريقة الدفع");
-    const manualUrl = $("#pmUrl").value.trim();
-    if (manualUrl) imgVal = manualUrl;
-
-    const item = {
-      id: m.id,
-      name,
-      image: imgVal,
-      account: $("#pmAcc").value.trim(),
-      feePercent: Math.max(0, Math.min(90, Number($("#pmFee").value) || 0)),
-      inputLabel: $("#pmLbl").value.trim() || "مرجع التحويل",
-      note: $("#pmNote").value.trim(),
-      requiresReceipt: $("#pmRec").checked,
-      active: $("#pmAct").checked
-    };
-
-    if (isEdit) D.paymentMethods[idx] = item;
-    else D.paymentMethods.push(item);
-
-    await savePaymentMethodsToDb();
-    closeModal();
-    draw();
-    showToast("تم حفظ طريقة الدفع وتحديث المتجر ✓", "s");
-  });
-};
-
-window.pmToggle = idx => runAction(null, async () => {
-  if (!D.paymentMethods[idx]) return;
-  D.paymentMethods[idx].active = !D.paymentMethods[idx].active;
-  await savePaymentMethodsToDb();
-  draw();
-  showToast(D.paymentMethods[idx].active ? "تم تفعيل الطريقة ✓" : "تم إقفال الطريقة", "s");
-});
-
-window.pmDel = idx => {
-  if (!confirm("حذف طريقة الدفع هذه نهائياً؟")) return;
-  runAction(null, async () => {
-    D.paymentMethods.splice(idx, 1);
-    await savePaymentMethodsToDb();
-    draw();
-    showToast("تم حذف طريقة الدفع", "s");
-  });
-};
-
-/* الأقسام */
-window.cEdit = id => {
-  const c = id ? D.cats.find(x => x.id === id) : { name: "", imageUrl: "", order: D.cats.length + 1, published: true };
-  let imgVal = c.imageUrl || "";
-  openModal(`
-    <div class="modal-head"><h3>${id ? "تعديل قسم" : "قسم جديد"}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
-    <div class="fld"><label>اسم القسم</label><input class="inp" id="cn" value="${esc(c.name || "")}"></div>
-    <div class="fld">
-      <label>صورة القسم</label>
-      <input class="inp" id="cfile" type="file" accept="image/*">
-      <input class="inp" id="ci" style="margin-top:6px" dir="ltr" value="${imgVal.startsWith("data:") ? "" : esc(imgVal)}" placeholder="أو رابط صورة https://...">
-      <div id="cprev">${imgVal ? `<img class="prev-img" src="${esc(imgVal)}" alt="">` : ""}</div>
-    </div>
-    <div class="fld"><label>الترتيب</label><input class="inp num" id="co" type="number" value="${esc(c.order ?? 1)}"></div>
-    <label class="chk-line"><input type="checkbox" id="cp" ${c.published !== false ? "checked" : ""}> منشور في المتجر</label>
-    <button class="btn btn-primary full" id="cb">حفظ القسم</button>
-  `);
-  $("#cfile").onchange = async () => {
-    const f = $("#cfile").files[0];
-    if (!f) return;
-    try {
-      imgVal = await toSafeDataUrl(f, 520, 680, 0.7);
-      $("#ci").value = "";
-      $("#cprev").innerHTML = `<img class="prev-img" src="${esc(imgVal)}" alt="">`;
-    } catch (err) { showToast(err.message, "e"); }
-  };
-  $("#cb").onclick = () => runAction($("#cb"), async () => {
-    const name = $("#cn").value.trim();
-    if (!name) throw new Error("أدخل اسم القسم");
-    const manualUrl = $("#ci").value.trim();
-    if (manualUrl) imgVal = manualUrl;
-    const data = { name, imageUrl: imgVal, order: Number($("#co").value) || 0, published: $("#cp").checked };
-    if (id) await updateDoc(doc(db, "categories", id), data);
-    else await addDoc(collection(db, "categories"), { ...data, createdAt: serverTimestamp() });
-    closeModal();
-    await loadAll();
-    draw();
-    showToast("تم حفظ القسم ✓", "s");
-  });
-};
-
-window.cDel = id => {
-  if (!confirm("حذف هذا القسم؟")) return;
-  runAction(null, async () => {
-    await deleteDoc(doc(db, "categories", id));
-    await loadAll();
-    draw();
-    showToast("تم حذف القسم", "s");
-  });
-};
-
-/* المنتجات */
-window.pEdit = id => {
-  const p = id ? D.products.find(x => x.id === id) : {
-    name: "", price: 0, categoryId: D.cats[0]?.id || "", subId: "direct", imageUrl: "",
-    description: "", requirements: "", delivery: "", published: true, available: true
-  };
-  let imgVal = p.imageUrl || "";
-  openModal(`
-    <div class="modal-head"><h3>${id ? "تعديل منتج" : "منتج جديد"}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
-    <div class="fld"><label>اسم المنتج</label><input class="inp" id="pn" value="${esc(p.name || "")}" placeholder="مثال: 60 شدة ببجي"></div>
-    <div class="row-2">
-      <div class="fld"><label>السعر (د.ل)</label><input class="inp num" id="pp" inputmode="decimal" value="${p.price ? (Number(p.price) / 100).toString() : ""}" placeholder="150"></div>
-      <div class="fld">
-        <label>القسم الرئيسي</label>
-        <select class="inp" id="pc">
-          <option value="">بدون قسم</option>
-          ${D.cats.map(c => `<option value="${esc(c.id)}" ${p.categoryId === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
-        </select>
-      </div>
-    </div>
-    <div class="fld">
-      <label>نوع التسليم (القسم الفرعي)</label>
-      <select class="inp" id="psub">
-        <option value="direct" ${(p.subId || "direct") === "direct" ? "selected" : ""}>نشحنها لك (شحن مباشر بالمعرّف)</option>
-        <option value="codes" ${p.subId === "codes" ? "selected" : ""}>أكواد وقسائم رقمية</option>
-      </select>
-    </div>
-    <div class="fld">
-      <label>صورة المنتج</label>
-      <input class="inp" id="pfile" type="file" accept="image/*">
-      <input class="inp" id="pi" style="margin-top:6px" dir="ltr" value="${imgVal.startsWith("data:") ? "" : esc(imgVal)}" placeholder="أو رابط صورة https://...">
-      <div id="pprev">${imgVal ? `<img class="prev-img" src="${esc(imgVal)}" alt="">` : ""}</div>
-    </div>
-    <div class="fld"><label>الوصف</label><textarea class="inp" id="pd">${esc(p.description || "")}</textarea></div>
-    <div class="row-2">
-      <div class="fld"><label>حقل البيانات المطلوبة (اتركه فارغاً للأكواد)</label><input class="inp" id="pr" value="${esc(p.requirements || p.inputLabel || "")}" placeholder="مثال: ID"></div>
-      <div class="fld"><label>مدة التسليم</label><input class="inp" id="pdel" value="${esc(p.delivery || "")}" placeholder="شحن فوري"></div>
-    </div>
-    <label class="chk-line"><input type="checkbox" id="ppub" ${p.published !== false ? "checked" : ""}> منشور في المتجر</label>
-    <label class="chk-line"><input type="checkbox" id="pavl" ${p.available !== false ? "checked" : ""}> متوفر للشراء</label>
-    <button class="btn btn-primary full" id="pb">حفظ المنتج</button>
-  `);
-  $("#pfile").onchange = async () => {
-    const f = $("#pfile").files[0];
-    if (!f) return;
-    try {
-      imgVal = await toSafeDataUrl(f, 520, 680, 0.7);
-      $("#pi").value = "";
-      $("#pprev").innerHTML = `<img class="prev-img" src="${esc(imgVal)}" alt="">`;
-    } catch (err) { showToast(err.message, "e"); }
-  };
-  $("#pb").onclick = () => runAction($("#pb"), async () => {
-    const name = $("#pn").value.trim();
-    const price = toMinor($("#pp").value);
-    if (!name) throw new Error("أدخل اسم المنتج");
-    if (!(price > 0)) throw new Error("أدخل سعراً صحيحاً");
-    const manualUrl = $("#pi").value.trim();
-    if (manualUrl) imgVal = manualUrl;
-    const reqVal = $("#pr").value.trim();
-    const data = {
-      name,
-      price,
-      categoryId: $("#pc").value || null,
-      catId: $("#pc").value || null,
-      subId: $("#psub").value,
-      imageUrl: imgVal,
-      description: $("#pd").value.trim(),
-      requirements: reqVal,
-      inputLabel: reqVal,
-      needsInput: Boolean(reqVal),
-      delivery: $("#pdel").value.trim(),
-      published: $("#ppub").checked,
-      available: $("#pavl").checked
-    };
-    if (id) await updateDoc(doc(db, "products", id), data);
-    else await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() });
-    closeModal();
-    await loadAll();
-    draw();
-    showToast("تم حفظ المنتج ✓", "s");
-  });
-};
-
-window.pToggle = id => {
-  const p = D.products.find(x => x.id === id);
-  if (!p) return;
-  runAction(null, async () => {
-    await updateDoc(doc(db, "products", id), { available: p.available === false });
-    await loadAll();
-    draw();
-    showToast("تم تحديث التوفر ✓", "s");
-  });
-};
-
-window.pDel = id => {
-  if (!confirm("حذف هذا المنتج نهائياً؟")) return;
-  runAction(null, async () => {
-    await deleteDoc(doc(db, "products", id));
-    await loadAll();
-    draw();
-    showToast("تم حذف المنتج", "s");
-  });
-};
-
-/* البنرات */
-window.bEdit = id => {
-  const b = id ? D.banners.find(x => x.id === id) : {
-    title: "", subtitle: "", imageUrl: "", link: "", order: D.banners.length + 1, published: true
-  };
-  let imgVal = b.imageUrl || "";
-  openModal(`
-    <div class="modal-head"><h3>${id ? "تعديل بنر" : "بنر جديد"}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
-    <div class="fld"><label>عنوان البنر</label><input class="inp" id="bt" value="${esc(b.title || "")}" placeholder="مثال: عروض الشحن الفوري"></div>
-    <div class="fld"><label>نص فرعي</label><input class="inp" id="bs" value="${esc(b.subtitle || "")}" placeholder="مثال: أسرع تنفيذ بالدينار الليبي"></div>
-    <div class="fld">
-      <label>صورة البنر (رفع من الجهاز أو رابط)</label>
-      <input class="inp" id="bfile" type="file" accept="image/*">
-      <input class="inp" id="bi" style="margin-top:6px" dir="ltr" value="${imgVal.startsWith("data:") ? "" : esc(imgVal)}" placeholder="أو رابط صورة https://...">
-      <div id="bprev">${imgVal ? `<img class="prev-img" src="${esc(imgVal)}" alt="">` : ""}</div>
-    </div>
-    <div class="row-2">
-      <div class="fld"><label>رابط عند النقر (اختياري)</label><input class="inp" id="bl" dir="ltr" value="${esc(b.link || "")}" placeholder="#home أو https://..."></div>
-      <div class="fld"><label>الترتيب</label><input class="inp num" id="bo" type="number" value="${esc(b.order ?? 1)}"></div>
-    </div>
-    <label class="chk-line"><input type="checkbox" id="bp" ${b.published !== false ? "checked" : ""}> منشور في المتجر</label>
-    <button class="btn btn-primary full" id="bb">حفظ البنر</button>
-  `);
-  $("#bfile").onchange = async () => {
-    const f = $("#bfile").files[0];
-    if (!f) return;
-    try {
-      imgVal = await toSafeDataUrl(f, 820, 420, 0.65);
-      $("#bi").value = "";
-      $("#bprev").innerHTML = `<img class="prev-img" src="${esc(imgVal)}" alt="">`;
-      showToast("تم ضغط وتجهيز صورة البنر ✓", "s");
-    } catch (err) {
-      showToast(err.message, "e");
-    }
-  };
-  $("#bi").oninput = () => {
-    const u = $("#bi").value.trim();
-    if (u) {
-      imgVal = u;
-      $("#bprev").innerHTML = `<img class="prev-img" src="${esc(u)}" alt="">`;
-    }
-  };
-  $("#bb").onclick = () => runAction($("#bb"), async () => {
-    const manualUrl = $("#bi").value.trim();
-    if (manualUrl) imgVal = manualUrl;
-    const title = $("#bt").value.trim();
-    if (!imgVal && !title) throw new Error("أدخل عنواناً أو صورة للبنر");
-
-    const data = {
-      title,
-      subtitle: $("#bs").value.trim(),
-      imageUrl: imgVal,
-      link: $("#bl").value.trim(),
-      order: Number($("#bo").value) || 0,
-      published: $("#bp").checked
-    };
-    if (id) await updateDoc(doc(db, "banners", id), data);
-    else await addDoc(collection(db, "banners"), { ...data, createdAt: serverTimestamp() });
-    closeModal();
-    await loadAll();
-    draw();
-    showToast("تم حفظ البنر بنجاح ✓", "s");
-  });
-};
-
-window.bToggle = id => {
-  const b = D.banners.find(x => x.id === id);
-  if (!b) return;
-  runAction(null, async () => {
-    await updateDoc(doc(db, "banners", id), { published: b.published === false });
-    await loadAll();
-    draw();
-    showToast("تم تحديث حالة البنر ✓", "s");
-  });
-};
-
-window.bDel = id => {
-  if (!confirm("حذف هذا البنر؟")) return;
-  runAction(null, async () => {
-    await deleteDoc(doc(db, "banners", id));
-    await loadAll();
-    draw();
-    showToast("تم حذف البنر", "s");
-  });
-};
-
-/* الطلبات والإيداعات والتذاكر والمستخدمون */
-window.oDeliver = id => {
-  const o = D.orders.find(x => x.id === id) || {};
-  openModal(`
-    <div class="modal-head"><h3>تسليم الطلب</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
-    <div class="fld"><label>بيانات التسليم / الكود للعميل</label><textarea class="inp" id="odt">${esc(o.delivery || o.deliveryText || "")}</textarea></div>
-    <button class="btn btn-primary full" id="ods">حفظ وإكمال الطلب</button>
-  `);
-  $("#ods").onclick = () => runAction($("#ods"), async () => {
-    const txt = $("#odt").value.trim();
-    await updateDoc(doc(db, "orders", id), {
-      status: "done",
-      fulfillment: "delivered",
-      delivery: txt,
-      deliveryText: txt
-    });
-    closeModal();
-    await loadAll();
-    draw();
-    showToast("تم إكمال الطلب وتسليمه ✓", "s");
-  });
-};
-
-window.oCancel = id => {
-  if (!confirm("إلغاء هذا الطلب؟")) return;
-  runAction(null, async () => {
-    await updateDoc(doc(db, "orders", id), { status: "cancelled" });
-    await loadAll();
-    draw();
-    showToast("تم إلغاء الطلب", "s");
-  });
-};
-
-window.depApprove = (id, uid, netAmount) => runAction(null, async () => {
-  if (!uid || !(netAmount > 0)) throw new Error("بيانات الإيداع غير مكتملة");
-  await updateDoc(doc(db, "deposits", id), { status: "approved" });
-  await setDoc(doc(db, "users", uid), { walletBalance: increment(netAmount) }, { merge: true });
+$("#refreshBtn").onclick = async () => {
   await loadAll();
   draw();
-  showToast("تم اعتماد الإيداع وإضافة الرصيد للمحفظة ✓", "s");
-});
-
-window.depReject = id => runAction(null, async () => {
-  await updateDoc(doc(db, "deposits", id), { status: "rejected" });
-  await loadAll();
-  draw();
-  showToast("تم رفض الإيداع", "s");
-});
-
-window.tReply = id => {
-  const t = D.tickets.find(x => x.id === id) || {};
-  openModal(`
-    <div class="modal-head"><h3>الرد على التذكرة</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
-    <div class="fld"><label>نص الرد</label><textarea class="inp" id="trep">${esc(t.reply || "")}</textarea></div>
-    <label class="chk-line"><input type="checkbox" id="tclose" ${t.status === "closed" ? "checked" : ""}> إغلاق التذكرة بعد الرد</label>
-    <button class="btn btn-primary full" id="tsave">إرسال الرد</button>
-  `);
-  $("#tsave").onclick = () => runAction($("#tsave"), async () => {
-    await updateDoc(doc(db, "tickets", id), {
-      reply: $("#trep").value.trim(),
-      status: $("#tclose").checked ? "closed" : "open"
-    });
-    closeModal();
-    await loadAll();
-    draw();
-    showToast("تم حفظ الرد ✓", "s");
-  });
+  showToast("تم التحديث ✓", "s");
 };
-
-window.tClose = id => runAction(null, async () => {
-  await updateDoc(doc(db, "tickets", id), { status: "closed" });
-  await loadAll();
-  draw();
-  showToast("تم إغلاق التذكرة ✓", "s");
-});
-
-window.uAdjustWallet = (uid, name, curBal) => {
-  openModal(`
-    <div class="modal-head"><h3>تعديل رصيد ${esc(name || "المستخدم")}</h3><button class="btn btn-sec" onclick="closeModal()">✕</button></div>
-    <div class="fld"><label>الرصيد الجديد بالدينار الليبي (د.ل)</label><input class="inp num" id="uNewBal" type="number" step="0.01" value="${(curBal / 100).toFixed(2)}"></div>
-    <button class="btn btn-gold full" id="uSaveBal">حفظ الرصيد</button>
-  `);
-  $("#uSaveBal").onclick = () => runAction($("#uSaveBal"), async () => {
-    const minor = Math.max(0, toMinor($("#uNewBal").value));
-    await setDoc(doc(db, "users", uid), { walletBalance: minor }, { merge: true });
-    closeModal();
-    await loadAll();
-    draw();
-    showToast("تم تحديث رصيد المحفظة ✓", "s");
-  });
-};
-
-window.uRole = (uid, nextRole) => runAction(null, async () => {
-  await updateDoc(doc(db, "users", uid), { role: nextRole });
-  await loadAll();
-  draw();
-  showToast(`تم تحديث الرتبة إلى ${nextRole} ✓`, "s");
-});
-
-$("#refreshBtn").onclick = () => runAction($("#refreshBtn"), async () => {
-  await loadAll();
-  draw();
-  showToast("تم تحديث البيانات ✓", "s");
-});
 
 try {
   await authReady;
-} catch (err) {
-  console.error("authReady error:", err);
-}
+} catch (_) {}
 
 onAuthStateChanged(auth, async u => {
   if (!u) {
-    $("#lErr").textContent = "";
-    return scr("login");
-  }
-  try {
-    const status = await checkAdminStatus(u);
-    if (!status.ok) {
-      $("#noAdminReason").textContent = status.reason || "حسابك لا يملك رتبة admin في قاعدة البيانات.";
-      return scr("noadmin");
-    }
-    $("#who").textContent = u.email || "";
-    scr("panel");
-    await loadAll();
-    draw();
-    applyBrandMark();
-    await enablePushForAdmin(u, false);
-  } catch (err) {
-    console.error(err);
-    $("#lErr").textContent = `تعذر فتح اللوحة: ${err?.code || err?.message || "خطأ غير معروف"}`;
     scr("login");
+    return;
   }
+  const check = await checkAdminRole(u);
+  if (!check.ok) {
+    $("#noAdminReason").textContent = check.reason;
+    scr("noadmin");
+    return;
+  }
+  $("#who").textContent = u.email || "";
+  scr("panel");
+  await loadAll();
+  draw();
+  applyBrandMark();
+  await enablePushForAdmin(u, false);
 });
 </script>
 </body>
