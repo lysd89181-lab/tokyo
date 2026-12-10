@@ -452,7 +452,7 @@ async function checkAdminStatus(u) {
     if (!snap.exists()) {
       return { ok: false, reason: `فشل التحقق من المستندات: المستند users/${u.uid} غير موجود.` };
     }
-    const role = snap.data()?.role;
+    const role = String(snap.data()?.role || "").trim();
     if (role !== "admin") {
       return { ok: false, reason: `رتبة الحساب الحالية هي (${role || "غير محددة"}) وليست admin.` };
     }
@@ -462,15 +462,32 @@ async function checkAdminStatus(u) {
   }
 }
 
+async function enterAdminPanel(user) {
+  $("#lErr").textContent = "";
+  $("#who").textContent = user.email || "";
+  scr("panel");
+  await loadAll();
+  draw();
+  applyBrandMark();
+  await enablePushForAdmin(user, false).catch(() => {});
+}
+
 $("#lf").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("#lErr").textContent = "جاري التحقق من الحساب...";
   if ($("#lB")) $("#lB").disabled = true;
   try {
-    await signInWithEmailAndPassword(auth, $("#lE").value.trim(), $("#lP").value);
-    $("#lErr").textContent = "";
+    const cred = await signInWithEmailAndPassword(auth, $("#lE").value.trim(), $("#lP").value);
+    const status = await checkAdminStatus(cred.user);
+    if (!status.ok) {
+      $("#noAdminReason").textContent = status.reason || "حسابك لا يملك رتبة admin في قاعدة البيانات.";
+      scr("noadmin");
+      return;
+    }
+    await enterAdminPanel(cred.user);
   } catch (err) {
     $("#lErr").textContent = errMsg(err) || "كلمة السر أو البريد غير صحيح.";
+    scr("login");
   } finally {
     if ($("#lB")) $("#lB").disabled = false;
   }
@@ -478,6 +495,7 @@ $("#lf").addEventListener("submit", async (e) => {
 
 const handleSignOut = async () => {
   await signOut(auth);
+  $("#lErr").textContent = "";
   scr("login");
 };
 $("#out").addEventListener("click", handleSignOut);
@@ -1425,7 +1443,6 @@ try {
 
 onAuthStateChanged(auth, async (u) => {
   if (!u) {
-    $("#lErr").textContent = "";
     return scr("login");
   }
   try {
@@ -1434,12 +1451,7 @@ onAuthStateChanged(auth, async (u) => {
       $("#noAdminReason").textContent = status.reason || "حسابك لا يملك رتبة admin في قاعدة البيانات.";
       return scr("noadmin");
     }
-    $("#who").textContent = u.email || "";
-    scr("panel");
-    await loadAll();
-    draw();
-    applyBrandMark();
-    await enablePushForAdmin(u, false);
+    await enterAdminPanel(u);
   } catch (err) {
     console.error(err);
     $("#lErr").textContent = `تعذر فتح اللوحة: ${err?.code || err?.message || "خطأ غير معروف"}`;
