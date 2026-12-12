@@ -1,0 +1,9 @@
+name = "tokyo"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://tokyogame.ly,https://www.tokyogame.ly"
+
+# المفتاح السري يتضاف مرة وحدة:
+#   npx wrangler secret put FIREBASE_SERVICE_ACCOUNT_JSON

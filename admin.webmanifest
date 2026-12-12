@@ -1,15 +1,14 @@
 {
-  "name": "لوحة التحكم — TOKYO",
+  "name": "إدارة TOKYO",
   "short_name": "TOKYO Admin",
-  "start_url": "admin.html",
-  "scope": "./",
-  "display": "standalone",
-  "dir": "rtl",
   "lang": "ar",
-  "background_color": "#050A16",
-  "theme_color": "#050A16",
+  "dir": "rtl",
+  "start_url": "admin.html",
+  "display": "standalone",
+  "background_color": "#0a0f1c",
+  "theme_color": "#0a0f1c",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "logo-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "tokyo-mark.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

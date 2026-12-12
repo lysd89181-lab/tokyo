@@ -1,0 +1,90 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function owns(data) {
+      return signedIn() && data.userId == request.auth.uid;
+    }
+
+    function changesOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    function isCents(v) {
+      return v is int && v > 0 && v <= 100000000;
+    }
+
+    // الكتالوج: قراءة للجميع حتى الزوار، والكتابة للإدارة فقط
+    match /categories/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /subcategories/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /products/{id}      { allow read: if true; allow write: if isAdmin(); }
+    match /banners/{id}       { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id}      { allow read: if true; allow write: if isAdmin(); }
+
+    // المستخدم يقرا ويعدّل اسمه ورقمه فقط. الرصيد والرتبة ما تتغيرش إلا من الإدارة أو الخادم.
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'user'
+        && request.resource.data.walletBalance == 0;
+      allow update: if (signedIn() && request.auth.uid == uid && changesOnly(['name', 'phone', 'email']))
+        || isAdmin();
+      allow delete: if false;
+
+      // سجل تعديلات الرصيد اليدوية من الإدارة
+      match /balanceLog/{id} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    // الطلبات تنشأ من الخادم (Worker) بعد خصم الرصيد في معاملة واحدة
+    match /orders/{id} {
+      allow read: if owns(resource.data) || isAdmin();
+      allow create: if false;
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /deposits/{id} {
+      allow read: if owns(resource.data) || isAdmin();
+      allow create: if owns(request.resource.data)
+        && request.resource.data.status == 'pending'
+        && isCents(request.resource.data.amount)
+        && request.resource.data.creditedAmount is int
+        && request.resource.data.creditedAmount >= 0
+        && request.resource.data.creditedAmount <= request.resource.data.amount
+        && request.resource.data.reference is string
+        && request.resource.data.reference.size() <= 120
+        && !('notifiedAt' in request.resource.data);
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /tickets/{id} {
+      allow read: if owns(resource.data) || isAdmin();
+      allow create: if owns(request.resource.data)
+        && request.resource.data.status == 'open'
+        && !('reply' in request.resource.data)
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1500;
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // رموز إشعارات أجهزة الإدارة، يكتبها الخادم فقط
+    match /adminPushTokens/{uid} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,1 +1,19 @@
-{"name":"tokyo","private":true,"type":"module","scripts":{"dev:api":"wrangler dev","deploy:api":"wrangler deploy","set-admin":"node scripts/set-admin.mjs"},"devDependencies":{"wrangler":"^3.90.0","firebase-admin":"^12.7.0"}}
+{
+  "name": "tokyo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve -l 8080 .",
+    "worker:dev": "cd worker && wrangler dev",
+    "worker:deploy": "cd worker && wrangler deploy",
+    "rules:deploy": "firebase deploy --only firestore:rules",
+    "test": "node --test tests/*.test.js",
+    "test:rules": "firebase emulators:exec --only firestore,auth \"node --test tests/*.test.js\"",
+    "set-admin": "node scripts/set-admin.mjs"
+  },
+  "devDependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-tools": "^13.29.0",
+    "wrangler": "^3.90.0"
+  }
+}
