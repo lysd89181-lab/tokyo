@@ -26,20 +26,11 @@
 
 لازم تتنشر الثلاث حاجات مع بعض، لأن المتجر الجديد يعتمد على الـ Worker والقواعد:
 
-```bash
-npm install
+بالترتيب هذا (القواعد آخر حاجة، لأن الموقع القديم ما يشتغلش معاها):
 
-# 1) الـ Worker (مرة وحدة: ضيف مفتاح حساب الخدمة)
-cd worker
-npx wrangler secret put FIREBASE_SERVICE_ACCOUNT_JSON
-npx wrangler deploy
-cd ..
-
-# 2) قواعد Firestore
-npx firebase deploy --only firestore:rules
-
-# 3) الموقع: ادمج الفرع في main (GitHub Pages)
-```
+1. الـ Worker: `cd worker && npx wrangler deploy` (المفتاح `FIREBASE_SERVICE_ACCOUNT_JSON` يتحط مرة وحدة بـ `npx wrangler secret put`)، أو انسخ `worker/index.js` في محرر Cloudflare.
+2. الموقع: ادمج الفرع في `main`.
+3. قواعد Firestore: `npx firebase deploy --only firestore:rules`، أو انسخ `firestore.rules` في Firebase Console > Firestore > Rules.
 
 إعطاء حساب صلاحية الإدارة:
 

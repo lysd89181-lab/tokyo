@@ -88,12 +88,13 @@ export async function verifyIdToken(token, projectId, getKeys = fetchJwks) {
 
 // ---------- حساب الخدمة و Firestore REST ----------
 
+// يقبل المفتاح كملف JSON كامل، أو كمتغيرات منفصلة (FIREBASE_CLIENT_EMAIL و FIREBASE_PRIVATE_KEY)
 function serviceAccount(env) {
   const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON || "{}");
   return {
-    projectId: env.FIREBASE_PROJECT_ID || sa.project_id,
-    clientEmail: sa.client_email,
-    privateKey: String(sa.private_key || "").replace(/\\n/g, "\n")
+    projectId: env.FIREBASE_PROJECT_ID || sa.project_id || "multitenant-a04d8",
+    clientEmail: sa.client_email || env.FIREBASE_CLIENT_EMAIL,
+    privateKey: String(sa.private_key || env.FIREBASE_PRIVATE_KEY || "").replace(/\\n/g, "\n")
   };
 }
 
