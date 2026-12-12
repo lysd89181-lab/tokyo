@@ -1,8 +1,9 @@
 // TOKYO API — Cloudflare Worker
 //
 // المسارات (كلها POST وتحتاج Firebase ID token في Authorization: Bearer):
-//   /orders          شراء منتج من رصيد المحفظة (السعر والخصم يتحسبوا هنا، مش في المتصفح)
+//   /orders          شراء منتج من رصيد المحفظة (السعر والخصم يتحسبوا هنا، مش في المتصفح) + إشعار للإدارة
 //   /deposits/notify تنبيه الأدمن بطلب إيداع جديد
+//   /tickets/notify  تنبيه الأدمن بتذكرة دعم جديدة
 //   /push/token      حفظ رمز إشعارات جهاز الأدمن (أدمن فقط)
 //   /push/test       إشعار تجريبي (أدمن فقط)
 //   GET /health
@@ -200,7 +201,8 @@ function firestore(env) {
       const body = {
         writes: writes.map((w) => {
           const out = { update: { name: docName(w.path), fields: encodeFields(w.data) } };
-          if (w.merge) out.updateMask = { fieldPaths: w.merge };
+          // الحقول اللي ياخذوا وقت الخادم ما يتحطوش في updateMask
+          if (w.merge) out.updateMask = { fieldPaths: w.merge.filter((f) => !w.serverTime?.includes(f)) };
           if (w.exists !== undefined) out.currentDocument = { exists: w.exists };
           if (w.updateTime) out.currentDocument = { updateTime: w.updateTime };
           if (w.serverTime) out.updateTransforms = w.serverTime.map((fieldPath) => ({ fieldPath, setToServerValue: "REQUEST_TIME" }));
@@ -241,7 +243,7 @@ export function resolvePrice(product, optionIndex) {
   return { price: Math.trunc(Number(price) || 0), optionLabel: "" };
 }
 
-async function createOrder(env, uid, body) {
+async function createOrder(env, uid, body, ctx) {
   const productId = String(body.productId || "");
   const input = String(body.input || "").trim().slice(0, 120);
   if (!/^[\w-]{1,128}$/.test(productId)) throw new HttpError(400, "bad_request");
@@ -286,6 +288,14 @@ async function createOrder(env, uid, body) {
           }
         }
       ], tx);
+      const push = sendPush(fs, {
+        title: "طلب شراء جديد",
+        body: `${p.name || "منتج"}${optionLabel ? ` · ${optionLabel}` : ""} · ${fromCents(price)} د.ل`,
+        url: "/admin.html#orders"
+      }).catch((err) => console.error("push", err));
+      // الإشعار يكمل في الخلفية بدون ما يأخر رد الشراء
+      if (ctx?.waitUntil) ctx.waitUntil(push);
+      else await push;
       return { ok: true, orderId, balance: balance - price };
     } catch (err) {
       await fs.rollback(tx);
@@ -325,21 +335,47 @@ async function sendPush(fs, { title, body, url = "/admin.html" }) {
   return sent;
 }
 
-async function notifyDeposit(env, uid, body) {
+// إشعار الإدارة بإيداع أو تذكرة جديدة. العميل ينادي هذا بعد ما ينشئ المستند.
+const NOTIFY = {
+  deposit: {
+    collection: "deposits",
+    waiting: (d) => (d.status || "pending") === "pending",
+    message: (d) => ({
+      title: "طلب إيداع جديد",
+      body: `${fromCents(d.amount)} د.ل عبر ${d.methodName || "تحويل"}${d.userName ? ` · ${d.userName}` : ""}`,
+      url: "/admin.html#deposits"
+    })
+  },
+  ticket: {
+    collection: "tickets",
+    waiting: (t) => (t.status || "open") === "open",
+    message: (t) => ({
+      title: `تذكرة دعم: ${t.subject || "استفسار"}`,
+      body: `${t.userName || t.userEmail || ""}: ${String(t.message || "").slice(0, 120)}`,
+      url: "/admin.html#tickets"
+    })
+  }
+};
+
+const fromCents = (v) => ((Number(v) || 0) / 100).toFixed(2);
+
+async function notifyNew(env, uid, body, type) {
+  const kind = NOTIFY[type];
   const id = String(body.id || "");
   if (!/^[\w-]{1,128}$/.test(id)) throw new HttpError(400, "bad_request");
-  const fs = firestore(env);
-  const dep = await fs.get(`deposits/${id}`);
-  if (!dep || dep.data.userId !== uid) throw new HttpError(404, "not_found");
-  if (dep.data.status !== "pending" || dep.data.notifiedAt) return { ok: true, sent: 0 };
 
-  // تعليم الطلب قبل الإرسال حتى ما يتكرر الإشعار
-  await fs.commit([{ path: `deposits/${id}`, data: {}, merge: ["notifiedAt"], updateTime: dep.updateTime, serverTime: ["notifiedAt"] }]);
-  const amount = ((Number(dep.data.amount) || 0) / 100).toFixed(2);
-  const sent = await sendPush(fs, {
-    title: "طلب إيداع جديد",
-    body: `${amount} د.ل عبر ${dep.data.methodName || "تحويل"}`
-  }).catch(() => 0);
+  const fs = firestore(env);
+  const path = `${kind.collection}/${id}`;
+  const doc = await fs.get(path);
+  if (!doc || doc.data.userId !== uid) throw new HttpError(404, "not_found");
+  if (!kind.waiting(doc.data) || doc.data.notifiedAt) return { ok: true, sent: 0 };
+
+  // تعليم المستند قبل الإرسال حتى ما يتكرر الإشعار لو العميل نادى مرتين
+  await fs.commit([{ path, data: {}, merge: ["notifiedAt"], updateTime: doc.updateTime, serverTime: ["notifiedAt"] }]);
+  const sent = await sendPush(fs, kind.message(doc.data)).catch((err) => {
+    console.error("push", err);
+    return 0;
+  });
   return { ok: true, sent };
 }
 
@@ -363,7 +399,8 @@ async function testPush(env, uid) {
 
 export const ROUTES = {
   "/orders": createOrder,
-  "/deposits/notify": notifyDeposit,
+  "/deposits/notify": (env, uid, body) => notifyNew(env, uid, body, "deposit"),
+  "/tickets/notify": (env, uid, body) => notifyNew(env, uid, body, "ticket"),
   "/push/token": saveAdminToken,
   "/push/test": testPush
 };
@@ -382,7 +419,7 @@ function corsHeaders(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const cors = corsHeaders(request, env);
     const json = (data, status = 200) =>
       new Response(JSON.stringify(data), { status, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } });
@@ -405,7 +442,7 @@ export default {
       const body = await request.json().catch(() => null);
       if (!body || typeof body !== "object") throw new HttpError(400, "bad_request");
 
-      return json(await handler(env, user.sub, body));
+      return json(await handler(env, user.sub, body, ctx));
     } catch (err) {
       if (err instanceof HttpError) return json({ error: err.code }, err.status);
       console.error(pathname, err);

@@ -26,7 +26,8 @@ const data = {
   categories: [], products: [], banners: [], orders: [], deposits: [], tickets: [], users: [],
   methods: [], settings: {}
 };
-const ui = { tab: "deposits", depositFilter: "pending", orderFilter: "pending", ticketFilter: "open", productQuery: "", productCat: "", userQuery: "" };
+const tabFromHash = () => TABS.find(([k]) => k === location.hash.slice(1))?.[0];
+const ui = { tab: tabFromHash() || "deposits", depositFilter: "pending", orderFilter: "pending", ticketFilter: "open", productQuery: "", productCat: "", userQuery: "" };
 
 const show = (id) => ["login", "denied", "panel"].forEach((s) => $(`#${s}`).classList.toggle("hidden", s !== id));
 const catName = (id) => data.categories.find((c) => c.id === id)?.name || "بدون قسم";
@@ -150,6 +151,12 @@ const VIEWS = {
         </div>
         <button class="btn primary" data-action="product-edit">منتج جديد</button>
       </div>
+      ${data.settings.pricesFixed || !data.products.length ? "" : `
+        <div class="item" style="margin-bottom:12px;border-color:var(--warn)">
+          <b>أسعار المنتجات القديمة تحتاج تصحيح</b>
+          <p class="muted" style="font-size:13.5px">اللوحة القديمة كانت تحفظ السعر مضروب في 10 (منتج بـ 12 د.ل يطلع للعميل 120 د.ل). راجع القائمة وصحّحها بضغطة وحدة.</p>
+          <div class="item-actions"><button class="btn sm primary" data-action="prices-review">مراجعة وتصحيح الأسعار</button></div>
+        </div>`}
       ${list.length ? `<div class="cards">${list.map((p) => `
         <div class="item">
           <div class="item-head">
@@ -600,6 +607,39 @@ function editBalance(uid) {
   });
 }
 
+// المنتجات اللي انحفظت من اللوحة القديمة: السعر مضروب في 10
+function reviewPrices() {
+  const fix = (v) => Math.round((Number(v) || 0) / 10);
+  const rows = data.products.filter((p) => p.price > 0 || (Array.isArray(p.options) && p.options.length));
+  openModal("تصحيح الأسعار القديمة", `
+    <form id="modalForm">
+      <p class="muted" style="font-size:13.5px;margin-bottom:10px">علّم المنتجات اللي سعرها غلط. المنتجات اللي سعرها صحيح شيل منها العلامة.</p>
+      ${rows.map((p) => {
+        const opts = (p.options || []).filter(Boolean);
+        return `
+          <label class="check" style="align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)">
+            <input type="checkbox" data-fix="${esc(p.id)}" checked>
+            <span><b>${esc(p.name)}</b><br>
+              ${p.price > 0 ? `<span class="muted">${money(p.price)} ← </span><b>${money(fix(p.price))}</b><br>` : ""}
+              ${opts.map((o) => `<span class="muted">${esc(o.label)}: ${money(o.price)} ← </span><b>${money(fix(o.price))}</b>`).join("<br>")}
+            </span>
+          </label>`;
+      }).join("")}
+      <button class="btn primary block" type="submit" style="margin-top:12px">تصحيح المنتجات المعلّمة</button>
+      <button class="btn block" type="button" data-action="prices-ok" style="margin-top:8px">كل الأسعار صحيحة، خفي التنبيه</button>
+    </form>`);
+  onSave(async () => {
+    const ids = $$("[data-fix]").filter((c) => c.checked).map((c) => c.dataset.fix);
+    for (const id of ids) {
+      const p = data.products.find((x) => x.id === id);
+      const fields = { price: fix(p.price) };
+      if (Array.isArray(p.options)) fields.options = p.options.filter(Boolean).map((o) => ({ ...o, price: fix(o.price) }));
+      await updateDoc(doc(db, "products", id), fields);
+    }
+    await setDoc(doc(db, "settings", "public"), { pricesFixed: true }, { merge: true });
+  });
+}
+
 // ---------- العمليات المالية (كلها في معاملة وحدة) ----------
 
 async function approveDeposit(id) {
@@ -688,19 +728,32 @@ function beep() {
   } catch {}
 }
 
-let stopWatcher = null;
-function watchDeposits() {
-  stopWatcher?.();
-  let first = true;
-  stopWatcher = onSnapshot(query(collection(db, "deposits"), where("status", "==", "pending")), (snap) => {
-    const added = snap.docChanges().filter((c) => c.type === "added");
-    if (first) { first = false; return; }
-    if (!added.length) return;
-    beep();
-    const d = added[0].doc.data();
-    toast(`إيداع جديد: ${moneyText(d.amount)} عبر ${d.methodName || ""}`, "success");
-    reload();
-  }, (err) => console.warn("deposits watcher", err.code));
+// تنبيه بصوت ورسالة لما يوصل إيداع أو طلب أو تذكرة واللوحة مفتوحة
+const WATCH = [
+  ["deposits", "pending", (d) => `إيداع جديد: ${moneyText(d.amount)} عبر ${d.methodName || ""}`],
+  ["orders", "pending", (o) => `طلب جديد: ${o.productName || ""} · ${moneyText(o.price ?? o.total)}`],
+  ["tickets", "open", (t) => `تذكرة دعم جديدة: ${t.subject || ""}`]
+];
+
+let stopWatchers = [];
+function stopWatcher() {
+  stopWatchers.forEach((stop) => stop());
+  stopWatchers = [];
+}
+
+function watchNew() {
+  stopWatcher();
+  stopWatchers = WATCH.map(([name, status, message]) => {
+    let first = true;
+    return onSnapshot(query(collection(db, name), where("status", "==", status)), (snap) => {
+      const added = snap.docChanges().filter((c) => c.type === "added");
+      if (first) { first = false; return; }
+      if (!added.length) return;
+      beep();
+      toast(message(added[0].doc.data()), "success");
+      reload();
+    }, (err) => console.warn(name, "watcher", err.code));
+  });
 }
 
 // ---------- الأحداث ----------
@@ -719,7 +772,7 @@ async function run(btn, fn) {
 
 const ACTIONS = {
   close: () => closeModal(),
-  logout: async () => { stopWatcher?.(); await signOut(auth); },
+  logout: async () => { stopWatcher(); await signOut(auth); },
   refresh: () => reload(),
   push: () => enablePush(true),
   "push-test": async () => {
@@ -734,6 +787,12 @@ const ACTIONS = {
   "order-cancel": async (id) => { await cancelOrder(id); await reload(); },
 
   "product-edit": (id) => editProduct(id),
+  "prices-review": () => reviewPrices(),
+  "prices-ok": async () => {
+    await setDoc(doc(db, "settings", "public"), { pricesFixed: true }, { merge: true });
+    closeModal();
+    await reload();
+  },
   "product-toggle": async (id) => {
     const p = data.products.find((x) => x.id === id);
     await updateDoc(doc(db, "products", id), { available: p.available === false });
@@ -796,7 +855,7 @@ document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-action],[data-tab],[data-deposit-filter],[data-order-filter],[data-ticket-filter]");
   if (!t) return;
   const d = t.dataset;
-  if (d.tab) { ui.tab = d.tab; return draw(); }
+  if (d.tab) { history.replaceState(null, "", `#${d.tab}`); ui.tab = d.tab; return draw(); }
   if (d.depositFilter) { ui.depositFilter = d.depositFilter; return draw(); }
   if (d.orderFilter) { ui.orderFilter = d.orderFilter; return draw(); }
   if (d.ticketFilter) { ui.ticketFilter = d.ticketFilter; return draw(); }
@@ -836,6 +895,10 @@ document.addEventListener("submit", (e) => {
 });
 
 $("#backdrop").addEventListener("click", closeModal);
+window.addEventListener("hashchange", () => {
+  const tab = tabFromHash();
+  if (tab && tab !== ui.tab && !$("#panel").classList.contains("hidden")) { ui.tab = tab; draw(); }
+});
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
 $("#loginForm").addEventListener("submit", async (e) => {
@@ -852,7 +915,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
 });
 
 onAuthStateChanged(auth, async (user) => {
-  stopWatcher?.();
+  stopWatcher();
   if (!user) return show("login");
 
   const profile = await getDoc(doc(db, "users", user.uid)).catch(() => null);
@@ -864,6 +927,6 @@ onAuthStateChanged(auth, async (user) => {
   $("#who").textContent = user.email || "";
   show("panel");
   await reload();
-  watchDeposits();
+  watchNew();
   enablePush(false).catch((err) => console.warn("push", err));
 });

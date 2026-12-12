@@ -34,6 +34,7 @@ beforeEach(async () => {
     await setDoc(doc(db, "products/hidden"), { name: "Old", price: 100, available: false });
     await setDoc(doc(db, "orders/o1"), { userId: "alice", price: 100, status: "pending" });
     await setDoc(doc(db, "deposits/d1"), { userId: "alice", amount: 1000, creditedAmount: 1000, status: "pending" });
+    await setDoc(doc(db, "tickets/t1"), { userId: "bob", subject: "مشكلة", message: "x", status: "open" });
   });
 });
 
@@ -121,4 +122,21 @@ test("طلبات شراء متزامنة ما تخليش الرصيد بالسا
   const ok = results.filter((r) => r.status === "fulfilled").length;
   assert.equal(ok, 2);
   assert.equal(await balanceOf("alice"), 200);
+});
+
+test("إشعار الإيداع والتذكرة: لصاحبها فقط ومرة وحدة", { skip }, async () => {
+  const notify = (route, uid, id) => ROUTES[route](workerEnv(), uid, { id });
+  await assert.rejects(notify("/tickets/notify", "alice", "t1"), (e) => e.code === "not_found");
+  await assert.rejects(notify("/deposits/notify", "bob", "d1"), (e) => e.code === "not_found");
+  await notify("/tickets/notify", "bob", "t1");
+  await notify("/deposits/notify", "alice", "d1");
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    const t = (await getDoc(doc(db, "tickets/t1"))).data();
+    const d = (await getDoc(doc(db, "deposits/d1"))).data();
+    assert.ok(t.notifiedAt && d.notifiedAt);
+    assert.equal(t.message, "x");
+    assert.equal(d.amount, 1000);
+  });
+  assert.deepEqual(await notify("/tickets/notify", "bob", "t1"), { ok: true, sent: 0 });
 });
