@@ -593,7 +593,7 @@ function bindAccount() {
     if (message.length < 3) return toast("اكتب رسالتك", "error");
     btn.disabled = true;
     try {
-      await addDoc(collection(db, "tickets"), {
+      const ref = await addDoc(collection(db, "tickets"), {
         userId: state.user.uid,
         userName: state.me?.name || "",
         userEmail: state.me?.email || state.user.email || "",
@@ -602,6 +602,7 @@ function bindAccount() {
         status: "open",
         createdAt: serverTimestamp()
       });
+      api("/tickets/notify", { id: ref.id }).catch(() => {});
       toast("تم إرسال رسالتك، بنرد عليك قريب", "success");
       await loadAccount(state.user);
       render();
