@@ -63,6 +63,11 @@ test("المستخدم ما يقدرش يغيّر رصيده أو رتبته", {
   await assertSucceeds(updateDoc(doc(as("alice"), "users/alice"), { name: "A", phone: "091" }));
   await assertFails(setDoc(doc(as("carol"), "users/carol"), { role: "user", walletBalance: 500 }));
   await assertFails(setDoc(doc(as("carol"), "users/carol"), { role: "admin", walletBalance: 0 }));
+  const dave = env.authenticatedContext("dave", { email: "dave@x.ly" }).firestore();
+  await assertFails(setDoc(doc(dave, "users/dave"), { role: "user", walletBalance: 0, email: "boss@tokyogame.ly" }));
+  await assertFails(setDoc(doc(dave, "users/dave"), { role: "user", walletBalance: 0, balance: 99999 }));
+  await assertSucceeds(setDoc(doc(dave, "users/dave"), { uid: "dave", name: "D", phone: "091", email: "dave@x.ly", role: "user", walletBalance: 0, createdAt: serverTimestamp() }));
+  await assertFails(updateDoc(doc(dave, "users/dave"), { email: "boss@tokyogame.ly" }));
   await assertSucceeds(setDoc(doc(as("carol"), "users/carol"), { role: "user", walletBalance: 0, name: "C" }));
 });
 

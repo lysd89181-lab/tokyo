@@ -87,11 +87,12 @@ const VIEWS = {
       (list.length ? `<div class="cards">${list.map((d) => {
         const status = d.status || "pending";
         const receipt = safeImage(d.shot);
+        const method = data.methods.find((m) => m.id === d.methodId);
         return `
           <div class="item">
             <div class="item-head">
               <div class="info">
-                <h3>${esc(d.methodName || "إيداع")} · ${money(d.amount)}</h3>
+                <h3>${esc(method?.name || d.methodName || "إيداع")} · ${money(d.amount)}${method ? "" : ' <span class="tag t-bad">طريقة دفع غير معروفة</span>'}</h3>
                 <p>${esc(d.userName || userName(d.userId))} · <span class="num">${fdate(d.createdAt)}</span></p>
               </div>
               ${statusTag(DEPOSIT_STATUS, status)}
@@ -186,7 +187,7 @@ const VIEWS = {
             ${image(c) ? `<img class="thumb" src="${esc(image(c))}" alt="">` : `<span class="thumb"></span>`}
             <div class="info">
               <h3>${esc(c.name)}</h3>
-              <p>الترتيب ${c.order ?? 0} · ${data.products.filter((p) => productCat(p) === c.id).length} منتج</p>
+              <p>الترتيب ${esc(c.order ?? 0)} · ${data.products.filter((p) => productCat(p) === c.id).length} منتج</p>
             </div>
             ${c.published === false ? '<span class="tag t-bad">مخفي</span>' : ""}
           </div>
@@ -301,7 +302,9 @@ const VIEWS = {
 function creditFor(dep) {
   const method = data.methods.find((m) => m.id === dep.methodId);
   const amount = Number(dep.amount) || 0;
-  const fromMethod = method ? amount - depositFee(amount, method.feePercent) : amount;
+  // طريقة دفع مش موجودة في الإعدادات: نحسب أعلى عمولة احتياطاً
+  const fee = method ? method.feePercent : Math.max(0, ...data.methods.map((m) => m.feePercent));
+  const fromMethod = amount - depositFee(amount, fee);
   return Math.max(0, Math.min(fromMethod, Number(dep.creditedAmount ?? amount) || 0));
 }
 
