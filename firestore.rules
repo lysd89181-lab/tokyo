@@ -25,6 +25,15 @@ service cloud.firestore {
       return v is string && v.size() <= max;
     }
 
+    // عميل واحد ما يقدرش يبعت إيداع أو تذكرة أكثر من مرة كل 5 دقايق.
+    // المتصفح يكتب المستند ومعاه rateLimits/{uid} في نفس العملية، والقاعدة تتأكد إن
+    // الوقت الجديد هو وقت الخادم، وإن آخر مرة كانت قبل 5 دقايق.
+    function waited(field) {
+      let ref = /databases/$(database)/documents/rateLimits/$(request.auth.uid);
+      return getAfter(ref).data.get(field, null) == request.time
+        && (!exists(ref) || get(ref).data.get(field, timestamp.value(0)) < request.time - duration.value(5, 'm'));
+    }
+
     function isCents(v) {
       return v is int && v > 0 && v <= 100000000;
     }
@@ -70,6 +79,7 @@ service cloud.firestore {
       allow read: if owns(resource.data) || isAdmin();
       allow create: if owns(request.resource.data)
         && request.resource.data.status == 'pending'
+        && waited('depositAt')
         && isCents(request.resource.data.amount)
         && request.resource.data.creditedAmount is int
         && request.resource.data.creditedAmount >= 0
@@ -93,6 +103,7 @@ service cloud.firestore {
       allow read: if owns(resource.data) || isAdmin();
       allow create: if owns(request.resource.data)
         && request.resource.data.status == 'open'
+        && waited('ticketAt')
         && request.resource.data.keys().hasOnly(['userId', 'userName', 'userEmail', 'subject', 'message', 'status', 'createdAt'])
         && shortText(request.resource.data.get('userName', ''), 80)
         && shortText(request.resource.data.get('userEmail', ''), 120)
@@ -104,6 +115,22 @@ service cloud.firestore {
     }
 
     // رموز إشعارات أجهزة الإدارة، يكتبها الخادم فقط
+    // كل وقت يتغيّر لازم يكون وقت الخادم الحالي، باش ما حد يرجّعه للخلف ويتخطى الحد
+    function stampOk(field) {
+      let before = resource == null ? null : resource.data.get(field, null);
+      return request.resource.data.get(field, null) == before
+        || request.resource.data.get(field, null) == request.time;
+    }
+
+    match /rateLimits/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['ticketAt', 'depositAt'])
+        && stampOk('ticketAt')
+        && stampOk('depositAt');
+      allow delete: if false;
+    }
+
     match /adminPushTokens/{uid} {
       allow read, write: if false;
     }
