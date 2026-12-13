@@ -1,3 +1,9 @@
+// لو حد حط اللوحة داخل iframe في موقع ثاني، ما نعرضوش شي
+if (window.top !== window.self) {
+  document.documentElement.textContent = "";
+  throw new Error("framed");
+}
+
 import {
   app, auth, db, $, $$, esc, toast, errMsg, api, money, moneyText, toCents, fromCents, toMs, fdate,
   compressImage, normalizeMethods, depositFee, ORDER_STATUS, DEPOSIT_STATUS, statusTag
