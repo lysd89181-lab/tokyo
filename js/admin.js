@@ -76,6 +76,8 @@ const userName = (uid) => {
 
 const chips = (items, current, attr) =>
   `<div class="chips">${items.map(([k, label]) => `<button type="button" class="chip ${current === k ? "on" : ""}" data-${attr}="${k}">${label}</button>`).join("")}</div>`;
+// الإيصال يجي من العميل: نقبل بس صورة base64 سليمة، أي حاجة ثانية تنرمى
+const safeImage = (v) => (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(String(v || "")) ? String(v) : "");
 const empty = (text) => `<p class="empty">${text}</p>`;
 
 const VIEWS = {
@@ -84,7 +86,7 @@ const VIEWS = {
     return chips([["pending", "قيد المراجعة"], ["approved", "معتمد"], ["rejected", "مرفوض"], ["all", "الكل"]], ui.depositFilter, "deposit-filter") +
       (list.length ? `<div class="cards">${list.map((d) => {
         const status = d.status || "pending";
-        const receipt = String(d.shot || "");
+        const receipt = safeImage(d.shot);
         return `
           <div class="item">
             <div class="item-head">
@@ -96,11 +98,11 @@ const VIEWS = {
             </div>
             <div class="details">
               <div class="line"><span>المبلغ المحوّل</span><b>${money(d.amount)}</b></div>
-              ${d.feeAmount ? `<div class="line"><span>العمولة ${d.feePercent || 0}%</span><b>${money(d.feeAmount)}</b></div>` : ""}
+              ${d.feeAmount ? `<div class="line"><span>العمولة ${Number(d.feePercent) || 0}%</span><b>${money(d.feeAmount)}</b></div>` : ""}
               <div class="line"><span>يضاف للمحفظة</span><b>${money(creditFor(d))}</b></div>
               ${d.reference ? `<div class="line"><span>المرجع</span><b class="num">${esc(d.reference)}</b></div>` : ""}
             </div>
-            ${receipt.startsWith("data:image/") ? `<img class="receipt" src="${receipt}" alt="إيصال" data-action="zoom">` : ""}
+            ${receipt ? `<img class="receipt" src="${esc(receipt)}" alt="إيصال" data-action="zoom">` : ""}
             ${status === "pending" ? `<div class="item-actions">
               <button class="btn sm primary" data-action="deposit-approve" data-id="${esc(d.id)}">اعتماد</button>
               <button class="btn sm danger" data-action="deposit-reject" data-id="${esc(d.id)}">رفض</button>
@@ -779,7 +781,7 @@ const ACTIONS = {
     const res = await api("/push/test", {});
     toast(res.sent ? `وصل الإشعار لـ ${res.sent} جهاز` : "ما فيش أجهزة مفعّل عليها الإشعارات", res.sent ? "success" : "error");
   },
-  zoom: (_, t) => openModal("الإيصال", `<img src="${t.src}" alt="" style="width:100%;border-radius:8px">`),
+  zoom: (_, t) => openModal("الإيصال", `<img src="${esc(safeImage(t.src))}" alt="" style="width:100%;border-radius:8px">`),
 
   "deposit-approve": async (id) => { await approveDeposit(id); await reload(); },
   "deposit-reject": async (id) => { await rejectDeposit(id); await reload(); },
