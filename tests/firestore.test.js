@@ -3,7 +3,7 @@ import { test, before, after, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebase/rules-unit-testing";
-import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, collection, query, where, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, serverTimestamp, writeBatch, Timestamp } from "firebase/firestore";
 import { ROUTES, adminTokens, _test } from "../worker/index.js";
 
 const host = process.env.FIRESTORE_EMULATOR_HOST;
@@ -84,22 +84,50 @@ test("المستخدم ما يقدرش ينشئ طلب من المتصفح", { s
   await assertFails(addDoc(collection(as("alice"), "orders"), { userId: "alice", price: 1, status: "pending" }));
 });
 
+// الإيداع والتذكرة يتكتبوا مع rateLimits/{uid} في نفس العملية زي ما يدير المتجر
+const limited = (uid, name, field, data) => {
+  const db = as(uid);
+  const batch = writeBatch(db);
+  batch.set(doc(collection(db, name)), data);
+  batch.set(doc(db, "rateLimits", uid), { [field]: serverTimestamp() }, { merge: true });
+  return batch.commit();
+};
+const resetLimit = (uid) => env.withSecurityRulesDisabled((ctx) => deleteDoc(doc(ctx.firestore(), `rateLimits/${uid}`)));
+
 test("طلب الإيداع: pending فقط وبدون تلاعب بالصافي", { skip }, async () => {
   const ok = { userId: "bob", amount: 5000, creditedAmount: 4750, reference: "091", status: "pending", createdAt: serverTimestamp() };
-  await assertSucceeds(addDoc(collection(as("bob"), "deposits"), ok));
-  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, status: "approved" }));
-  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, creditedAmount: 9000 }));
-  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, userId: "alice" }));
+  const dep = (data) => limited("bob", "deposits", "depositAt", data);
+  await assertFails(dep({ ...ok, status: "approved" }));
+  await assertFails(dep({ ...ok, creditedAmount: 9000 }));
+  await assertFails(dep({ ...ok, userId: "alice" }));
   // حقن كود في لوحة الإدارة عن طريق الإيصال أو العمولة لازم يترفض
+  await assertFails(dep({ ...ok, shot: 'data:image/x" onerror="location=1' }));
+  await assertFails(dep({ ...ok, feeAmount: 1, feePercent: "<img src=x onerror=alert(1)>" }));
+  await assertFails(dep({ ...ok, extra: "<script>" }));
+  // بدون تحديث rateLimits ما يتقبلش
+  await assertFails(addDoc(collection(as("bob"), "deposits"), ok));
   const jpg = "data:image/jpeg;base64," + "A".repeat(400000);
-  await assertSucceeds(addDoc(collection(as("bob"), "deposits"), { ...ok, methodName: "مصرف", feePercent: 5, feeAmount: 250, shot: jpg }));
-  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, shot: 'data:image/x" onerror="location=1' }));
-  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, feeAmount: 1, feePercent: "<img src=x onerror=alert(1)>" }));
-  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, extra: "<script>" }));
-  await assertFails(addDoc(collection(as("bob"), "tickets"), { userId: "bob", subject: "x", message: "m", status: "open", html: "<b>" }));
-  await assertSucceeds(addDoc(collection(as("bob"), "tickets"), { userId: "bob", userName: "b", userEmail: "b@x.ly", subject: "x", message: "m", status: "open", createdAt: serverTimestamp() }));
+  await assertSucceeds(dep({ ...ok, methodName: "مصرف", feePercent: 5, feeAmount: 250, shot: jpg }));
   await assertFails(updateDoc(doc(as("alice"), "deposits/d1"), { status: "approved" }));
   await assertSucceeds(updateDoc(doc(as("admin"), "deposits/d1"), { status: "approved" }));
+});
+
+test("إيداع وتذكرة مرة كل 5 دقايق، وما ينفعش ترجيع الوقت", { skip }, async () => {
+  const ticket = { userId: "bob", userName: "b", userEmail: "b@x.ly", subject: "x", message: "m", status: "open", createdAt: serverTimestamp() };
+  const dep = { userId: "bob", amount: 5000, creditedAmount: 5000, reference: "091", status: "pending", createdAt: serverTimestamp() };
+  await assertFails(limited("bob", "tickets", "ticketAt", { ...ticket, html: "<b>" }));
+  await assertSucceeds(limited("bob", "tickets", "ticketAt", ticket));
+  await assertFails(limited("bob", "tickets", "ticketAt", ticket));
+  // الإيداع عداده منفصل عن التذاكر
+  await assertSucceeds(limited("bob", "deposits", "depositAt", dep));
+  await assertFails(limited("bob", "deposits", "depositAt", dep));
+  // العميل ما يقدرش يرجّع الوقت للخلف باش يتخطى الحد
+  await assertFails(setDoc(doc(as("bob"), "rateLimits/bob"), { ticketAt: Timestamp.fromMillis(0) }, { merge: true }));
+  await assertFails(getDoc(doc(as("alice"), "rateLimits/bob")));
+  // بعد 5 دقايق يرجع يقدر
+  await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), "rateLimits/bob"), { ticketAt: Timestamp.fromMillis(Date.now() - 6 * 60 * 1000) }));
+  await assertSucceeds(limited("bob", "tickets", "ticketAt", ticket));
+  await resetLimit("bob");
 });
 
 test("الشراء من الخادم يخصم الرصيد وينشئ الطلب", { skip }, async () => {

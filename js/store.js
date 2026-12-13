@@ -8,7 +8,7 @@ import {
   sendPasswordResetEmail, updateProfile, updatePassword
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
-  collection, doc, getDoc, getDocs, setDoc, addDoc, query, where, limit, serverTimestamp
+  collection, doc, getDoc, getDocs, setDoc, query, where, limit, serverTimestamp, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const ICON = {
@@ -144,6 +144,37 @@ async function loadAccount(user) {
     }
   };
   [state.orders, state.deposits, state.tickets] = await Promise.all([mine("orders"), mine("deposits"), mine("tickets")]);
+}
+
+// الإيداع والتذكرة: مرة كل 5 دقايق لكل عميل (القواعد في firestore.rules هي اللي تفرض الحد)
+const WAIT_MS = 5 * 60 * 1000;
+
+async function waitLeft(field) {
+  const snap = await getDoc(doc(db, "rateLimits", state.user.uid)).catch(() => null);
+  const last = toMs(snap?.data()?.[field]);
+  return last ? Math.max(0, last + WAIT_MS - Date.now()) : 0;
+}
+
+const waitText = (ms) => {
+  const m = Math.max(1, Math.ceil(ms / 60000));
+  return `استنى ${m === 1 ? "دقيقة" : `${m} دقايق`} قبل ما تبعت طلب جديد`;
+};
+
+async function createLimited(name, field, data) {
+  const left = await waitLeft(field);
+  if (left > 0) throw new Error(waitText(left));
+  const ref = doc(collection(db, name));
+  const batch = writeBatch(db);
+  batch.set(ref, data);
+  batch.set(doc(db, "rateLimits", state.user.uid), { [field]: serverTimestamp() }, { merge: true });
+  try {
+    await batch.commit();
+  } catch (err) {
+    // ساعة الجهاز ممكن تكون مش مضبوطة، فالقاعدة ترفض قبل ما نحسبها هنا
+    if (err.code === "permission-denied" && (await waitLeft(field)) > 0) throw new Error(waitText(await waitLeft(field)));
+    throw err;
+  }
+  return ref;
 }
 
 // ---------- الأسعار ----------
@@ -596,7 +627,7 @@ function bindAccount() {
     if (message.length < 3) return toast("اكتب رسالتك", "error");
     btn.disabled = true;
     try {
-      const ref = await addDoc(collection(db, "tickets"), {
+      const ref = await createLimited("tickets", "ticketAt", {
         userId: state.user.uid,
         userName: state.me?.name || "",
         userEmail: state.me?.email || state.user.email || "",
@@ -762,7 +793,7 @@ function openDepositForm(methodId) {
     const btn = e.submitter;
     btn.disabled = true;
     try {
-      const ref = await addDoc(collection(db, "deposits"), {
+      const ref = await createLimited("deposits", "depositAt", {
         userId: state.user.uid,
         userName: state.me?.name || "",
         methodId: m.id,
