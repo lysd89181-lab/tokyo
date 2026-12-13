@@ -85,6 +85,14 @@ test("طلب الإيداع: pending فقط وبدون تلاعب بالصافي
   await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, status: "approved" }));
   await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, creditedAmount: 9000 }));
   await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, userId: "alice" }));
+  // حقن كود في لوحة الإدارة عن طريق الإيصال أو العمولة لازم يترفض
+  const jpg = "data:image/jpeg;base64," + "A".repeat(400000);
+  await assertSucceeds(addDoc(collection(as("bob"), "deposits"), { ...ok, methodName: "مصرف", feePercent: 5, feeAmount: 250, shot: jpg }));
+  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, shot: 'data:image/x" onerror="location=1' }));
+  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, feeAmount: 1, feePercent: "<img src=x onerror=alert(1)>" }));
+  await assertFails(addDoc(collection(as("bob"), "deposits"), { ...ok, extra: "<script>" }));
+  await assertFails(addDoc(collection(as("bob"), "tickets"), { userId: "bob", subject: "x", message: "m", status: "open", html: "<b>" }));
+  await assertSucceeds(addDoc(collection(as("bob"), "tickets"), { userId: "bob", userName: "b", userEmail: "b@x.ly", subject: "x", message: "m", status: "open", createdAt: serverTimestamp() }));
   await assertFails(updateDoc(doc(as("alice"), "deposits/d1"), { status: "approved" }));
   await assertSucceeds(updateDoc(doc(as("admin"), "deposits/d1"), { status: "approved" }));
 });

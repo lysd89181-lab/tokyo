@@ -21,6 +21,10 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
 
+    function shortText(v, max) {
+      return v is string && v.size() <= max;
+    }
+
     function isCents(v) {
       return v is int && v > 0 && v <= 100000000;
     }
@@ -64,9 +68,17 @@ service cloud.firestore {
         && request.resource.data.creditedAmount is int
         && request.resource.data.creditedAmount >= 0
         && request.resource.data.creditedAmount <= request.resource.data.amount
+        && request.resource.data.keys().hasOnly(['userId', 'userName', 'methodId', 'methodName', 'amount',
+             'feePercent', 'feeAmount', 'creditedAmount', 'reference', 'shot', 'status', 'createdAt'])
+        && shortText(request.resource.data.get('userName', ''), 80)
+        && shortText(request.resource.data.get('methodId', ''), 80)
+        && shortText(request.resource.data.get('methodName', ''), 80)
+        && request.resource.data.get('feePercent', 0) is number
+        && request.resource.data.get('feeAmount', 0) is int
         && request.resource.data.reference is string
         && request.resource.data.reference.size() <= 120
-        && !('notifiedAt' in request.resource.data);
+        && (request.resource.data.get('shot', '') == ''
+            || request.resource.data.shot.matches('data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+'));
       allow update: if isAdmin();
       allow delete: if false;
     }
@@ -75,7 +87,10 @@ service cloud.firestore {
       allow read: if owns(resource.data) || isAdmin();
       allow create: if owns(request.resource.data)
         && request.resource.data.status == 'open'
-        && !('reply' in request.resource.data)
+        && request.resource.data.keys().hasOnly(['userId', 'userName', 'userEmail', 'subject', 'message', 'status', 'createdAt'])
+        && shortText(request.resource.data.get('userName', ''), 80)
+        && shortText(request.resource.data.get('userEmail', ''), 120)
+        && shortText(request.resource.data.get('subject', ''), 120)
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 1500;
       allow update: if isAdmin();
