@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebase/rules-unit-testing";
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, collection, query, where, serverTimestamp } from "firebase/firestore";
-import { ROUTES } from "../worker/index.js";
+import { ROUTES, adminTokens, _test } from "../worker/index.js";
 
 const host = process.env.FIRESTORE_EMULATOR_HOST;
 const PROJECT = "demo-tokyo";
@@ -152,4 +152,26 @@ test("إشعار الإيداع والتذكرة: لصاحبها فقط ومرة
     assert.equal(d.amount, 1000);
   });
   assert.deepEqual(await notify("/tickets/notify", "bob", "t1"), { ok: true, sent: 0 });
+});
+
+test("الإشعارات توصل لأجهزة الأدمن الحاليين بس، وفيه حد للتكرار", { skip }, async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    await setDoc(doc(db, "adminPushTokens/admin"), { fcmToken: "tok-admin" });
+    await setDoc(doc(db, "adminPushTokens/alice"), { fcmToken: "tok-old-admin" });
+    await setDoc(doc(db, "tickets/t2"), { userId: "carol", subject: "s", message: "1", status: "open" });
+    await setDoc(doc(db, "tickets/t3"), { userId: "carol", subject: "s", message: "2", status: "open" });
+  });
+  const fs = _test.firestore(workerEnv());
+  const tokens = await adminTokens(fs);
+  assert.deepEqual(tokens.map((t) => t.id), ["admin"]);
+  assert.equal(await fs.get("adminPushTokens/alice"), null);
+
+  await ROUTES["/tickets/notify"](workerEnv(), "carol", { id: "t2" });
+  const first = await fs.get("pushLimits/carol");
+  assert.ok(first.data.at > 0);
+  await ROUTES["/tickets/notify"](workerEnv(), "carol", { id: "t3" });
+  assert.equal((await fs.get("pushLimits/carol")).data.at, first.data.at);
+  assert.ok((await fs.get("tickets/t3")).data.notifiedAt);
+  await assertFails(getDoc(doc(as("carol"), "pushLimits/carol")));
 });

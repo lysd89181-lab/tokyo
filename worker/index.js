@@ -312,12 +312,26 @@ async function isAdmin(fs, uid) {
   return user?.data.role === "admin";
 }
 
-async function sendPush(fs, { title, body, url = "/admin.html" }) {
-  const accessToken = await googleAccessToken(fs.sa);
+// رموز الأجهزة لحسابات مازالت admin فقط. لو حساب انشالت منه الصلاحية، جهازه ينمسح
+// وما يوصله حتى إشعار فيه بيانات العملاء.
+export async function adminTokens(fs) {
   const tokens = await fs.list("adminPushTokens");
+  if (!tokens.length) return [];
+  const owners = await fs.getMany(tokens.map((t) => `users/${t.id}`));
+  const keep = [];
+  for (const [i, t] of tokens.entries()) {
+    if (owners[i]?.data.role === "admin" && t.data.fcmToken) keep.push(t);
+    else await fs.remove(`adminPushTokens/${t.id}`).catch(() => {});
+  }
+  return keep;
+}
+
+async function sendPush(fs, { title, body, url = "/admin.html" }) {
+  const tokens = await adminTokens(fs);
+  if (!tokens.length) return 0;
+  const accessToken = await googleAccessToken(fs.sa);
   let sent = 0;
   for (const t of tokens) {
-    if (!t.data.fcmToken) continue;
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${fs.sa.projectId}/messages:send`, {
       method: "POST",
       headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
@@ -357,6 +371,7 @@ const NOTIFY = {
   }
 };
 
+const NOTIFY_GAP_MS = 30_000;
 const fromCents = (v) => ((Number(v) || 0) / 100).toFixed(2);
 
 async function notifyNew(env, uid, body, type) {
@@ -372,6 +387,13 @@ async function notifyNew(env, uid, body, type) {
 
   // تعليم المستند قبل الإرسال حتى ما يتكرر الإشعار لو العميل نادى مرتين
   await fs.commit([{ path, data: {}, merge: ["notifiedAt"], updateTime: doc.updateTime, serverTime: ["notifiedAt"] }]);
+
+  // إشعار وحدة كل 30 ثانية لنفس العميل، باش ما يقدرش يغرق جهاز الأدمن بإشعارات
+  const limitPath = `pushLimits/${uid}`;
+  const last = await fs.get(limitPath);
+  if (last && Date.now() - Number(last.data.at || 0) < NOTIFY_GAP_MS) return { ok: true, sent: 0 };
+  await fs.commit([{ path: limitPath, data: { at: Date.now() } }]);
+
   const sent = await sendPush(fs, kind.message(doc.data)).catch((err) => {
     console.error("push", err);
     return 0;
@@ -396,6 +418,8 @@ async function testPush(env, uid) {
 }
 
 // ---------- HTTP ----------
+
+export const _test = { firestore };
 
 export const ROUTES = {
   "/orders": createOrder,
