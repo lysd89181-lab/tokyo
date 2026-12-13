@@ -47,6 +47,7 @@ const state = {
   pendingProfile: null
 };
 
+const cssUrl = (url) => String(url).replace(/['"()\\\s]/g, (c) => `%${c.charCodeAt(0).toString(16).padStart(2, "0")}`);
 const initial = (name) => String(name || "?").trim().charAt(0).toUpperCase();
 const activeMethods = () => state.settings.paymentMethods.filter((m) => m.active);
 const balance = () => Math.max(0, Number(state.me?.walletBalance) || 0);
@@ -198,7 +199,9 @@ function productsOf(catId, subId) {
 const PRIVATE = new Set(["wallet", "orders", "account"]);
 
 function route() {
-  const [screen = "home", ...rest] = decodeURIComponent((location.hash || "#home").slice(1)).split("/");
+  let hash = (location.hash || "#home").slice(1);
+  try { hash = decodeURIComponent(hash); } catch { hash = "home"; }
+  const [screen = "home", ...rest] = hash.split("/");
   return { screen: screen || "home", params: rest };
 }
 
@@ -293,7 +296,7 @@ function viewHome() {
     <div class="banners">
       <div class="banner-track" id="bannerTrack">
         ${state.banners.map((b) => `
-          <div class="banner ${b.img ? "has-img" : ""}" ${b.img ? `style="background-image:url('${esc(b.img)}')"` : ""}>
+          <div class="banner ${b.img ? "has-img" : ""}" ${b.img ? `style="background-image:url('${esc(cssUrl(b.img))}')"` : ""}>
             ${b.title ? `<h2>${esc(b.title)}</h2>` : ""}
             ${b.subtitle ? `<p>${esc(b.subtitle)}</p>` : ""}
             ${b.link ? `<button type="button" class="btn sm primary" data-link="${esc(b.link)}">${esc(b.cta || "تصفح")}</button>` : ""}

@@ -40,9 +40,15 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
       allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'short', 'name', 'phone', 'email', 'role', 'walletBalance', 'createdAt'])
         && request.resource.data.role == 'user'
-        && request.resource.data.walletBalance == 0;
-      allow update: if (signedIn() && request.auth.uid == uid && changesOnly(['name', 'phone', 'email']))
+        && request.resource.data.walletBalance == 0
+        && shortText(request.resource.data.get('name', ''), 60)
+        && shortText(request.resource.data.get('phone', ''), 20)
+        && request.resource.data.get('email', '') == request.auth.token.get('email', '');
+      allow update: if (signedIn() && request.auth.uid == uid && changesOnly(['name', 'phone'])
+          && shortText(request.resource.data.get('name', ''), 60)
+          && shortText(request.resource.data.get('phone', ''), 20))
         || isAdmin();
       allow delete: if false;
 

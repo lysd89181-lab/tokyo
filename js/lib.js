@@ -159,6 +159,6 @@ export const DEPOSIT_STATUS = {
 };
 
 export const statusTag = (map, key) => {
-  const [label, cls] = map[key] || Object.values(map)[0];
+  const [label, cls] = Object.hasOwn(map, key) ? map[key] : Object.values(map)[0];
   return `<span class="tag ${cls}">${label}</span>`;
 };
